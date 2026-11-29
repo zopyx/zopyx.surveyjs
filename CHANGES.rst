@@ -2,6 +2,35 @@ Changelog
 =========
 
 
+1.0b6 (unreleased)
+------------------
+
+- Replace python-diskcache with ``diskcache-oxide==0.5.8``, the actively
+  maintained Rust/SQLite rewrite of the same API, for the three local KV
+  stores (authenticity-token replay markers, trusted-access metadata, Direct
+  DOM embed tokens, monitoring counters). python-diskcache has had no commit
+  since 2023 and receives no fixes.
+- **Breaking: Python floor is now 3.14.** ``diskcache-oxide`` publishes
+  CPython 3.14 and 3.15 wheels only, so ``python_requires``, the classifiers,
+  the CI matrix, the sdist job and ``docs/installation.rst`` drop 3.12 and
+  3.13. Plone 6.2 itself still supports 3.10-3.14; this add-on no longer does.
+- **Breaking: the disk cache starts cold after the upgrade.** The new engine
+  writes ``diskcache-oxide.sqlite`` and never opens the old ``cache.db``, so
+  trusted-access and embed tokens issued before the upgrade must be
+  reissued and the monitoring history restarts. Keep the old directories
+  until a rollback is no longer needed. For shared multi-server state use
+  ``kv_cache_backend = rdbms`` as before.
+- The KV facade is behaviour-compatible: the same contract suite in
+  ``tests/test_kv.py`` passes against the new engine, including the
+  multi-process ``add()`` race that backs replay protection. Values are now
+  msgpack-encoded rather than pickled. Tests:
+  ``test_kv.py::DiskCacheStoreTests``,
+  ``test_kv.py::SubprocessAddRaceTests::test_diskcache_subprocess_add_race``.
+- ``tests/test_integration_views.py`` reads the ``auth:`` markers through
+  ``get_kv_store()`` instead of opening the library directly, so the
+  integration coverage no longer depends on the on-disk format.
+
+
 1.0b5 (released 2026-11-19)
 ---------------------------
 

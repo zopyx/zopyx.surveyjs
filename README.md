@@ -27,7 +27,7 @@ embed surveys and forms.
 uploaded in the AI workspace reach the model (previously rejected locally);
 Vercel docs deployments run from `master` only.
 
-Full version history: [CHANGES.rst](CHANGES.rst). Plone 6.2, Python 3.12–3.14.
+Full version history: [CHANGES.rst](CHANGES.rst). Plone 6.2, Python 3.14.
 
 ## Development
 

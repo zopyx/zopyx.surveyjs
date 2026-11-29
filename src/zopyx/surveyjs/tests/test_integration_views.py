@@ -31,7 +31,7 @@ from zopyx.surveyjs.utils import ensure_timezone_aware
 from zopyx.surveyjs.testing import ZOPYX_SURVEYJS_INTEGRATION_TESTING
 from zopyx.surveyjs.interfaces import IFormsSettings
 from zopyx.surveyjs.storage import get_result_storage
-import diskcache
+from zopyx.surveyjs.kv import get_kv_store
 
 import unittest
 
@@ -40,11 +40,11 @@ __path__ = [os.path.dirname(__file__)]
 
 def _read_auth_marker(cache_path: str, token: str) -> Any:
     """Read the ``received:`` replay marker for ``token`` from the KV store."""
-    cache = diskcache.Cache(cache_path)
+    store = get_kv_store("diskcache", cache_path)
     try:
-        return cache.get(f"auth:received:{token}")
+        return store.get(f"auth:received:{token}")
     finally:
-        cache.close()
+        store.close()
 
 
 class _CompatibleTestRequest(TestRequest):
@@ -425,7 +425,7 @@ class SurveyViewIntegrationTests(unittest.TestCase):
             settings = self._enable_auth_tokens(cache_dir=tmpdir)
             view = Views(self.survey, self._make_request())
             token = view.auth_token()
-            cache = diskcache.Cache(cache_path)
+            cache = get_kv_store("diskcache", cache_path)
             try:
                 self.assertEqual(cache.get(f"auth:issued:{token}"), "ISSUED")
             finally:
@@ -489,7 +489,7 @@ class SurveyViewIntegrationTests(unittest.TestCase):
             )
             try:
                 Views(self.survey, req).save_poll()
-                cache = diskcache.Cache(cache_path)
+                cache = get_kv_store("diskcache", cache_path)
                 try:
                     self.assertEqual(cache.get(f"auth:received:{token}"), "RECEIVED")
                 finally:

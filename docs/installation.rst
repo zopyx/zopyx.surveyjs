@@ -14,9 +14,11 @@ Prerequisites
   configuration ``test_plone60.cfg`` extends the Plone 6.2.x buildout test
   config). Plone 6.1 is not exercised by CI and therefore not advertised as
   supported. Plone 5.2 and its buildout configuration are gone.
-* **Python 3.12, 3.13 or 3.14** — downloaded and managed automatically by
-  ``uv``. The Plone test suite runs on 3.14; the Plone-free test subset
-  (converters, schema, validator wrapper) runs on all three versions in CI.
+* **Python 3.14** — downloaded and managed automatically by ``uv``. The
+  floor follows ``diskcache-oxide`` (the KV cache engine), which publishes
+  wheels for CPython 3.14 and 3.15 only; 3.12 and 3.13 are no longer
+  installable. The Plone test suite and the Plone-free test subset both run
+  on 3.14 in CI.
 * **Latest ``uv``** (see https://docs.astral.sh/uv/; the CI pins it via the
   ``astral-sh/setup-uv`` action with ``version: latest``)
 * A Buildout-based Plone project
@@ -262,12 +264,12 @@ Optional components
    :target: _static/diagrams/storage-backends.html
    :alt: Storage backends: form versions always live in Plone/ZODB content,
          submissions go either to ZODB annotations or to relational tables, and
-         the token and monitoring cache uses diskcache files or a dedicated KV
-         database
+         the token and monitoring cache uses local disk-cache files or a
+         dedicated KV database
 
 Three data domains, three separate decisions: form versions always stay in
 Plone content, submissions use one globally configured backend, and the token
-and monitoring cache has its own switch — local ``diskcache`` files on a single
+and monitoring cache has its own switch — a local disk cache on a single
 host, a dedicated KV database URI when several hosts must agree.
 
 Relational result storage
@@ -280,7 +282,8 @@ Relational result storage
 KV cache backend
   The KV facade used by authenticity tokens, Direct DOM embed tokens and
   monitoring is configured separately under Site Setup > Forms → Storage.
-  The default is ``diskcache`` with caches below
+  The default is ``diskcache`` — the ``diskcache-oxide`` engine — with
+  caches below
   ``$INSTANCE_HOME/var/surveyjs-cache/{auth,embed,monitoring}``. Relative
   paths are resolved against ``INSTANCE_HOME`` rather than the process
   working directory. For multiple application servers, select ``rdbms`` and

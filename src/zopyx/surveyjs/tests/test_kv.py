@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """Contract and deviation tests for the KV store facade.
 
-Runs the same behavioral contract against the diskcache wrapper and every
+Runs the same behavioral contract against the disk store wrapper
+(diskcache-oxide) and every
 SQL backend (SQLite, DuckDB; PostgreSQL/MySQL live in
 ``test_kv_db_containers.py`` and reuse the same mixins), plus
 backend-specific deviation tests (JSON-only values, key-length limit,
@@ -247,8 +248,8 @@ class KVStoreContractBase:
         self.assertEqual(store2.get("live"), "y")
 
     def test_ops_after_close_still_work(self):
-        # Verified diskcache 5.6.3 behavior: close() lazily reopens, ops
-        # keep working; SQLKVStore.close() is a documented no-op.
+        # Verified for both engines: close() lazily reopens on the next
+        # operation; SQLKVStore.close() is a documented no-op.
         self.store.close()
         self.store.set("k1", "v1")
         self.assertEqual(self.store.get("k1"), "v1")
@@ -301,13 +302,13 @@ class SQLContractMixin:
 
 
 class DiskCacheStoreTests(KVStoreContractBase, unittest.TestCase):
-    """The diskcache wrapper must preserve diskcache behavior."""
+    """The disk store wrapper must preserve the diskcache API contract."""
 
     def make_store(self):
-        return DiskCacheStore(f"{self.tmpdir.name}/cache.db")
+        return DiskCacheStore(f"{self.tmpdir.name}/cache")
 
     def make_second_store(self):
-        return DiskCacheStore(f"{self.tmpdir.name}/cache.db")
+        return DiskCacheStore(f"{self.tmpdir.name}/cache")
 
     def _purge(self):
         self.store._cache.clear()
@@ -390,8 +391,8 @@ class KVStoreConcurrencyBase:
                 with lock:
                     errors.append(exc)
             finally:
-                # diskcache keeps a per-thread connection; each thread that
-                # accesses the cache must close it (diskcache usage contract).
+                # close() is safe to call more than once and the engine
+                # reopens lazily on the next operation.
                 try:
                     self.store.close()
                 except Exception:
@@ -422,8 +423,8 @@ class KVStoreConcurrencyBase:
             except Exception as exc:  # noqa: BLE001
                 errors.append(exc)
             finally:
-                # diskcache keeps a per-thread connection; each thread that
-                # accesses the cache must close it (diskcache usage contract).
+                # close() is safe to call more than once and the engine
+                # reopens lazily on the next operation.
                 try:
                     self.store.close()
                 except Exception:
@@ -531,7 +532,7 @@ class SubprocessAddRaceTests(unittest.TestCase):
 class FactoryTests(unittest.TestCase):
     def test_diskcache_factory(self):
         with TemporaryDirectory() as td:
-            store = get_kv_store("diskcache", f"{td}/c.db")
+            store = get_kv_store("diskcache", f"{td}/c")
             self.assertIsInstance(store, DiskCacheStore)
             store.set("k1", "v1")
             self.assertEqual(store.get("k1"), "v1")
@@ -589,7 +590,7 @@ class FactoryTests(unittest.TestCase):
             get_kv_store("diskcache", "")
 
     def test_timeout_zero_reaches_diskcache_unchanged(self):
-        with patch("zopyx.surveyjs.kv.diskcache.Cache") as mock_cache:
+        with patch("zopyx.surveyjs.kv.diskcache_oxide.Cache") as mock_cache:
             get_kv_store("diskcache", "/tmp/x.db", timeout=0)
             mock_cache.assert_called_once_with("/tmp/x.db", timeout=0)
 

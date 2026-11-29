@@ -2,7 +2,7 @@
 """Monitoring system for survey submissions.
 
 This module provides rate limiting and usage statistics for survey submissions
-using diskcache for efficient time-series data storage.
+using the shared KV facade for efficient time-series data storage.
 """
 
 from __future__ import annotations

@@ -262,9 +262,9 @@ and required by ``@@save-poll`` in the ``auth_token`` form field:
   form version it was issued for. Publishing a new form version
   automatically invalidates all outstanding tokens — nobody can submit
   against a stale schema.
-* **Replay protection** is stateful: every received token is recorded in a
-  diskcache (atomic add, 24 h TTL). A second submission with the same token
-  is rejected with ``auth_token_replay`` (403). If the cache is
+* **Replay protection** is stateful: every received token is recorded in
+  the local disk cache (atomic add, 24 h TTL). A second submission with the
+  same token is rejected with ``auth_token_replay`` (403). If the cache is
   unavailable, the request is rejected (503) — fail closed. The marker is
   released again when the request's transaction aborts: Zope retries a
   request that hit a ZODB ``ConflictError`` by re-running ``@@save-poll``
@@ -276,7 +276,7 @@ Trusted access tokens
 
 * ``trusted`` mode: tokens are ``secrets.token_urlsafe(16)`` values stored
   with metadata (form id, form version, issued/expiry, state) in the same
-  diskcache. Validation checks existence, the ``REVOKED`` state and the form
+  disk store. Validation checks existence, the ``REVOKED`` state and the form
   binding. Tokens travel as ``access_token`` or ``tt`` request parameters.
 * ``trusted-tokens`` mode: tokens come from the ITokenStore adapter
   (managed in ``@@token-store``: generate, CSV import/export, stats). They

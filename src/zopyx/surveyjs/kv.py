@@ -5,8 +5,10 @@ Two families of interchangeable implementations of the six-method
 :class:`KVStore` interface:
 
 * :class:`DiskCacheStore` — a thin pass-through wrapper over
-  ``diskcache.Cache`` preserving its behavior (including an explicit zero
-  lock timeout).
+  ``diskcache_oxide.Cache`` (the Rust/SQLite engine that keeps
+  python-diskcache's API), preserving its behavior including an explicit zero
+  lock timeout. It replaces python-diskcache, which has been unmaintained
+  since 2023.
 * :class:`SQLKVStore` — an SQLAlchemy-backed store on a single
   ``survey_kv_store`` table, supporting the SQLite, DuckDB, PostgreSQL and
   MySQL dialects. Expiry is stored as a UTC epoch float (no
@@ -41,15 +43,19 @@ Deliberate deviations from raw diskcache (pinned by tests):
 
 1. SQL values are JSON encoded with orjson, not pickled; only
    JSON-compatible values are supported (``TypeError`` for anything else).
-2. SQL ``iterkeys()`` excludes already-expired rows; the diskcache wrapper
-   preserves diskcache's own (culling-dependent) behavior.
+   The disk store stores msgpack and never unpickles: the values used here
+   (strings and metadata dicts) are msgpack-native.
+2. SQL ``iterkeys()`` excludes already-expired rows; the disk store keeps
+   the engine's own behavior, which also hides expired entries.
 3. SQL ``get()`` may delete an expired row it encounters (conditional lazy
-   purge); diskcache owns its own culling behavior.
+   purge); the disk store owns its own culling behavior.
 4. SQL keys longer than 255 Unicode code points raise ``ValueError`` from
-   every method; diskcache accepts arbitrary string keys.
+   every method; the disk store accepts arbitrary string keys.
 5. ``SQLKVStore.close()`` is a no-op because sessions are operation-scoped
    and the engine is shared/cached. A closed ``DiskCacheStore`` preserves
-   diskcache's post-close behavior.
+   the engine's post-close behavior.
+6. ``DiskCacheStore.cleanup_expired()`` ignores ``limit`` and ``prefix``:
+   the engine's ``expire()`` removes *every* expired entry in one call.
 """
 
 from __future__ import annotations
@@ -62,7 +68,7 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, Callable, Iterator, Optional
 
-import diskcache
+import diskcache_oxide
 import orjson
 from sqlalchemy import (
     Column,
@@ -219,15 +225,22 @@ class KVStore(abc.ABC):
 
 
 class DiskCacheStore(KVStore):
-    """Pass-through facade over ``diskcache.Cache`` (identical behavior)."""
+    """Pass-through facade over ``diskcache_oxide.Cache`` (diskcache API).
+
+    The on-disk format is diskcache-oxide's own
+    (``diskcache-oxide.sqlite``); a pre-existing python-diskcache
+    ``cache.db`` is never read and starts cold after an upgrade.
+    """
 
     def __init__(self, path: str, timeout: Optional[float] = None):
         if timeout is not None:
             # Preserve an explicit zero instead of falling back to
             # diskcache's default lock timeout.
-            self._cache = diskcache.Cache(path, timeout=timeout)
+            self._cache = diskcache_oxide.Cache(path, timeout=timeout)
         else:
-            self._cache = diskcache.Cache(path)
+            self._cache = diskcache_oxide.Cache(path)
+        # The config value for this backend is still "diskcache"; the metric
+        # key stays stable for existing dashboards.
         _metric("stores_opened.diskcache")
 
     def set(self, key: str, value: Any, expire: Optional[float] = None) -> Any:
@@ -249,7 +262,9 @@ class DiskCacheStore(KVStore):
         self._cache.close()
 
     def cleanup_expired(self, limit: int = 1000, prefix: Optional[str] = None) -> int:
-        del limit, prefix  # diskcache controls its own culling batch size
+        # The engine owns culling: expire() removes every expired entry and
+        # ignores the batch size and prefix.
+        del limit, prefix
         removed = int(self._cache.expire())
         _metric("expired_entries_removed", removed)
         return removed
