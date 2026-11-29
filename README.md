@@ -23,9 +23,9 @@ embed surveys and forms.
 
 ## Release notes
 
-**1.0b5** — the custom AI provider accepts PDF attachments, so documents
-uploaded in the AI workspace reach the model (previously rejected locally);
-Vercel docs deployments run from `master` only.
+**1.0b6** — the local KV stores now use `diskcache-oxide` 0.5.8 instead of
+the unmaintained python-diskcache (breaking: Python floor is 3.14, and the
+disk cache starts cold, so trusted-access and embed tokens must be reissued).
 
 Full version history: [CHANGES.rst](CHANGES.rst). Plone 6.2, Python 3.14.
 

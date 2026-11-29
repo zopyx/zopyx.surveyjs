@@ -2,14 +2,14 @@ Changelog
 =========
 
 
-1.0b6 (unreleased)
-------------------
+1.0b6 (released 2026-11-29)
+---------------------------
 
 - Replace python-diskcache with ``diskcache-oxide==0.5.8``, the actively
   maintained Rust/SQLite rewrite of the same API, for the three local KV
   stores (authenticity-token replay markers, trusted-access metadata, Direct
   DOM embed tokens, monitoring counters). python-diskcache has had no commit
-  since 2023 and receives no fixes.
+  since 2023 and receives no fixes (#92).
 - **Breaking: Python floor is now 3.14.** ``diskcache-oxide`` publishes
   CPython 3.14 and 3.15 wheels only, so ``python_requires``, the classifiers,
   the CI matrix, the sdist job and ``docs/installation.rst`` drop 3.12 and
