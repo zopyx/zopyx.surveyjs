@@ -238,7 +238,7 @@ people, without creating accounts for them.
 link" panel (``@@trusted-access-token`` view, Editor permission). Every
 call generates a fresh random token (``secrets.token_urlsafe(16)``).
 
-**Token storage.** Tokens live in the same diskcache that backs
+**Token storage.** Tokens live in the same disk store that backs
 authenticity-token replay tracking, under a ``trusted:<token>`` key,
 together with metadata: form id, form version, issue time, expiry time
 and state (``ISSUED`` / ``REVOKED``). The cache entry expires when the

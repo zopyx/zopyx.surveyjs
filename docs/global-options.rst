@@ -218,9 +218,9 @@ Direct DOM embed-token one-time-use markers, and monitoring data.
      - Description
    * - KV cache backend
      - ``diskcache`` (default) stores the caches in local SQLite-backed
-       diskcache directories. ``rdbms`` uses the SQL KV facade and is the
-       recommended choice when multiple application servers must share replay
-       and one-time-use state.
+       directories, written by the ``diskcache-oxide`` engine. ``rdbms``
+       uses the SQL KV facade and is the recommended choice when multiple
+       application servers must share replay and one-time-use state.
    * - KV cache directory
      - Base directory for the ``diskcache`` backend. Default:
        ``var/surveyjs-cache``. Relative paths are resolved against
@@ -232,8 +232,9 @@ Direct DOM embed-token one-time-use markers, and monitoring data.
        when the RDBMS KV backend is selected; the result storage URI is not
        used implicitly.
    * - KV cache lock timeout
-     - Diskcache lock timeout in seconds. Default: ``5.0``; ``0`` disables
-       waiting for a lock. This setting does not control SQL query timeouts.
+     - Lock timeout in seconds for the ``diskcache`` backend. Default:
+       ``5.0``; ``0`` disables waiting for a lock. This setting does not
+       control SQL query timeouts.
 
 The cache backend is deliberately not inferred from ``Result storage
 backend``. This prevents changing result persistence from unexpectedly

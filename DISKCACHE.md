@@ -1,6 +1,6 @@
 # DISKCACHE in zopyx.surveyjs — Role & Usage
 
-In-depth outline of every diskcache usage site in this add-on, based on the
+In-depth outline of every disk-cache usage site in this add-on, based on the
 actual code (`monitoring.py`, `browser/services/auth.py`,
 `browser/embed_security.py`, `interfaces.py`, `browser/views.py`) and the
 verified inventory in the `plone-zeo-sqlite-concurrency` skill
@@ -8,16 +8,18 @@ verified inventory in the `plone-zeo-sqlite-concurrency` skill
 
 ## Overview
 
-diskcache (`setup.py:73`, runtime dependency; also in test extras at
-`setup.py:92`) is a SQLite-backed key-value cache library. The add-on now
-routes all three production cache stores through the shared facade in
-`src/zopyx/surveyjs/kv.py`; each site still opens/uses/closes its own
-`KVStore` instance. The current production selection is the `diskcache`
-backend, while the facade also provides SQL-backed implementations for
-SQLite, DuckDB, PostgreSQL and MySQL. Every diskcache store is a SQLite
-database (`cache.db` plus `-wal`/`-shm` sidecars), so all three inherit
-SQLite's concurrency characteristics (one writer at a time, WAL journaling,
-busy_timeout, "not for network filesystems").
+`diskcache-oxide==0.5.8` (`setup.py` `install_requires`; also in the `test`
+extra) is a SQLite-backed key-value cache with a diskcache-compatible API and
+a Rust engine. It replaces `python-diskcache`, which has had no commits since
+2023 and receives no fixes. The add-on routes all three production cache
+stores through the shared facade in `src/zopyx/surveyjs/kv.py`; each site
+still opens/uses/closes its own `KVStore` instance. The production selection
+is the `diskcache` backend (the config value kept its name), while the facade
+also provides SQL-backed implementations for SQLite, DuckDB, PostgreSQL and
+MySQL. Every disk store is a SQLite database (`diskcache-oxide.sqlite` plus
+`-wal`/`-shm` sidecars), so all three inherit SQLite's concurrency
+characteristics (one writer at a time, WAL journaling, busy_timeout, "not for
+network filesystems").
 
 | # | Store               | Module                       | Character |
 |---|---------------------|------------------------------|-----------|
@@ -33,10 +35,10 @@ The cache backend is configured independently from survey result storage. The
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `kv_cache_backend` | `diskcache` | `diskcache` for local SQLite-backed storage, or `rdbms` for the SQL facade |
-| `kv_cache_directory` | `var/surveyjs-cache` | Base directory for diskcache; relative paths are resolved against `INSTANCE_HOME` |
+| `kv_cache_backend` | `diskcache` | `diskcache` for local SQLite-backed storage via the oxide engine, or `rdbms` for the SQL facade |
+| `kv_cache_directory` | `var/surveyjs-cache` | Base directory for the disk store; relative paths are resolved against `INSTANCE_HOME` |
 | `kv_cache_database_uri` | empty | SQLAlchemy URI used by the RDBMS backend |
-| `kv_cache_lock_timeout_seconds` | `5.0` | Diskcache lock timeout; `0` is valid and means no waiting |
+| `kv_cache_lock_timeout_seconds` | `5.0` | Disk-store lock timeout; `0` is valid and means no waiting |
 
 ### Diskcache backend
 
@@ -49,10 +51,12 @@ $INSTANCE_HOME/var/surveyjs-cache/
 └── monitoring/
 ```
 
-Each directory is a diskcache store containing SQLite data and possible
-`-wal`/`-shm` sidecars. Relative paths are anchored to `INSTANCE_HOME`, not the
+Each directory is a store containing `diskcache-oxide.sqlite` and possible
+`-wal`/`-shm` sidecars, plus one-hex-pair folders for values of 64 KiB or
+more. Relative paths are anchored to `INSTANCE_HOME`, not the
 process working directory. This is important because Zope clients may start
-with different current directories.
+with different current directories. New store directories are created with
+mode `0700`.
 
 The historical `authenticity_token_cache_path` setting remains supported when
 it contains an explicitly customized path. The historical default
@@ -263,19 +267,22 @@ on the submission event; `record_submission_duration` is called from
 `check_rate_limit` is the hook for the rate-limiting concept
 (`docs/limitations.rst`; not yet wired as a hard gate).
 
-## Cross-cutting: what diskcache gives the app
+## Cross-cutting: what the disk engine gives the app
 
-- **Persistent TTL storage without Redis**: expiry is enforced lazily by
-  diskcache; diskcache values are pickled Python objects, while SQL facade
+- **Persistent TTL storage without Redis**: expiry is enforced by the
+  engine (an expired entry is gone for every read, `len()` and iteration);
+  values are msgpack-encoded and never unpickled, while SQL facade
   values are JSON encoded.
 - **Atomic `add()`** = the anti-replay primitive used in BOTH security
   stores (`received:`, `embed_token_used:`). This is the single most
   important API choice in the codebase.
-- **Multi-process safety on one host**: diskcache's file locking makes
-  `add()` atomic across Zope clients sharing the same cache file.
-- **SQLite defaults**: diskcache 5.x sets `journal_mode=WAL` by default
-  and relies on the DBAPI busy_timeout (5000 ms) — so WAL is correctly in
-  force for all three stores without explicit PRAGMA code.
+- **Multi-process safety on one host**: the engine's file locking makes
+  `add()` atomic across Zope clients sharing the same store directory.
+- **SQLite defaults**: WAL is on by default, the size limit is 1 GiB, the
+  lock timeout is 60 s and the write-ahead log trims itself — so WAL is
+  correctly in force for all three stores without explicit PRAGMA code. A
+  maintenance thread in each process removes expired entries every five
+  minutes.
 
 ## Known weaknesses / concurrency semantics (verified, ZEO-relevant)
 
@@ -286,14 +293,20 @@ on the submission event; `record_submission_duration` is called from
 2. **Non-atomic counters**: monitoring increments are get/modify/set →
    lost updates under concurrent clients. Use atomic counter operations if
    counts must be exact.
-3. **Multi-server with diskcache**: local diskcache stores remain per-host.
+3. **Multi-server with the disk backend**: local disk stores remain per-host.
    Replay markers, trusted-token revocation/expiry and embed one-time markers
    are not globally consistent across hosts. Select `rdbms` with PostgreSQL
    or MySQL for shared semantics.
-4. **SQL migration semantics**: switching from diskcache to RDBMS does not
-   migrate existing cache entries. Existing trusted or embed tokens must be
-   reissued after a backend switch; expired informational entries can simply
-   be discarded.
+4. **SQL migration semantics**: switching from the disk backend to RDBMS does
+   not migrate existing cache entries. Existing trusted or embed tokens must
+   be reissued after a backend switch; expired informational entries can
+   simply be discarded.
+5. **No compatibility with python-diskcache data**: 1.0b5 and earlier wrote
+   `cache.db`; the oxide engine writes `diskcache-oxide.sqlite` and never
+   opens the old file. The first start after an upgrade begins cold, so
+   trusted and embed tokens issued before it must be reissued, and the
+   monitoring history restarts. Keep the old directories until a rollback is
+   no longer needed.
 
 ## Security classification (durable+shared vs in-memory)
 
@@ -312,17 +325,23 @@ memory):
 
 ## Tests & docs
 
-- `tests/test_integration_views.py` references diskcache (replay/trusted
-  access integration coverage).
+- `tests/test_kv.py` runs the full contract against the disk store wrapper
+  (`DiskCacheStoreTests`), including the multi-process `add()` race and the
+  thread race; `tests/test_integration_views.py` reads the `auth:` markers
+  through `get_kv_store(...)` rather than a raw library object, so the
+  integration coverage is engine-independent.
 - Docs: `docs/security.rst`, `docs/survey-options.rst` (trusted TTL
   field), `docs/global-options.rst`, `docs/limitations.rst` ("Multi-server
-  and container deployments"; "Rate limiting" uses the same counters).
-  Older analysis docs under `docs/old/` also reference it.
-- Dependency declared in `setup.py` `install_requires` and test extras.
+  and container deployments"; "Rate limiting" uses the same counters),
+  `docs/installation.rst` (Python 3.14 floor).
+  Older analysis docs under `docs/old/` also reference the old library.
+- Dependency declared in `setup.py` `install_requires` and the `test` extra,
+  pinned to `diskcache-oxide==0.5.8`. `python_requires` is `>=3.14` because
+  the engine publishes CPython 3.14/3.15 wheels only.
 
 ## Bottom line
 
-diskcache is load-bearing for **security** (replay protection and
+The disk engine is load-bearing for **security** (replay protection and
 one-time-use via atomic `add()`, fail-closed) and for **analytics**
 (monitoring counters, fail-open). Its main risk surface in production is
 path resolution (cwd dependence) and per-server divergence in multi-server

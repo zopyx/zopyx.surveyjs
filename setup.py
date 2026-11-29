@@ -30,8 +30,6 @@ setup(
         "Framework :: Plone :: 6.2",
         "Framework :: Plone :: Distribution",
         "Programming Language :: Python",
-        "Programming Language :: Python :: 3.12",
-        "Programming Language :: Python :: 3.13",
         "Programming Language :: Python :: 3.14",
         "Operating System :: OS Independent",
         "License :: OSI Approved :: GNU General Public License v2 or later (GPLv2+)",
@@ -55,7 +53,9 @@ setup(
     package_dir={"": "src"},
     include_package_data=True,
     zip_safe=False,
-    python_requires=">=3.12",
+    # diskcache-oxide publishes cp314/cp315 wheels only: there is no wheel
+    # for 3.12 or 3.13, so the floor follows the dependency.
+    python_requires=">=3.14",
     install_requires=[
         "setuptools",
         # -*- Extra requirements: -*-
@@ -79,7 +79,10 @@ setup(
         "llm-deepseek",
         "zopyx.llm-moonshot",
         "sqlmodel",
-        "diskcache",
+        # Rust/SQLite-backed drop-in replacement for the unmaintained
+        # python-diskcache, pinned because 0.x minors can bump the on-disk
+        # format.
+        "diskcache-oxide==0.5.8",
         "PyJWT>=2.8.0",
         "pypdf",
         "langcodes[data]",
@@ -116,7 +119,7 @@ setup(
             "plone.app.robotframework[debug]",
             #            "collective.z3cform.jsonwidget",
             "orjson",
-            "diskcache",
+            "diskcache-oxide==0.5.8",
             "polib",
             # KV facade portability suite (test-only engines)
             "duckdb",
