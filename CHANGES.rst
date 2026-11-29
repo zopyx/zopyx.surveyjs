@@ -2,6 +2,30 @@ Changelog
 =========
 
 
+1.0b7 (unreleased)
+------------------
+
+- Development stack: Plone 6.2.2.1 -> 6.2.3, which carries the Plone security
+  fix 20261110 (remote code execution). The bump also clears every real
+  dependency advisory from the 2026-11-29 audit: pillow 12.3.0 -> 13.0.0,
+  PyJWT 2.13.0 -> 2.15.1, RestrictedPython 8.1 -> 9.0 and pip 21.3.1 -> 26.3
+  come from the 6.2.3 KGS pins. No add-on code changed.
+- The stale local ``[versions]`` pins in ``base.cfg`` (Pillow,
+  RestrictedPython, click, urllib3, robotframework-seleniumlibrary) are
+  removed. They overrode the KGS and were the reason the vulnerability fixes
+  never reached the buildout; ``click`` had also become unsatisfiable for
+  robotframework-browser (>= 8.4.2 vs the pinned 8.3.1).
+- ``soupsieve = 4.1.3`` is pinned explicitly: it is not in the KGS, so
+  buildout kept the installed 2.9.1 forever (four advisories, two HIGH ReDoS).
+  ``protobuf = 7.35.1`` stays pinned because robotframework-browser requires
+  that exact version.
+- Toolchain: zc.buildout 5.2.0 -> 6.0.2 (``buildout.plonetest`` now requires
+  it, and it rejects pip < 25) and setuptools 81.0.0 -> 84.1.0
+  (GHSA-xmj3-9gf7-h52w) in ``requirements.txt``/``pyproject.toml``.
+- Tests on the new stack: 926 zope tests with 0 failures/0 errors/68 skipped,
+  135 pytest cases plus 48 subtests.
+
+
 1.0b6 (released 2026-11-29)
 ---------------------------
 

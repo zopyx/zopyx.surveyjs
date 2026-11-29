@@ -14,7 +14,7 @@ dev = [
     "pip==26.2.2",
     "setuptools==84.1.0",
     "wheel==0.48.0",
-    "zc.buildout==5.2.0",
+    "zc.buildout==6.0.2",
     "pywin32; platform_system == 'Windows'",
     "certifi; platform_system == 'Windows'",
 ]
