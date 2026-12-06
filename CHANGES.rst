@@ -24,6 +24,20 @@ Changelog
   (GHSA-xmj3-9gf7-h52w) in ``requirements.txt``/``pyproject.toml``.
 - Tests on the new stack: 926 zope tests with 0 failures/0 errors/68 skipped,
   135 pytest cases plus 48 subtests.
+- Browser assets: the vendored SurveyJS bundle is upgraded and fully pinned
+  (``fetch_surveyjs.bash`` left plotly floating and hardcoded jsPDF).
+  jsPDF 2.5.1 -> 4.2.1 clears all ten advisories, two of them CRITICAL, and is
+  inside survey-pdf's ``^2.3.0 || ^3 || ^4`` range; SurveyJS 3.2.7 -> 3.2.8,
+  chart.js 4.5.1 -> 4.6.3, plotly pinned at 3.7.0. Quill moves from the
+  unmaintained 1.3.7 CDN build to 2.0.2 (no advisories; 2.0.3 reintroduced an
+  HTML-export XSS advisory that this editor would hit). Verified: the bundle
+  loads, ``window.jspdf.jsPDF`` is present, SurveyPDF constructs jsPDF twice
+  without an error, and the rendered bytes were not captured headlessly -
+  the PDF export needs a click-through before release.
+- Deliberately not upgraded: SurveyJS 3.3.0 (minor, needs the screenshot
+  suite), plotly 4.x (major), and ``survey-core`` in ``data_validation``,
+  which is pinned in ``deno_build.py`` and the validator binaries' provenance
+  metadata.
 
 
 1.0b6 (released 2026-11-29)
