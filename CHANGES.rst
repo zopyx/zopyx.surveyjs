@@ -2,8 +2,8 @@ Changelog
 =========
 
 
-1.0b7 (unreleased)
-------------------
+1.0b7 (released 2026-12-06)
+---------------------------
 
 - Development stack: Plone 6.2.2.1 -> 6.2.3, which carries the Plone security
   fix 20261110 (remote code execution). The bump also clears every real

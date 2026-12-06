@@ -23,9 +23,10 @@ embed surveys and forms.
 
 ## Release notes
 
-**1.0b6** — the local KV stores now use `diskcache-oxide` 0.5.8 instead of
-the unmaintained python-diskcache (breaking: Python floor is 3.14, and the
-disk cache starts cold, so trusted-access and embed tokens must be reissued).
+**1.0b7** — Plone 6.2.3 (security fix 20261110) clears every dependency CVE
+from the 2026-11-29 audit on the Python side, and the vendored browser bundle
+moves to jsPDF 4.2.1, SurveyJS 3.2.8 and Quill 2.0.2. The PDF export and the
+Quill editor styling have not been click-tested yet.
 
 Full version history: [CHANGES.rst](CHANGES.rst). Plone 6.2, Python 3.14.
 
