@@ -2,6 +2,27 @@ Changelog
 =========
 
 
+1.0b8 (unreleased)
+------------------
+
+- Development/Docker stack: Plone 6.2.3 -> 6.2.4. ``test_plone60.cfg``
+  extends ``https://dist.plone.org/release/6.2.4/versions.cfg`` and points
+  ``find-links`` at the same release, so the Docker image (built by running
+  the buildout chain) and the test suite both resolve 6.2.4.
+- The 6.2.4 KGS moves Zope 6.2 -> 6.4 and adds security overrides for
+  ``AccessControl`` 7.9, ``filelock`` 4.3.3 and ``soupsieve`` 4.1.4; it also
+  raises robotframework-browser 20.6.0 -> 21.1.0, click 8.5.0 -> 8.5.1 and
+  certifi 2026.10.23 -> 2026.11.20.
+- ``base.cfg``: the local ``soupsieve = 4.1.3`` pin is removed because
+  soupsieve is now in the KGS (4.1.4) - a local pin would shadow it.
+  ``protobuf = 7.35.1`` stays (robotframework-browser 21.1.0 still requires
+  that exact version).
+- Toolchain in ``requirements.txt``/``pyproject.toml`` follows the 6.2.4
+  release requirements: pip 26.2.2 -> 26.3, setuptools 84.1.0 -> 84.2.1,
+  zc.buildout 6.0.2 -> 6.1.0.
+- Tests on the new stack: 926 zope tests with 0 failures/0 errors/68 skipped
+  and 135 pytest cases, all passing.
+
 1.0b7 (released 2026-12-06)
 ---------------------------
 
