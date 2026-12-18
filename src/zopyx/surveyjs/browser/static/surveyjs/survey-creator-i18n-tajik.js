@@ -1,5 +1,5 @@
 /*!
- * SurveyJS Creator v3.2.7
+ * SurveyJS Creator v3.4.0
  * (c) 2015-2026 Devsoft Baltic OÜ - http://surveyjs.io/
  * Github: https://github.com/surveyjs/survey-creator
  * License: https://surveyjs.io/Licenses#SurveyCreator
@@ -89,7 +89,6 @@
       saved: "Сабтшуда",
       // propertyEditorError: "Error",
       saveError: "Хатогӣ! Қиммати тағйиркунак сабт нашудааст.",
-      // translationPropertyGridTitle: "Language Settings",
       // themePropertyGridTitle: "Theme Settings",
       // addLanguageTooltip: "Add Language",
       // translationLanguages: "Languages",

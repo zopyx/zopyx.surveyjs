@@ -26,6 +26,13 @@ Changelog
   Vercel container build, proxy configuration, source exclusions and root
   redirect are added; the legacy GHCR/remote-server push deployment and the
   scheduled remote restart are removed.
+- SurveyJS: upgrade the vendored renderer, creator, analytics, PDF and theme
+  assets from 3.2.8 to 3.4.0 and refresh the creator translations. The
+  server-side validator moves from survey-core 3.2.7 to 3.4.0, with matching
+  ``package.json``/``bun.lock`` and ``deno_build.py`` pins and updated docs.
+  Verified with 56 JavaScript syntax checks, a local browser running 3.4.0,
+  39 passing Playwright screenshot tests (2 skipped), and valid/invalid
+  fixtures through Bun, the rebuilt Deno binary and the Python wrapper.
 
 1.0b7 (released 2026-12-06)
 ---------------------------

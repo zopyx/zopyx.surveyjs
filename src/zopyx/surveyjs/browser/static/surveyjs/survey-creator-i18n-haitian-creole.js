@@ -1,5 +1,5 @@
 /*!
- * SurveyJS Creator v3.2.7
+ * SurveyJS Creator v3.4.0
  * (c) 2015-2026 Devsoft Baltic OÜ - http://surveyjs.io/
  * Github: https://github.com/surveyjs/survey-creator
  * License: https://surveyjs.io/Licenses#SurveyCreator
@@ -195,6 +195,23 @@
       expressionSyntaxError: "Erè sentaks",
       // [Auto-translated] "Semantic error."
       expressionSemanticsError: "Erè semantik",
+      // [Auto-translated] "Did you mean {0}?"
+      expressionDidYouMean: "Ou te vle di {0}?",
+      // [Auto-translated] "Insert question or variable"
+      expressionInsertVariable: "Mete kesyon oswa varyab",
+      // [Auto-translated] "Insert function"
+      expressionInsertFunction: "Fonksyon insert",
+      // [Auto-translated] "Type to search..."
+      expressionPickerSearchPlaceholder: "Tape pou chèche...",
+      // [Auto-translated] "Suggestions"
+      expressionSuggestions: "Sijesyon",
+      // [Auto-translated] "Returns: {0}"
+      expressionFunctionReturns: "Retounen: {0}",
+      // {0} the function's return type
+      // [Auto-translated] "Show details"
+      expressionShowDetails: "Detay montre a",
+      // [Auto-translated] "Hide details"
+      expressionHideDetails: "Kache detay yo",
       // "Toolbox"
       toolbox: "Bwat zouti",
       // [Auto-translated] "Search"
@@ -235,8 +252,6 @@
       saved: "Sove",
       // "Error! Editor content is not saved."
       saveError: "Erè! Kontni editè a pa sove.",
-      // "Language Settings"
-      translationPropertyGridTitle: "Anviwònman Lang",
       // "Theme Settings"
       themePropertyGridTitle: "Anviwònman tèm",
       // "Add Language"
@@ -251,6 +266,10 @@
       translationShowAllStrings: "Tout fisèl",
       // "Used Strings Only"
       translationShowUsedStringsOnly: "Itilize kòd sèlman",
+      // [Auto-translated] "Used Strings"
+      translationUsedStrings: "Kòd Itilize",
+      // [Auto-translated] "Strings to show"
+      translationStringsFilter: "Kòd pou montre",
       // "All Pages"
       translationShowAllPages: "Tout Paj",
       // "No strings to translate. Please change the filter."
@@ -275,6 +294,10 @@
       translationSource: "Sous:",
       // "Target: "
       translationTarget: "Sib:",
+      // [Auto-translated] "Element"
+      translationColumnElement: "Eleman",
+      // [Auto-translated] "String"
+      translationColumnString: "String",
       // [Auto-translated] "Source language"
       translationSourceLanguage: "Lang sous la",
       // [Auto-translated] "Target language"
@@ -283,10 +306,24 @@
       translationProgress: "{0} nan {1} strings tradui",
       // [Auto-translated] "Are you certain you wish to delete all translated strings for the selected language?"
       translationClearProgress: "Èske ou sèten ou vle efase tout fisèl tradui pou lang lan chwazi?",
-      // [Auto-translated] "Form View"
-      translationSideBySideViewForm: "Fòm View",
-      // [Auto-translated] "Grid View"
-      translationSideBySideViewGrid: "Gade kadriyaj",
+      // [Auto-translated] "Form"
+      translationSideBySideViewForm: "Fòm",
+      // [Auto-translated] "Grid"
+      translationSideBySideViewGrid: "Kadriyaj",
+      // [Auto-translated] "View"
+      translationView: "Gade",
+      // [Auto-translated] "Translate Manually"
+      translationTranslateManually: "Tradui Manyèlman",
+      // [Auto-translated] "Clear All"
+      translationClearAll: "Efase Tout",
+      // [Auto-translated] "Clear all translations for {0}?"
+      translationClearAllTitle: "Efase tout tradiksyon pou {0}?",
+      // [Auto-translated] "You will not be able to restore it"
+      translationClearAllMessage: "Ou pap kapab retabli li",
+      // [Auto-translated] "Actions"
+      translationActions: "Aksyon",
+      // [Auto-translated] "Download as CSV"
+      translationDownloadCSV: "Telechaje kòm CSV",
       // [Auto-translated] "Translate strings"
       translateStrings: "Tradwi strings",
       // [Auto-translated] "Survey Strings"
@@ -309,6 +346,8 @@
       surveyJsonImportButton: "Enpòte",
       // "Copy to clipboard"
       surveyJsonCopyButton: "Kopi nan clipboard",
+      // [Auto-translated] "Format JSON"
+      surveyJsonFormatButton: "Fòma JSON",
       // "Reset theme settings to default"
       themeResetButton: "Reyajiste anviwònman tèm nan default",
       // "Do you really want to reset the theme? All your customizations will be lost."
@@ -853,36 +892,54 @@
         expression: "Ekspresyon"
       },
       filter: {
-        // [Auto-translated] "Data source"
-        source: "Sous done",
-        // [Auto-translated] "Show filter chips"
-        allowFastMode: "Montre chip filtè yo",
-        // [Auto-translated] "Show the Filters button"
-        allowAdvancedMode: "Montre bouton Filtè yo",
-        // [Auto-translated] "Show search"
-        showSearch: "Montre rechèch",
-        // [Auto-translated] "Search in"
-        searchFields: "Chèche nan",
-        // [Auto-translated] "Presets"
-        items: "Predefini",
+        // [Auto-translated] "Question to filter"
+        targetQuestion: "Kesyon pou filtre",
+        // [Auto-translated] "Filter fields"
+        fields: "Chan filtè yo",
+        // [Auto-translated] "Show quick filters"
+        showQuickFilters: "Montre filtè rapid",
+        // [Auto-translated] "Show search bar"
+        showSearchBar: "Montre ba rechèch",
+        // [Auto-translated] "Fields to search"
+        searchFields: "Chan pou chèche",
+        // [Auto-translated] "Search placeholder text"
+        searchPlaceholder: "Chèche tèks ranplasan",
+        // [Auto-translated] "Show the All Filters button"
+        showAllFiltersButton: "Montre bouton Tout Filtè yo",
+        // [Auto-translated] "Filter presets"
+        presets: "Predefini filtè",
         // [Auto-translated] "Default preset"
-        defaultItem: "Predefini default",
-        // [Auto-translated] "Allow multiple presets"
-        allowMultipleItems: "Pèmèt plizyè predefini",
-        // [Auto-translated] "Allow respondents to add presets"
-        allowAddItems: "Pèmèt moun ki reponn yo ajoute predefini"
+        defaultPreset: "Predefini default",
+        // [Auto-translated] "Show presets"
+        showPresets: "Montre preset yo",
+        // [Auto-translated] "Allow users to edit presets"
+        allowEditPresets: "Pèmèt itilizatè yo modifye predefini",
+        // [Auto-translated] "Allow users to add presets"
+        allowAddPresets: "Pèmèt itilizatè yo ajoute predefini",
+        // [Auto-translated] "Allow users to delete presets"
+        allowDeletePresets: "Pèmèt itilizatè yo efase predefini"
       },
-      filteritem: {
+      filterpreset: {
         // [Auto-translated] "Preset name"
         name: "Non predefini",
         // [Auto-translated] "Preset title"
         title: "predefini",
         // [Auto-translated] "Filter expression"
         expression: "Ekspresyon filtè",
-        // [Auto-translated] "Allow editing"
-        allowEdit: "Pèmèt edisyon",
-        // [Auto-translated] "Allow deleting"
-        allowDelete: "Pèmèt efase"
+        // [Auto-translated] "Allow users to edit this preset"
+        allowEdit: "Pèmèt itilizatè yo modifye preset sa a",
+        // [Auto-translated] "Allow users to delete this preset"
+        allowDelete: "Pèmèt itilizatè yo efase preset sa a"
+      },
+      filterfield: {
+        // [Auto-translated] "Field name"
+        name: "Non chan an",
+        // [Auto-translated] "Field title"
+        title: "teren an",
+        // [Auto-translated] "Available operators"
+        operators: "Operatè ki disponib",
+        // [Auto-translated] "Show in quick filters"
+        showInQuickFilters: "Montre nan filtè rapid"
       },
       sortcriterion: {
         // [Auto-translated] "Sort by"
@@ -945,9 +1002,7 @@
         // "Each option in a separate column"
         showInMultipleColumns: "Chak opsyon nan yon kolòn separe",
         // [Auto-translated] "Allow sorting by this column"
-        allowSort: "Pèmèt klasman pa kolòn sa a",
-        // [Auto-translated] "Allow filtering by this column"
-        allowFiltering: "Pèmèt filtraj pa kolòn sa a"
+        allowSort: "Pèmèt klasman pa kolòn sa a"
       },
       matrixcolumn: {
         // [Auto-translated] "Clear others in the same row"
@@ -1140,7 +1195,9 @@
       // [Auto-translated] "No sort levels"
       "listIsEmpty@sortCriteria": "Pa gen nivo sòt",
       // [Auto-translated] "No presets"
-      "listIsEmpty@filterItems": "Pa gen predefinisyon",
+      "listIsEmpty@filterPresets": "Pa gen predefinisyon",
+      // [Auto-translated] "No fields"
+      "listIsEmpty@filterFields": "Pa gen chan",
       // "Add new choice"
       "addNew@choices": "Ajoute nouvo chwa",
       // [Auto-translated] "Add rating value"
@@ -1168,7 +1225,9 @@
       // [Auto-translated] "Add sort level"
       "addNew@sortCriteria": "Ajoute triye nivo",
       // [Auto-translated] "Add preset"
-      "addNew@filterItems": "Ajoute preset",
+      "addNew@filterPresets": "Ajoute preset",
+      // [Auto-translated] "Add field"
+      "addNew@filterFields": "Ajoute chan",
       // "Value"
       value: "Valè",
       // "Text"
@@ -1283,10 +1342,6 @@
       pageSize: "Ranje pou chak paj",
       // [Auto-translated] "Allow users to sort rows"
       allowSort: "Pèmèt itilizatè yo sòt ranje ranje",
-      // [Auto-translated] "Allow filtering by this question"
-      allowFiltering: "Pèmèt filtraj pa kesyon sa a",
-      // [Auto-translated] "Filter operators"
-      filterOperators: "Operatè filtè",
       // [Auto-translated] "Maximum sort levels"
       maxSortLevel: "Nivo maksimòm sòt",
       // [Auto-translated] "Default sort order"
@@ -1347,6 +1402,8 @@
       ruleIsNotSet: "Règ pa kòrèk",
       // "Add to the survey results"
       includeIntoResult: "Ajoute nan rezilta sondaj yo",
+      // [Auto-translated] "Calculate only on survey completion"
+      calculateOnComplete: "Kalkile sèlman lè sondaj la fini",
       // "Make the title and description visible"
       showTitle: "Fè tit la ak deskripsyon vizib",
       // "Select a survey language"
@@ -1377,6 +1434,10 @@
       completeText: 'Tèks bouton "Ranpli Sondaj".',
       // "\"Review Answers\" button text"
       previewText: 'Tèks bouton "Revize Repons".',
+      // [Auto-translated] "Show the preview page in navigation"
+      showPreviewInNavigation: "Montre paj aperçu a nan navigasyon",
+      // [Auto-translated] "Preview page title in navigation"
+      previewNavigationTitle: "Previzyon paj la nan navigasyon",
       // "\"Edit Answer\" button text"
       editText: 'Tèks bouton "Edite Repons".',
       // "\"Start Survey\" button text"
@@ -1845,8 +1906,8 @@
         sliderSettings: "Anviwònman koulis",
         // [Auto-translated] "Filter Settings"
         filterSettings: "Anviwònman Filtè",
-        // [Auto-translated] "Presets"
-        presets: "Predefini",
+        // [Auto-translated] "Filter Presets"
+        filterPresets: "Predefini Filtè",
         // "Choices from a Web Service"
         choicesByUrl: "Chwa nan yon sèvis entènèt",
         // "Numbering"
@@ -2582,6 +2643,10 @@
         // "Hidden"
         off: "Kache"
       },
+      progressBarNavigationTextLocation: {
+        // [Auto-translated] "Inline"
+        inline: "An liy"
+      },
       // "Sum"
       sum: "Sòm",
       // "Count"
@@ -3119,17 +3184,23 @@
         progressBarLocation: 'Mete kote ba pwogrè a. Valè "Oto" a montre ba pwogrè a anwo oswa anba tèt sondaj la.'
       },
       filter: {
-        // [Auto-translated] "Select a dynamic matrix, a dropdown matrix or a dynamic panel whose rows or panels the filter narrows down."
-        source: "Chwazi yon matris dinamik, yon matris desann oswa yon panèl dinamik kote filtè a limite ranje oswa panèl yo.",
+        // [Auto-translated] "Select a Multi-Select Matrix or Dynamic Matrix to filter its rows, or a Dynamic Panel to filter its entries."
+        targetQuestion: "Chwazi yon Matris Multi-Seleksyon oswa Matris Dinamik pou filtre ranje li yo, oswa yon Panèl Dinamik pou filtre antre li yo.",
+        // [Auto-translated] "When you select a question under **Question to filter**, Survey Creator adds its visible matrix columns or panel questions as filter fields. Remove fields to exclude them from filtering and search. You can also add fields based on hidden columns or questions."
+        fields: "Lè ou chwazi yon kesyon anba **Kesyon pou filtre**, Survey Creator ajoute kolòn matris vizib oswa kesyon panèl li yo kòm chan filtè. Retire chan pou ekskli yo nan filtraj ak rechèch. Ou ka ajoute tou chan ki baze sou kolòn kache oswa kesyon.",
         // [Auto-translated] "The preset applied when the survey starts."
-        defaultItem: "Preset la aplike lè sondaj la kòmanse."
+        defaultPreset: "Preset la aplike lè sondaj la kòmanse.",
+        // [Auto-translated] "The search bar looks for matches in the selected fields. Leave empty to search in all available fields."
+        searchFields: "Ba rechèch la chèche matche nan chan ki chwazi yo. Kite vid pou chèche nan tout chan ki disponib yo."
       },
-      filteritem: {
+      filterpreset: {
         // [Auto-translated] "Use field names in curly brackets, for example: {price} < 20 and {category} anyof ['Beverages']."
         expression: "Sèvi ak non chan yo nan parantèz, pa egzanp: {price} < 20 ak {category} anyof ['Drinks']."
       },
-      // [Auto-translated] "Limits the operators respondents can use to filter by this field. Leave empty to allow all operators that suit the field."
-      filterOperators: "Limite operatè yo ka itilize pou filtre pa chan sa a. Kite vid pou pèmèt tout operatè ki adapte ak chan an.",
+      filterfield: {
+        // [Auto-translated] "Select the operators users can apply when filtering by this field. Leave empty to offer all operators supported by the field type."
+        operators: "Chwazi operatè itilizatè yo ka aplike lè w ap filtre pa chan sa a. Kite vid pou ofri tout operatè ki sipòte pa tip chan an."
+      },
       matrixdropdowncolumn: {
         // "A column ID that is not visible to respondents."
         name: "Yon ID kolòn ki pa vizib pou moun ki reponn yo.",
@@ -3208,6 +3279,8 @@
       navigationButtonsLocation: "Mete kote bouton navigasyon yo sou yon paj.",
       // "Enable the preview page with all or answered questions only."
       showPreviewBeforeComplete: "Aktive paj preview la ak tout kesyon oswa kesyon yo reponn sèlman.",
+      // [Auto-translated] "Adds the preview page as the last step to the table of contents and to the progress bar of the \"Pages\" type."
+      showPreviewInNavigation: 'Ajoute paj aperçu a kòm dènye etap nan tab kontni an ak nan ba pwogrè tip "Pages" lan.',
       // "Applies to all questions within the survey. This setting can be overridden by title alignment rules at lower levels: panel, page, or question. A lower-level setting will override those on a higher level."
       questionTitleLocation: "Aplike pou tout kesyon ki nan sondaj la. Anviwònman sa a ka pase sou règ aliyman tit nan nivo ki pi ba yo: panèl, paj, oswa kesyon. Yon anviwònman ki pi ba yo pral pase sou tèt moun ki sou yon nivo ki pi wo.",
       // "A symbol or a sequence of symbols indicating that an answer is required."
@@ -3242,6 +3315,8 @@
       calculatedValues: "Varyab koutim sèvi kòm varyab entèmedyè oswa oksilyè yo itilize nan kalkil fòm. Yo pran entrées repond kòm valè sous. Chak varyab koutim gen yon non inik ak yon ekspresyon li baze sou.",
       // "Select if you wish the calculated value of the expression to be saved along with survey results."
       includeIntoResult: "Chwazi si ou vle valè kalkile ekspresyon an sove ansanm ak rezilta sondaj la.",
+      // [Auto-translated] "When selected, the value stays empty until the respondent completes the survey. Leave this setting off if the value needs to update as answers change, or if a condition, trigger, or other expression uses it during the survey."
+      calculateOnComplete: "Lè li chwazi, valè a rete vid jiskaske moun k ap reponn lan fini sondaj la. Kite anviwònman sa a etenn si valè a bezwen mete ajou lè repons yo chanje, oswa si yon kondisyon, deklanche, oswa lòt ekspresyon itilize li pandan sondaj la.",
       // "A trigger is an event or condition that is based on an expression. Once the expression is evaluated to \"true\", a trigger sets off an action. Such an action can optionally have a target question it affects."
       triggers: 'Yon deklanche se yon evènman oswa kondisyon ki baze sou yon ekspresyon. Yon fwa ke ekspresyon an evalye a "vrè", yon deklanche deklanche yon aksyon. Yon aksyon sa yo ka opsyonèlman gen yon kesyon sib li afekte.',
       // "Choose whether or not to clear values for questions hidden by conditional logic and when to do it."
@@ -4116,8 +4191,10 @@
           loop: "Deklannche fòme yon bouk nan valè yo mete: {setRoots}."
         },
         "cycle/value-write": {
-          // [Auto-translated] "The {label} reads the value it writes itself - it runs only when another value changes, so it never runs at all."
-          self: "{etikèt} li valè li li tèt li - li kouri sèlman lè yon lòt valè chanje, kidonk li pa janm kouri ditou.",
+          // [Auto-translated] "The {label} computes the value it writes from that value itself - each run starts from the previous result, so the value depends on how many times it runs."
+          self: "{label} la kalkile valè li ekri a soti nan valè sa a li menm - chak kouri kòmanse ak rezilta anvan an, kidonk valè a depann de konbyen fwa li kouri.",
+          // [Auto-translated] "The {label} only copies the value it writes, so it never sets a value."
+          copiesItself: "{label} la sèlman kopye valè li ekri a, kidonk li pa janm fikse yon valè.",
           // [Auto-translated] "Values are written in a loop: {chain}. Each write reruns the expressions that read it, so the final values depend on the order the questions are answered in."
           loop: "Valè yo ekri nan yon bouk: {chèn}. Chak ekri repete ekspresyon yo ki li li, kidonk valè final yo depann sou lòd la kesyon yo reponn nan."
         },
@@ -4604,6 +4681,300 @@
           title: "Kolòn 3"
         }
       ]
+    },
+    expressionFunctions: {
+      age: {
+        // [Auto-translated] "Calculates the number of full years since a birth date."
+        description: "Kalkile kantite ane konplè depi dat nesans.",
+        params: {
+          // [Auto-translated] "The date of birth, usually read from a question such as {birthdate}."
+          birthdate: "Dat nesans lan, anjeneral li soti nan yon kesyon tankou {dat nesans}."
+        }
+      },
+      avg: {
+        // [Auto-translated] "Calculates the average of numbers provided individually or in arrays."
+        description: "Kalkile mwayèn nimewo yo bay youn pa youn oswa nan tab.",
+        params: {
+          // [Auto-translated] "Individual numbers or arrays of numbers to average."
+          values: "Nimewo endividyèl oswa tablo nimewo pou mwayèn."
+        }
+      },
+      avgInArray: {
+        // [Auto-translated] "Calculates the average of the numbers from a specified data field in a collection of items."
+        description: "Kalkile mwayèn nimewo yo soti nan yon chan done espesifye nan yon koleksyon atik.",
+        params: {
+          // [Auto-translated] "The collection of items to read, such as a Multi-Select Matrix, Dynamic Matrix, or Dynamic Panel answer referenced as `{orders}`."
+          question: "Koleksyon atik pou li, tankou yon repons Multi-Select Matrix, Dynamic Matrix, oswa Dynamic Panel ki refere kòm '{orders}'.",
+          // [Auto-translated] "The quoted name of the data field to average, such as a matrix column or panel question named `'quantity'`."
+          valueField: "Non chan done a ki site pou mwayèn, tankou yon kolòn matris oswa kesyon panèl ki rele ''quantity''.",
+          // [Auto-translated] "An expression that selects items by their field values, such as `{price} > 0`."
+          filter: "Yon ekspresyon ki chwazi atik yo selon valè chan yo, tankou '{price} > 0'."
+        }
+      },
+      count: {
+        // [Auto-translated] "Counts individual values and array items together, including items in nested arrays. Skips `null` and `undefined`."
+        description: "Konte valè endividyèl ak atik tablo ansanm, enkli atik nan tablo anndan yo. Sote 'null' ak 'undefined'.",
+        params: {
+          // [Auto-translated] "Individual values or arrays of values to count."
+          values: "Valè endividyèl oswa tablo valè pou konte."
+        }
+      },
+      countInArray: {
+        // [Auto-translated] "Counts how many items have a nonempty value in the specified data field."
+        description: "Konte konbyen atik ki gen yon valè ki pa vid nan chan done espesifye a.",
+        params: {
+          // [Auto-translated] "The collection of items to read, such as a Multi-Select Matrix, Dynamic Matrix, or Dynamic Panel answer referenced as `{orders}`."
+          question: "Koleksyon atik pou li, tankou yon repons Multi-Select Matrix, Dynamic Matrix, oswa Dynamic Panel ki refere kòm '{orders}'.",
+          // [Auto-translated] "The quoted name of the data field to check for a value, such as a matrix column or panel question named `'quantity'`."
+          valueField: "Non chan done a site pou verifye yon valè, tankou yon kolòn matris oswa kesyon panèl ki rele ''quantity''.",
+          // [Auto-translated] "An expression that selects items by their field values, such as `{price} > 0`."
+          filter: "Yon ekspresyon ki chwazi atik yo selon valè chan yo, tankou '{price} > 0'."
+        }
+      },
+      currentDate: {
+        // [Auto-translated] "Returns the current date and time."
+        description: "Retounen dat ak lè aktyèl la."
+      },
+      currentYear: {
+        // [Auto-translated] "Obsolete. Use the year() function instead."
+        description: "Demode. Sèvi ak fonksyon year() pito."
+      },
+      dateAdd: {
+        // [Auto-translated] "Shifts a date by a given number of time units."
+        description: "Chanje yon dat pa yon kantite inite tan bay.",
+        params: {
+          // [Auto-translated] "The date to shift."
+          date: "Dat pou chanje.",
+          // [Auto-translated] "Number of units to add. Use a negative number to subtract."
+          numberToAdd: "Kantite inite pou ajoute. Itilize yon nimewo negatif pou soustra.",
+          // [Auto-translated] "Unit to add or subtract. Use 'days' (default), 'hours', 'minutes', 'seconds', 'months', or 'years'."
+          interval: "Inite pou ajoute oswa soustra. Itilize 'jou' (default), 'èdtan', 'minit', 'segonn', 'mwa', oswa 'ane'."
+        }
+      },
+      dateDiff: {
+        // [Auto-translated] "Measures the difference between two dates in the requested unit."
+        description: "Mezire diferans ki genyen ant de dat nan inite mande a.",
+        params: {
+          // [Auto-translated] "The start date for the comparison."
+          fromDate: "Dat kòmansman konparezon an.",
+          // [Auto-translated] "The end date for the comparison."
+          toDate: "Dat fen konparezon an.",
+          // [Auto-translated] "Unit of the result. Use 'days' (default), 'hours', 'minutes', 'seconds', 'months', or 'years'."
+          interval: "Inite rezilta a. Itilize 'jou' (default), 'èdtan', 'minit', 'segonn', 'mwa', oswa 'ane'."
+        }
+      },
+      day: {
+        // [Auto-translated] "Extracts the day of the month from a date as a number from 1 to 31."
+        description: "Ekstrè jou mwa a nan yon dat kòm yon nimewo soti nan 1 rive 31.",
+        params: {
+          // [Auto-translated] "A date value, such as {startDate}. Uses today's date if omitted or empty."
+          date: "Yon valè dat, tankou {startDate}. Sèvi ak dat jodi a si li te omèt oswa vid."
+        }
+      },
+      diffDays: {
+        // [Auto-translated] "Obsolete. Use the diffDays() function instead."
+        description: "Demode. Sèvi ak fonksyon diffDays() pito."
+      },
+      displayValue: {
+        // [Auto-translated] "Looks up the display text for a question's answer."
+        description: "Li chèche tèks ekspozisyon an pou jwenn repons yon kesyon.",
+        params: {
+          // [Auto-translated] "The quoted name of the question, such as 'q1'."
+          questionName: "Non kesyon an site, tankou 'q1'.",
+          // [Auto-translated] "The answer to look up, such as a choice's stored value. Uses the current answer if omitted or empty."
+          value: "Repons pou chèche, tankou valè ki estoke yon chwa. Itilize repons aktyèl la si li te omèt oswa vid."
+        }
+      },
+      getComment: {
+        // [Auto-translated] "Returns the comment a respondent entered for a question: the one of a given choice, or of the 'Other' item and the question comment."
+        description: "Retounen kòmantè yon repondan te antre pou yon kesyon: sa ki gen yon chwa, oswa atik 'Lòt' la ak kòmantè kesyon an.",
+        params: {
+          // [Auto-translated] "Quoted: 'q1'"
+          questionName: "Sitou: 'q1'"
+        }
+      },
+      getDate: {
+        // [Auto-translated] "Converts a value to a JavaScript Date."
+        description: "Konvèti yon valè an yon Dat JavaScript.",
+        params: {
+          // [Auto-translated] "A date question's answer or a date string, such as '2026-01-15'."
+          value: "Repons yon kesyon dat oswa yon chèn dat, tankou '2026-01-15'."
+        }
+      },
+      getYear: {
+        // [Auto-translated] "Obsolete. Use the year() function instead."
+        description: "Demode. Sèvi ak fonksyon year() pito."
+      },
+      hasValue: {
+        // [Auto-translated] "Returns true when the survey data holds the key, even when its value is empty (\"\", null, {} or []), and false when the key is missing."
+        description: 'Retounen vre lè done sondaj la kenbe kle a, menm lè valè li vid ("", null, {} oswa []), epi fo lè kle a manke.',
+        params: {
+          // [Auto-translated] "A value name or a path, quoted: 'q1', 'panel.q1', 'matrix.row1.col1'"
+          name: "Yon non valè oswa yon chemen, site: 'q1', 'panel.q1', 'matrix.row1.col1'"
+        }
+      },
+      iif: {
+        // [Auto-translated] "Chooses between two values based on a condition."
+        description: "Chwazi ant de valè selon yon kondisyon.",
+        params: {
+          // [Auto-translated] "An expression that determines which value to return."
+          condition: "Yon ekspresyon ki detèmine ki valè pou retounen.",
+          // [Auto-translated] "The result when the condition is truthy."
+          valueIfTrue: "Rezilta a se lè kondisyon an se verite.",
+          // [Auto-translated] "The result when the condition is falsy."
+          valueIfFalse: "Rezilta a lè kondisyon an fo."
+        }
+      },
+      isContainerReady: {
+        // [Auto-translated] "Returns true if every question in the specified page or panel passes validation."
+        description: "Retounen vre si chak kesyon nan paj oswa panèl espesifye a pase validasyon.",
+        params: {
+          // [Auto-translated] "The quoted name of the page or panel to validate, such as 'page1'."
+          nameOfPanelOrPage: "Non paj oswa panèl ki site a, tankou 'page1'."
+        }
+      },
+      isDisplayMode: {
+        // [Auto-translated] "Returns true when the survey is in read-only display mode or preview mode."
+        description: "Retounen vre lè sondaj la nan mòd ekspozisyon sèlman lekti oswa mòd previzyon."
+      },
+      max: {
+        // [Auto-translated] "Finds the largest number among individual arguments and array items."
+        description: "Jwenn pi gwo kantite nan mitan agiman endividyèl ak atik tablo yo.",
+        params: {
+          // [Auto-translated] "Individual numbers or arrays of numbers to compare."
+          values: "Nimewo endividyèl oswa seri nimewo pou konpare."
+        }
+      },
+      maxInArray: {
+        // [Auto-translated] "Finds the largest number in a data field. Returns that number or a value from another field in the same item."
+        description: "Jwenn nimewo ki pi gwo nan yon chan done. Retounen nimewo sa a oswa yon valè ki soti nan yon lòt chan nan menm atik la.",
+        params: {
+          // [Auto-translated] "The collection of items to read, such as a Multi-Select Matrix, Dynamic Matrix, or Dynamic Panel answer referenced as `{orders}`."
+          question: "Koleksyon atik pou li, tankou yon repons Multi-Select Matrix, Dynamic Matrix, oswa Dynamic Panel ki refere kòm '{orders}'.",
+          // [Auto-translated] "The quoted name of the data field to compare, such as a matrix column or panel question named `'price'`."
+          valueField: "Non chan done a site pou konpare, tankou yon kolòn matris oswa yon kesyon panèl ki rele ''pri''.",
+          // [Auto-translated] "A quoted data field name or a filter expression. If you pass a field name, the result comes from the item with the largest number."
+          returnFieldOrFilter: "Yon non chan done ak sitasyon oswa yon ekspresyon filtè. Si ou pase yon non chan, rezilta a soti nan atik ki gen pi gwo nimewo a.",
+          // [Auto-translated] "An expression that selects items by their field values, such as `{price} > 0`. Use this parameter when `returnFieldOrFilter` specifies a data field."
+          filter: "Yon ekspresyon ki chwazi atik selon valè chan yo, tankou '{price} > 0'. Sèvi ak paramèt sa a lè 'returnFieldOrFilter' presize yon chan done."
+        }
+      },
+      min: {
+        // [Auto-translated] "Finds the smallest number among individual arguments and array items."
+        description: "Jwenn pi piti kantite nan agiman endividyèl ak atik tablo yo.",
+        params: {
+          // [Auto-translated] "Individual numbers or arrays of numbers to compare."
+          values: "Nimewo endividyèl oswa seri nimewo pou konpare."
+        }
+      },
+      minInArray: {
+        // [Auto-translated] "Finds the smallest number in a data field. Returns that number or a value from another field in the same item."
+        description: "Jwenn nimewo ki pi piti nan yon chan done. Retounen nimewo sa a oswa yon valè ki soti nan yon lòt chan nan menm atik la.",
+        params: {
+          // [Auto-translated] "The collection of items to read, such as a Multi-Select Matrix, Dynamic Matrix, or Dynamic Panel answer referenced as `{orders}`."
+          question: "Koleksyon atik pou li, tankou yon repons Multi-Select Matrix, Dynamic Matrix, oswa Dynamic Panel ki refere kòm '{orders}'.",
+          // [Auto-translated] "The quoted name of the data field to compare, such as a matrix column or panel question named `'price'`."
+          valueField: "Non chan done a site pou konpare, tankou yon kolòn matris oswa yon kesyon panèl ki rele ''pri''.",
+          // [Auto-translated] "A quoted data field name or a filter expression. If you pass a field name, the result comes from the item with the smallest number."
+          returnFieldOrFilter: "Yon non chan done sitasyon oswa yon ekspresyon filtè. Si ou pase yon non chan, rezilta a soti nan atik ki gen nimewo ki pi piti a.",
+          // [Auto-translated] "An expression that selects items by their field values, such as `{price} > 0`. Use this parameter when `returnFieldOrFilter` specifies a data field."
+          filter: "Yon ekspresyon ki chwazi atik selon valè chan yo, tankou '{price} > 0'. Sèvi ak paramèt sa a lè 'returnFieldOrFilter' presize yon chan done."
+        }
+      },
+      month: {
+        // [Auto-translated] "Extracts the month from a date as a number from 1 (January) to 12 (December)."
+        description: "Ekstrè mwa a soti nan yon dat kòm yon nimewo soti 1 (janvye) rive 12 (desanm).",
+        params: {
+          // [Auto-translated] "A date value, such as {startDate}. Uses today's date if omitted or empty."
+          date: "Yon valè dat, tankou {startDate}. Sèvi ak dat jodi a si li te omèt oswa vid."
+        }
+      },
+      propertyValue: {
+        // [Auto-translated] "Obsolete. Use a property reference such as `{$q1.visible}` instead."
+        description: "Demode. Itilize yon referans pwopriyete tankou '$q 1.visible}' pito.",
+        params: {
+          // [Auto-translated] "The quoted name of the question, such as 'q1'."
+          questionName: "Non kesyon an site, tankou 'q1'.",
+          // [Auto-translated] "The quoted name of the property to read, such as 'visible'."
+          propertyName: "Non pwopriyete a site a, tankou 'vizib'."
+        }
+      },
+      round: {
+        // [Auto-translated] "Rounds a number to the nearest value at the specified precision."
+        description: "Awondi yon nimewo nan valè ki pi pre a nan presizyon espesifye a.",
+        params: {
+          // [Auto-translated] "The number to round."
+          num: "Nimewo pou wonn.",
+          // [Auto-translated] "Number of decimal places. Defaults to 0 for rounding to a whole number."
+          precision: "Kantite desimal yo. Default a 0 pou awondi nan yon nimewo antye."
+        }
+      },
+      substring: {
+        // [Auto-translated] "Extracts a portion of text using zero-based character positions."
+        description: "Ekstrè yon pati tèks lè l sèvi avèk pozisyon karaktè ki baze sou zewo.",
+        params: {
+          // [Auto-translated] "The text to extract from. Numbers are converted to strings before characters are extracted."
+          text: "Tèks pou ekstrè ladan l. Nimewo yo konvèti an chèn anvan yo ekstrè karaktè yo.",
+          // [Auto-translated] "Zero-based position of the first character to include."
+          start: "Pozisyon zewo pou premye karaktè ki enkli a.",
+          // [Auto-translated] "Zero-based position of the first character to leave out. Defaults to the end of the text."
+          end: "Pozisyon zewo pou premye karaktè pou kite deyò. Default nan fen tèks la."
+        }
+      },
+      sum: {
+        // [Auto-translated] "Adds numbers from individual arguments and arrays, including nested arrays."
+        description: "Ajoute nimewo ki soti nan agiman endividyèl ak tablo, enkli tablo anndan yo.",
+        params: {
+          // [Auto-translated] "Individual numbers or arrays of numbers to add."
+          values: "Nimewo endividyèl oswa tablo nimewo pou ajoute."
+        }
+      },
+      sumInArray: {
+        // [Auto-translated] "Adds the numbers from a specified data field in a collection of items."
+        description: "Ajoute nimewo ki soti nan yon chan done espesifye nan yon koleksyon atik.",
+        params: {
+          // [Auto-translated] "The collection of items to read, such as a Multi-Select Matrix, Dynamic Matrix, or Dynamic Panel answer referenced as `{orders}`."
+          question: "Koleksyon atik pou li, tankou yon repons Multi-Select Matrix, Dynamic Matrix, oswa Dynamic Panel ki refere kòm '{orders}'.",
+          // [Auto-translated] "The quoted name of the data field to sum, such as a matrix column or panel question named `'total'`."
+          dataFieldName: "Non chan done a site pou sòm, tankou yon kolòn matris oswa kesyon panèl ki rele 'total''.",
+          // [Auto-translated] "An expression that selects items by their field values, such as `{price} > 0`."
+          filter: "Yon ekspresyon ki chwazi atik yo selon valè chan yo, tankou '{price} > 0'."
+        }
+      },
+      today: {
+        // [Auto-translated] "Returns today's date with the time set to `00:00:00.000`. You can add or subtract days."
+        description: "Retounen dat jodi a ak lè a fikse sou '00:00:00.000'. Ou ka ajoute oswa retire jou.",
+        params: {
+          // [Auto-translated] "Days to shift from today. Defaults to 0. Use -1 for yesterday."
+          daysToAdd: "Jou pou chanje soti jodi a. Default a 0. Itilize -1 pou yè."
+        }
+      },
+      trunc: {
+        // [Auto-translated] "Discards digits beyond the specified number of decimal places."
+        description: "Li jete chif ki depase kantite desimal espesifye a.",
+        params: {
+          // [Auto-translated] "The number to truncate."
+          num: "Nimewo pou koupe a.",
+          // [Auto-translated] "Number of decimal places to keep. Defaults to 0 to keep only the integer part."
+          precision: "Kantite desimal pou kenbe. Default sou 0 pou kenbe sèlman pati antye a."
+        }
+      },
+      weekday: {
+        // [Auto-translated] "Extracts the day of the week from a date as a number from 0 (Sunday) to 6 (Saturday)."
+        description: "Ekstrè jou semèn nan soti nan yon dat kòm yon nimewo soti 0 (Dimanch) rive 6 (Samdi).",
+        params: {
+          // [Auto-translated] "A date value, such as {startDate}. Uses today's date if omitted or empty."
+          date: "Yon valè dat, tankou {startDate}. Sèvi ak dat jodi a si li te omèt oswa vid."
+        }
+      },
+      year: {
+        // [Auto-translated] "Extracts the calendar year from a date."
+        description: "Ekstrè ane kalandriye a nan yon dat.",
+        params: {
+          // [Auto-translated] "A date value, such as {startDate}. Uses today's date if omitted or empty."
+          date: "Yon valè dat, tankou {startDate}. Sèvi ak dat jodi a si li te omèt oswa vid."
+        }
+      }
     }
   };
   surveyCreatorCore.setupLocale({ localeCode: "ht", strings: htStrings });

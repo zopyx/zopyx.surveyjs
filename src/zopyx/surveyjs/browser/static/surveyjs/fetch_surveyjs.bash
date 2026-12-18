@@ -9,9 +9,9 @@
 # dependency audit (see the 2026-11-29 CVE audit in CHANGES.rst).
 set -euo pipefail
 
-# Patch release of the 3.2 line. 3.3.0 exists; a survey minor changes both the
-# renderer and the creator and needs the screenshot suite as its own change.
-SURVEY_VERSION="3.2.8"
+# SurveyJS renderer, creator, analytics and PDF assets use the same exact
+# release. Minor upgrades require the browser screenshot suite.
+SURVEY_VERSION="3.4.0"
 CHART_VERSION="4.6.3"
 
 # jsPDF 2.5.1 carried ten advisories, two of them CRITICAL (local file

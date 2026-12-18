@@ -1,5 +1,5 @@
 /*!
- * SurveyJS Creator v3.2.7
+ * SurveyJS Creator v3.4.0
  * (c) 2015-2026 Devsoft Baltic OÜ - http://surveyjs.io/
  * Github: https://github.com/surveyjs/survey-creator
  * License: https://surveyjs.io/Licenses#SurveyCreator
@@ -195,6 +195,23 @@
       expressionSyntaxError: "Chyba syntaxe.",
       // [Auto-translated] "Semantic error."
       expressionSemanticsError: "Sémantická chyba.",
+      // [Auto-translated] "Did you mean {0}?"
+      expressionDidYouMean: "Myslel jsi {0}?",
+      // [Auto-translated] "Insert question or variable"
+      expressionInsertVariable: "Vložit otázku nebo proměnnou",
+      // [Auto-translated] "Insert function"
+      expressionInsertFunction: "Funkce vložení",
+      // [Auto-translated] "Type to search..."
+      expressionPickerSearchPlaceholder: "Zadejte pro vyhledávání...",
+      // [Auto-translated] "Suggestions"
+      expressionSuggestions: "Návrhy",
+      // [Auto-translated] "Returns: {0}"
+      expressionFunctionReturns: "Vrácení: {0}",
+      // {0} the function's return type
+      // [Auto-translated] "Show details"
+      expressionShowDetails: "Zobrazit podrobnosti",
+      // [Auto-translated] "Hide details"
+      expressionHideDetails: "Skrýt podrobnosti",
       // "Toolbox"
       toolbox: "Sada nástrojů",
       // [Auto-translated] "Search"
@@ -235,8 +252,6 @@
       saved: "Uloženo",
       // "Error! Editor content is not saved."
       saveError: "Chyba! Obsah editoru není uložen.",
-      // "Language Settings"
-      translationPropertyGridTitle: "Nastavení jazyka",
       // [Auto-translated] "Theme Settings"
       themePropertyGridTitle: "Nastavení motivu",
       // [Auto-translated] "Add Language"
@@ -251,6 +266,10 @@
       translationShowAllStrings: "Zobrazit všechny řetězce",
       // "Used Strings Only"
       translationShowUsedStringsOnly: "Pouze použité řetězce",
+      // [Auto-translated] "Used Strings"
+      translationUsedStrings: "Použité struny",
+      // [Auto-translated] "Strings to show"
+      translationStringsFilter: "Řetězce k zobrazení",
       // "All Pages"
       translationShowAllPages: "Zobrazit všechny stránky",
       // "No strings to translate. Please change the filter."
@@ -275,6 +294,10 @@
       translationSource: "Zdroj: ",
       // [Auto-translated] "Target: "
       translationTarget: "Cíl: ",
+      // [Auto-translated] "Element"
+      translationColumnElement: "Prvek",
+      // [Auto-translated] "String"
+      translationColumnString: "Struna",
       // [Auto-translated] "Source language"
       translationSourceLanguage: "Zdrojový jazyk",
       // [Auto-translated] "Target language"
@@ -283,10 +306,24 @@
       translationProgress: "{0} {1} přeložených strun",
       // [Auto-translated] "Are you certain you wish to delete all translated strings for the selected language?"
       translationClearProgress: "Jste si jistý, že chcete smazat všechny přeložené řetězce pro vybraný jazyk?",
-      // [Auto-translated] "Form View"
-      translationSideBySideViewForm: "Zobrazení formuláře",
-      // [Auto-translated] "Grid View"
-      translationSideBySideViewGrid: "Pohled na mřížku",
+      // [Auto-translated] "Form"
+      translationSideBySideViewForm: "Forma",
+      // [Auto-translated] "Grid"
+      translationSideBySideViewGrid: "Mřížka",
+      // [Auto-translated] "View"
+      translationView: "Zobrazit",
+      // [Auto-translated] "Translate Manually"
+      translationTranslateManually: "Ruční překlad",
+      // [Auto-translated] "Clear All"
+      translationClearAll: "Vymazat vše",
+      // [Auto-translated] "Clear all translations for {0}?"
+      translationClearAllTitle: "Vymazat všechny překlady pro {0}?",
+      // [Auto-translated] "You will not be able to restore it"
+      translationClearAllMessage: "Nebudete ho moci obnovit",
+      // [Auto-translated] "Actions"
+      translationActions: "Akce",
+      // [Auto-translated] "Download as CSV"
+      translationDownloadCSV: "Stáhnout jako CSV",
       // [Auto-translated] "Translate strings"
       translateStrings: "Překlad řetězců",
       // [Auto-translated] "Survey Strings"
@@ -309,6 +346,8 @@
       surveyJsonImportButton: "Dovoz",
       // [Auto-translated] "Copy to clipboard"
       surveyJsonCopyButton: "Zkopírovat do schránky",
+      // [Auto-translated] "Format JSON"
+      surveyJsonFormatButton: "Formát JSON",
       // [Auto-translated] "Reset theme settings to default"
       themeResetButton: "Obnovení výchozího nastavení motivu",
       // [Auto-translated] "Do you really want to reset the theme? All your customizations will be lost."
@@ -853,36 +892,54 @@
         expression: "Výraz"
       },
       filter: {
-        // [Auto-translated] "Data source"
-        source: "Zdroj dat",
-        // [Auto-translated] "Show filter chips"
-        allowFastMode: "Zobrazit filtrační čipy",
-        // [Auto-translated] "Show the Filters button"
-        allowAdvancedMode: "Zobrazit tlačítko Filtry",
-        // [Auto-translated] "Show search"
-        showSearch: "Zobrazit vyhledávání",
-        // [Auto-translated] "Search in"
-        searchFields: "Hledat v",
-        // [Auto-translated] "Presets"
-        items: "Přednastavení",
+        // [Auto-translated] "Question to filter"
+        targetQuestion: "Otázka k filtrování",
+        // [Auto-translated] "Filter fields"
+        fields: "Filtrovat pole",
+        // [Auto-translated] "Show quick filters"
+        showQuickFilters: "Zobrazit rychlé filtry",
+        // [Auto-translated] "Show search bar"
+        showSearchBar: "Zobrazit vyhledávací lištu",
+        // [Auto-translated] "Fields to search"
+        searchFields: "Pole k vyhledávání",
+        // [Auto-translated] "Search placeholder text"
+        searchPlaceholder: "Hledat zástupný text",
+        // [Auto-translated] "Show the All Filters button"
+        showAllFiltersButton: "Zobrazit tlačítko Všechny filtry",
+        // [Auto-translated] "Filter presets"
+        presets: "Přednastavení filtrů",
         // [Auto-translated] "Default preset"
-        defaultItem: "Výchozí přednastavení",
-        // [Auto-translated] "Allow multiple presets"
-        allowMultipleItems: "Povolit více přednastavení",
-        // [Auto-translated] "Allow respondents to add presets"
-        allowAddItems: "Umožnit respondentům přidávat předvolby"
+        defaultPreset: "Výchozí přednastavení",
+        // [Auto-translated] "Show presets"
+        showPresets: "Zobrazit přednastavení",
+        // [Auto-translated] "Allow users to edit presets"
+        allowEditPresets: "Umožnit uživatelům upravovat předvolby",
+        // [Auto-translated] "Allow users to add presets"
+        allowAddPresets: "Povolit uživatelům přidávat předvolby",
+        // [Auto-translated] "Allow users to delete presets"
+        allowDeletePresets: "Povolit uživatelům mazat předvolby"
       },
-      filteritem: {
+      filterpreset: {
         // [Auto-translated] "Preset name"
         name: "Název přednastavení",
         // [Auto-translated] "Preset title"
         title: "Přednastavený název",
         // [Auto-translated] "Filter expression"
         expression: "Výraz filtru",
-        // [Auto-translated] "Allow editing"
-        allowEdit: "Povolit úpravy",
-        // [Auto-translated] "Allow deleting"
-        allowDelete: "Povolit mazání"
+        // [Auto-translated] "Allow users to edit this preset"
+        allowEdit: "Povolit uživatelům upravovat toto přednastavení",
+        // [Auto-translated] "Allow users to delete this preset"
+        allowDelete: "Povolit uživatelům smazat toto přednastavení"
+      },
+      filterfield: {
+        // [Auto-translated] "Field name"
+        name: "Název pole",
+        // [Auto-translated] "Field title"
+        title: "Název hřiště",
+        // [Auto-translated] "Available operators"
+        operators: "Dostupní operátoři",
+        // [Auto-translated] "Show in quick filters"
+        showInQuickFilters: "Zobrazit v rychlých filtrech"
       },
       sortcriterion: {
         // [Auto-translated] "Sort by"
@@ -945,9 +1002,7 @@
         // [Auto-translated] "Each option in a separate column"
         showInMultipleColumns: "Každá možnost v samostatném sloupci",
         // [Auto-translated] "Allow sorting by this column"
-        allowSort: "Povolit třídění podle tohoto sloupce",
-        // [Auto-translated] "Allow filtering by this column"
-        allowFiltering: "Povolit filtrování podle tohoto sloupce"
+        allowSort: "Povolit třídění podle tohoto sloupce"
       },
       matrixcolumn: {
         // [Auto-translated] "Clear others in the same row"
@@ -1140,7 +1195,9 @@
       // [Auto-translated] "No sort levels"
       "listIsEmpty@sortCriteria": "Žádné úrovně třídění",
       // [Auto-translated] "No presets"
-      "listIsEmpty@filterItems": "Žádné přednastavení",
+      "listIsEmpty@filterPresets": "Žádné přednastavení",
+      // [Auto-translated] "No fields"
+      "listIsEmpty@filterFields": "Žádná pole",
       // "Add new choice"
       "addNew@choices": "Přidat volbu",
       // [Auto-translated] "Add rating value"
@@ -1168,7 +1225,9 @@
       // [Auto-translated] "Add sort level"
       "addNew@sortCriteria": "Přidat úroveň třídění",
       // [Auto-translated] "Add preset"
-      "addNew@filterItems": "Přidat přednastavení",
+      "addNew@filterPresets": "Přidat přednastavení",
+      // [Auto-translated] "Add field"
+      "addNew@filterFields": "Přidat pole",
       // "Value"
       value: "Hodnota",
       // [Auto-translated] "Text"
@@ -1283,10 +1342,6 @@
       pageSize: "Řádky na stránku",
       // [Auto-translated] "Allow users to sort rows"
       allowSort: "Umožnit uživatelům třídit řádky",
-      // [Auto-translated] "Allow filtering by this question"
-      allowFiltering: "Povolit filtrování podle této otázky",
-      // [Auto-translated] "Filter operators"
-      filterOperators: "Filtrační operátory",
       // [Auto-translated] "Maximum sort levels"
       maxSortLevel: "Maximální úrovně třídění",
       // [Auto-translated] "Default sort order"
@@ -1347,6 +1402,8 @@
       ruleIsNotSet: "Pravidlo je chybné",
       // "Add to the survey results"
       includeIntoResult: "Zahrnout do výsledků průzkumu",
+      // [Auto-translated] "Calculate only on survey completion"
+      calculateOnComplete: "Vypočítat pouze po dokončení průzkumu",
       // "Make the title and description visible"
       showTitle: "Zobrazit/skrýt název",
       // "Select a survey language"
@@ -1377,6 +1434,10 @@
       completeText: "Úplný text tlačítka",
       // "\"Review Answers\" button text"
       previewText: "Text tlačítka náhledu",
+      // [Auto-translated] "Show the preview page in navigation"
+      showPreviewInNavigation: "Zobrazit náhled stránky v navigaci",
+      // [Auto-translated] "Preview page title in navigation"
+      previewNavigationTitle: "Náhled názvu stránky v navigaci",
       // "\"Edit Answer\" button text"
       editText: "Text tlačítka úpravy",
       // "\"Start Survey\" button text"
@@ -1845,8 +1906,8 @@
         sliderSettings: "Nastavení posuvníku",
         // [Auto-translated] "Filter Settings"
         filterSettings: "Nastavení filtru",
-        // [Auto-translated] "Presets"
-        presets: "Přednastavení",
+        // [Auto-translated] "Filter Presets"
+        filterPresets: "Přednastavení filtrů",
         // "Choices from a Web Service"
         choicesByUrl: "Volby z webu",
         // "Numbering"
@@ -2582,6 +2643,10 @@
         // [Auto-translated] "Hidden"
         off: "Schovaný"
       },
+      progressBarNavigationTextLocation: {
+        // [Auto-translated] "Inline"
+        inline: "Inline"
+      },
       // [Auto-translated] "Sum"
       sum: "Součet",
       // [Auto-translated] "Count"
@@ -3119,17 +3184,23 @@
         progressBarLocation: 'Nastaví umístění indikátoru průběhu. Hodnota "Auto" zobrazuje indikátor průběhu nad nebo pod záhlavím průzkumu.'
       },
       filter: {
-        // [Auto-translated] "Select a dynamic matrix, a dropdown matrix or a dynamic panel whose rows or panels the filter narrows down."
-        source: "Vyberte dynamickou matici, rozbalovací matici nebo dynamický panel, jehož řádky nebo panely filtr zužuje.",
+        // [Auto-translated] "Select a Multi-Select Matrix or Dynamic Matrix to filter its rows, or a Dynamic Panel to filter its entries."
+        targetQuestion: "Vyberte matici s více výběrem nebo dynamickou matici pro filtrování řádků, nebo dynamický panel pro filtrování položek.",
+        // [Auto-translated] "When you select a question under **Question to filter**, Survey Creator adds its visible matrix columns or panel questions as filter fields. Remove fields to exclude them from filtering and search. You can also add fields based on hidden columns or questions."
+        fields: "Když vyberete otázku v části **Otázka k filtrování**, Survey Creator přidá jeho viditelné maticové sloupce nebo panelové otázky jako filtrační pole. Odeberte pole, abyste je vyloučili z filtrování a vyhledávání. Můžete také přidat pole založená na skrytých sloupcích nebo otázkách.",
         // [Auto-translated] "The preset applied when the survey starts."
-        defaultItem: "Přednastavení aplikované při spuštění průzkumu."
+        defaultPreset: "Přednastavení aplikované při spuštění průzkumu.",
+        // [Auto-translated] "The search bar looks for matches in the selected fields. Leave empty to search in all available fields."
+        searchFields: "Vyhledávací lišta hledá shody ve vybraných polích. Nechte prázdné pro vyhledávání ve všech dostupných polích."
       },
-      filteritem: {
+      filterpreset: {
         // [Auto-translated] "Use field names in curly brackets, for example: {price} < 20 and {category} anyof ['Beverages']."
         expression: "Používejte názvy polí v složených závorkách, například: {price} < 20 a {category} kterýkoli z ['Nápoje']."
       },
-      // [Auto-translated] "Limits the operators respondents can use to filter by this field. Leave empty to allow all operators that suit the field."
-      filterOperators: "Omezuje operátory, které mohou respondenti použít k filtrování podle tohoto pole. Nechte prázdné, aby byly povoleny všechny operátory, které odpovídají poli.",
+      filterfield: {
+        // [Auto-translated] "Select the operators users can apply when filtering by this field. Leave empty to offer all operators supported by the field type."
+        operators: "Vyberte operátory, které mohou uživatelé použít při filtrování podle tohoto pole. Ponechte prázdné pro nabídku všech operátorů podporovaných typem pole."
+      },
       matrixdropdowncolumn: {
         // "A column ID that is not visible to respondents."
         name: "ID sloupce, které není viditelné pro respondenty.",
@@ -3208,6 +3279,8 @@
       navigationButtonsLocation: "Nastaví umístění navigačních tlačítek na stránce.",
       // [Auto-translated] "Enable the preview page with all or answered questions only."
       showPreviewBeforeComplete: "Povolte stránku náhledu pouze se všemi nebo zodpovězenými otázkami.",
+      // [Auto-translated] "Adds the preview page as the last step to the table of contents and to the progress bar of the \"Pages\" type."
+      showPreviewInNavigation: 'Přidává náhled jako poslední krok do obsahu a do ukazatele průběhu typu "Stránky".',
       // "Applies to all questions within the survey. This setting can be overridden by title alignment rules at lower levels: panel, page, or question. A lower-level setting will override those on a higher level."
       questionTitleLocation: "Platí pro všechny otázky v rámci průzkumu. Toto nastavení lze přepsat pravidly zarovnání nadpisů na nižších úrovních: panel, stránka nebo otázka. Nastavení nižší úrovně přepíše nastavení na vyšší úrovni.",
       // [Auto-translated] "A symbol or a sequence of symbols indicating that an answer is required."
@@ -3242,6 +3315,8 @@
       calculatedValues: "Vlastní proměnné slouží jako mezilehlé nebo pomocné proměnné používané při výpočtech formulářů. Jako zdrojové hodnoty berou vstupy respondentů. Každá vlastní proměnná má jedinečný název a výraz, na kterém je založena.",
       // [Auto-translated] "Select if you wish the calculated value of the expression to be saved along with survey results."
       includeIntoResult: "Vyberte, zda chcete, aby byla vypočtená hodnota výrazu uložena spolu s výsledky průzkumu.",
+      // [Auto-translated] "When selected, the value stays empty until the respondent completes the survey. Leave this setting off if the value needs to update as answers change, or if a condition, trigger, or other expression uses it during the survey."
+      calculateOnComplete: "Po výběru zůstane hodnota prázdná, dokud respondent průzkum nevyplní. Toto nastavení nechte vypnuté, pokud je potřeba hodnotu aktualizovat podle změn odpovědí, nebo pokud ji během průzkumu použije podmínka, spouštěč či jiný výraz.",
       // "A trigger is an event or condition that is based on an expression. Once the expression is evaluated to \"true\", a trigger sets off an action. Such an action can optionally have a target question it affects."
       triggers: 'Aktivační událost je událost nebo podmínka, která je založena na výrazu. Jakmile je výraz vyhodnocen jako "true", trigger spustí akci. Taková akce může mít volitelně cílovou otázku, kterou ovlivňuje.',
       // [Auto-translated] "Choose whether or not to clear values for questions hidden by conditional logic and when to do it."
@@ -4116,8 +4191,10 @@
           loop: "Triggery tvoří smyčku prostřednictvím nastavených hodnot: {setRoots}."
         },
         "cycle/value-write": {
-          // [Auto-translated] "The {label} reads the value it writes itself - it runs only when another value changes, so it never runs at all."
-          self: "{label} čte hodnotu, kterou si sám napíše – spustí se pouze tehdy, když se změní jiná hodnota, takže se vůbec nespustí.",
+          // [Auto-translated] "The {label} computes the value it writes from that value itself - each run starts from the previous result, so the value depends on how many times it runs."
+          self: "{label} sám vypočítá hodnotu, kterou z této hodnoty zapíše – každý běh začíná předchozím výsledkem, takže hodnota závisí na tom, kolikrát se spustí.",
+          // [Auto-translated] "The {label} only copies the value it writes, so it never sets a value."
+          copiesItself: "{label} kopíruje pouze hodnotu, kterou zapíše, takže nikdy nenastaví hodnotu.",
           // [Auto-translated] "Values are written in a loop: {chain}. Each write reruns the expressions that read it, so the final values depend on the order the questions are answered in."
           loop: "Hodnoty se zapisují v smyčce: {chain}. Každý zápis znovu spustí výrazy, které ho čtou, takže konečné hodnoty závisí na pořadí, v jakém jsou otázky zodpovězeny."
         },
@@ -4604,6 +4681,300 @@
           title: "Sloupec 3"
         }
       ]
+    },
+    expressionFunctions: {
+      age: {
+        // [Auto-translated] "Calculates the number of full years since a birth date."
+        description: "Vypočítá počet celých let od data narození.",
+        params: {
+          // [Auto-translated] "The date of birth, usually read from a question such as {birthdate}."
+          birthdate: "Datum narození, obvykle čtené z otázky jako {datum narození}."
+        }
+      },
+      avg: {
+        // [Auto-translated] "Calculates the average of numbers provided individually or in arrays."
+        description: "Vypočítá průměr čísel poskytnutých jednotlivě nebo v polích.",
+        params: {
+          // [Auto-translated] "Individual numbers or arrays of numbers to average."
+          values: "Jednotlivá čísla nebo pole čísel pro průměr."
+        }
+      },
+      avgInArray: {
+        // [Auto-translated] "Calculates the average of the numbers from a specified data field in a collection of items."
+        description: "Vypočítá průměr čísel ze specifikovaného datového pole v kolekci položek.",
+        params: {
+          // [Auto-translated] "The collection of items to read, such as a Multi-Select Matrix, Dynamic Matrix, or Dynamic Panel answer referenced as `{orders}`."
+          question: "Kolekce položek k přečtení, jako je odpověď Multi-Select Matrix, Dynamic Matrix nebo Dynamic Panel označená jako '{orders}'.",
+          // [Auto-translated] "The quoted name of the data field to average, such as a matrix column or panel question named `'quantity'`."
+          valueField: 'Uvozovkový název datového pole pro průměr, například maticová sloupcová nebo panelová otázka nazvaná "quantity".',
+          // [Auto-translated] "An expression that selects items by their field values, such as `{price} > 0`."
+          filter: "Výraz, který vybírá položky podle jejich hodnot polí, například '{price} > 0'."
+        }
+      },
+      count: {
+        // [Auto-translated] "Counts individual values and array items together, including items in nested arrays. Skips `null` and `undefined`."
+        description: "Počítá jednotlivé hodnoty a položky pole dohromady, včetně položek ve vnořených polích. Přeskočí 'null' a 'undefined'.",
+        params: {
+          // [Auto-translated] "Individual values or arrays of values to count."
+          values: "Jednotlivé hodnoty nebo pole hodnot k počítání."
+        }
+      },
+      countInArray: {
+        // [Auto-translated] "Counts how many items have a nonempty value in the specified data field."
+        description: "Počítá, kolik položek má v určeném datovém poli neprázdnou hodnotu.",
+        params: {
+          // [Auto-translated] "The collection of items to read, such as a Multi-Select Matrix, Dynamic Matrix, or Dynamic Panel answer referenced as `{orders}`."
+          question: "Kolekce položek k přečtení, jako je odpověď Multi-Select Matrix, Dynamic Matrix nebo Dynamic Panel označená jako '{orders}'.",
+          // [Auto-translated] "The quoted name of the data field to check for a value, such as a matrix column or panel question named `'quantity'`."
+          valueField: 'Uvozovkový název datového pole, které se má zkontrolovat na hodnotu, například matice, sloupce nebo panel otázky s názvem "quantity".',
+          // [Auto-translated] "An expression that selects items by their field values, such as `{price} > 0`."
+          filter: "Výraz, který vybírá položky podle jejich hodnot polí, například '{price} > 0'."
+        }
+      },
+      currentDate: {
+        // [Auto-translated] "Returns the current date and time."
+        description: "Vrací aktuální datum a čas."
+      },
+      currentYear: {
+        // [Auto-translated] "Obsolete. Use the year() function instead."
+        description: "Zastaralé. Použijte místo toho funkci year()."
+      },
+      dateAdd: {
+        // [Auto-translated] "Shifts a date by a given number of time units."
+        description: "Posouvá datum o daný počet časových jednotek.",
+        params: {
+          // [Auto-translated] "The date to shift."
+          date: "Datum na změnu.",
+          // [Auto-translated] "Number of units to add. Use a negative number to subtract."
+          numberToAdd: "Počet jednotek k přičtení. Použijte záporné číslo k odečtení.",
+          // [Auto-translated] "Unit to add or subtract. Use 'days' (default), 'hours', 'minutes', 'seconds', 'months', or 'years'."
+          interval: "Jednotka pro sčítání nebo odečtení. Použijte 'dny' (výchozí), 'hodiny', 'minuty', 'sekundy', 'měsíce' nebo 'roky'."
+        }
+      },
+      dateDiff: {
+        // [Auto-translated] "Measures the difference between two dates in the requested unit."
+        description: "Měří rozdíl mezi dvěma daty v požadované jednotce.",
+        params: {
+          // [Auto-translated] "The start date for the comparison."
+          fromDate: "Datum začátku porovnání.",
+          // [Auto-translated] "The end date for the comparison."
+          toDate: "Datum ukončení porovnání.",
+          // [Auto-translated] "Unit of the result. Use 'days' (default), 'hours', 'minutes', 'seconds', 'months', or 'years'."
+          interval: "Jednotka výsledku. Použijte 'dny' (výchozí), 'hodiny', 'minuty', 'sekundy', 'měsíce' nebo 'roky'."
+        }
+      },
+      day: {
+        // [Auto-translated] "Extracts the day of the month from a date as a number from 1 to 31."
+        description: "Extrahuje den v měsíci z data jako číslo od 1 do 31.",
+        params: {
+          // [Auto-translated] "A date value, such as {startDate}. Uses today's date if omitted or empty."
+          date: "Hodnota data, například {startDate}. Používá dnešní datum, pokud je vynecháno nebo prázdné."
+        }
+      },
+      diffDays: {
+        // [Auto-translated] "Obsolete. Use the diffDays() function instead."
+        description: "Zastaralé. Použijte místo toho funkci diffDays()."
+      },
+      displayValue: {
+        // [Auto-translated] "Looks up the display text for a question's answer."
+        description: "Vyhledá text displeje pro odpověď na otázku.",
+        params: {
+          // [Auto-translated] "The quoted name of the question, such as 'q1'."
+          questionName: "Citovaný název otázky, například 'q1'.",
+          // [Auto-translated] "The answer to look up, such as a choice's stored value. Uses the current answer if omitted or empty."
+          value: "Odpověď, kterou chcete vyhledat, například uloženou hodnotu volby. Použije aktuální odpověď, pokud je vynechána nebo prázdná."
+        }
+      },
+      getComment: {
+        // [Auto-translated] "Returns the comment a respondent entered for a question: the one of a given choice, or of the 'Other' item and the question comment."
+        description: "Vrací komentář, který respondent zadal k otázce: komentář k dané volbě, nebo k položce 'Jiné' a k otázce.",
+        params: {
+          // [Auto-translated] "Quoted: 'q1'"
+          questionName: "Citováno: 'q1'"
+        }
+      },
+      getDate: {
+        // [Auto-translated] "Converts a value to a JavaScript Date."
+        description: "Převádí hodnotu na datum JavaScriptu.",
+        params: {
+          // [Auto-translated] "A date question's answer or a date string, such as '2026-01-15'."
+          value: "Odpověď na otázku s datem nebo řetězec data, například '2026-01-15'."
+        }
+      },
+      getYear: {
+        // [Auto-translated] "Obsolete. Use the year() function instead."
+        description: "Zastaralé. Použijte místo toho funkci year()."
+      },
+      hasValue: {
+        // [Auto-translated] "Returns true when the survey data holds the key, even when its value is empty (\"\", null, {} or []), and false when the key is missing."
+        description: 'Vrací true, když data průzkumu obsahují klíč, i když je jeho hodnota prázdná ("", null, {} nebo []), a false, když klíč chybí.',
+        params: {
+          // [Auto-translated] "A value name or a path, quoted: 'q1', 'panel.q1', 'matrix.row1.col1'"
+          name: "Název hodnoty nebo cesta, citováno: 'q1', 'panel.q1', 'matrix.row1.col1'"
+        }
+      },
+      iif: {
+        // [Auto-translated] "Chooses between two values based on a condition."
+        description: "Vybere mezi dvěma hodnotami na základě podmínky.",
+        params: {
+          // [Auto-translated] "An expression that determines which value to return."
+          condition: "Výraz, který určuje, jakou hodnotu vrátit.",
+          // [Auto-translated] "The result when the condition is truthy."
+          valueIfTrue: "Výsledek je, když je podmínka pravdivá.",
+          // [Auto-translated] "The result when the condition is falsy."
+          valueIfFalse: "Výsledek je, když je podmínka falešná."
+        }
+      },
+      isContainerReady: {
+        // [Auto-translated] "Returns true if every question in the specified page or panel passes validation."
+        description: "Vrací true, pokud každá otázka na určené stránce nebo panelu projde ověřením.",
+        params: {
+          // [Auto-translated] "The quoted name of the page or panel to validate, such as 'page1'."
+          nameOfPanelOrPage: "Uvozovkový název stránky nebo panelu, který chcete ověřit, například 'page1'."
+        }
+      },
+      isDisplayMode: {
+        // [Auto-translated] "Returns true when the survey is in read-only display mode or preview mode."
+        description: "Vrací true, když je průzkum v režimu zobrazení pouze pro čtení nebo náhledu."
+      },
+      max: {
+        // [Auto-translated] "Finds the largest number among individual arguments and array items."
+        description: "Najde největší počet mezi jednotlivými argumenty a položkami pole.",
+        params: {
+          // [Auto-translated] "Individual numbers or arrays of numbers to compare."
+          values: "Jednotlivá čísla nebo pole čísel k porovnání."
+        }
+      },
+      maxInArray: {
+        // [Auto-translated] "Finds the largest number in a data field. Returns that number or a value from another field in the same item."
+        description: "Najde největší číslo v datovém poli. Vrací toto číslo nebo hodnotu z jiného pole ve stejné položce.",
+        params: {
+          // [Auto-translated] "The collection of items to read, such as a Multi-Select Matrix, Dynamic Matrix, or Dynamic Panel answer referenced as `{orders}`."
+          question: "Kolekce položek k přečtení, jako je odpověď Multi-Select Matrix, Dynamic Matrix nebo Dynamic Panel označená jako '{orders}'.",
+          // [Auto-translated] "The quoted name of the data field to compare, such as a matrix column or panel question named `'price'`."
+          valueField: 'Citovaný název datového pole, které je třeba porovnat, například maticový sloupec nebo panel otázka s názvem "cena".',
+          // [Auto-translated] "A quoted data field name or a filter expression. If you pass a field name, the result comes from the item with the largest number."
+          returnFieldOrFilter: "Název datového pole v uvozovkách nebo výraz filtru. Pokud předáte název pole, výsledek pochází z položky s největším číslem.",
+          // [Auto-translated] "An expression that selects items by their field values, such as `{price} > 0`. Use this parameter when `returnFieldOrFilter` specifies a data field."
+          filter: "Výraz, který vybírá položky podle hodnot jejich polí, například '{price} > 0'. Použijte tento parametr, když 'returnFieldOrFilter' určuje datové pole."
+        }
+      },
+      min: {
+        // [Auto-translated] "Finds the smallest number among individual arguments and array items."
+        description: "Najde nejmenší číslo mezi jednotlivými argumenty a položkami pole.",
+        params: {
+          // [Auto-translated] "Individual numbers or arrays of numbers to compare."
+          values: "Jednotlivá čísla nebo pole čísel k porovnání."
+        }
+      },
+      minInArray: {
+        // [Auto-translated] "Finds the smallest number in a data field. Returns that number or a value from another field in the same item."
+        description: "Najde nejmenší číslo v datovém poli. Vrací toto číslo nebo hodnotu z jiného pole ve stejné položce.",
+        params: {
+          // [Auto-translated] "The collection of items to read, such as a Multi-Select Matrix, Dynamic Matrix, or Dynamic Panel answer referenced as `{orders}`."
+          question: "Kolekce položek k přečtení, jako je odpověď Multi-Select Matrix, Dynamic Matrix nebo Dynamic Panel označená jako '{orders}'.",
+          // [Auto-translated] "The quoted name of the data field to compare, such as a matrix column or panel question named `'price'`."
+          valueField: 'Citovaný název datového pole, které je třeba porovnat, například maticový sloupec nebo panel otázka s názvem "cena".',
+          // [Auto-translated] "A quoted data field name or a filter expression. If you pass a field name, the result comes from the item with the smallest number."
+          returnFieldOrFilter: "Název datového pole v uvozovkách nebo filtrační výraz. Pokud předáte název pole, výsledek pochází z položky s nejmenším číslem.",
+          // [Auto-translated] "An expression that selects items by their field values, such as `{price} > 0`. Use this parameter when `returnFieldOrFilter` specifies a data field."
+          filter: "Výraz, který vybírá položky podle hodnot jejich polí, například '{price} > 0'. Použijte tento parametr, když 'returnFieldOrFilter' určuje datové pole."
+        }
+      },
+      month: {
+        // [Auto-translated] "Extracts the month from a date as a number from 1 (January) to 12 (December)."
+        description: "Vyjme měsíc z data jako číslo od 1 (leden) do 12 (prosinec).",
+        params: {
+          // [Auto-translated] "A date value, such as {startDate}. Uses today's date if omitted or empty."
+          date: "Hodnota data, například {startDate}. Používá dnešní datum, pokud je vynecháno nebo prázdné."
+        }
+      },
+      propertyValue: {
+        // [Auto-translated] "Obsolete. Use a property reference such as `{$q1.visible}` instead."
+        description: "Zastaralé. Použijte místo toho odkaz na vlastnost, například '{$q 1.visible}'.",
+        params: {
+          // [Auto-translated] "The quoted name of the question, such as 'q1'."
+          questionName: "Citovaný název otázky, například 'q1'.",
+          // [Auto-translated] "The quoted name of the property to read, such as 'visible'."
+          propertyName: "Uvozovkový název vlastnosti, kterou chcete přečíst, například 'visible'."
+        }
+      },
+      round: {
+        // [Auto-translated] "Rounds a number to the nearest value at the specified precision."
+        description: "Zaokrouhluje číslo na nejbližší hodnotu s zadanou přesností.",
+        params: {
+          // [Auto-translated] "The number to round."
+          num: "Číslo zaokrouhlovat.",
+          // [Auto-translated] "Number of decimal places. Defaults to 0 for rounding to a whole number."
+          precision: "Počet desetinných míst. Výchozí hodnota je 0 pro zaokrouhlení na celé číslo."
+        }
+      },
+      substring: {
+        // [Auto-translated] "Extracts a portion of text using zero-based character positions."
+        description: "Extrahuje část textu pomocí pozic znaků založených na nule.",
+        params: {
+          // [Auto-translated] "The text to extract from. Numbers are converted to strings before characters are extracted."
+          text: "Text, ze kterého se má extrahovat. Čísla jsou před extrakcí znaků převedena na řetězce.",
+          // [Auto-translated] "Zero-based position of the first character to include."
+          start: "Pozice prvního znaku založená na nule.",
+          // [Auto-translated] "Zero-based position of the first character to leave out. Defaults to the end of the text."
+          end: "Pozice prvního znaku na nule, která se vynechává. Výchozí hodnota je na konci textu."
+        }
+      },
+      sum: {
+        // [Auto-translated] "Adds numbers from individual arguments and arrays, including nested arrays."
+        description: "Přičítá čísla z jednotlivých argumentů a polí, včetně vnořených polí.",
+        params: {
+          // [Auto-translated] "Individual numbers or arrays of numbers to add."
+          values: "Jednotlivá čísla nebo pole čísel k přičtení."
+        }
+      },
+      sumInArray: {
+        // [Auto-translated] "Adds the numbers from a specified data field in a collection of items."
+        description: "Přidává čísla ze zadaného datového pole do kolekce položek.",
+        params: {
+          // [Auto-translated] "The collection of items to read, such as a Multi-Select Matrix, Dynamic Matrix, or Dynamic Panel answer referenced as `{orders}`."
+          question: "Kolekce položek k přečtení, jako je odpověď Multi-Select Matrix, Dynamic Matrix nebo Dynamic Panel označená jako '{orders}'.",
+          // [Auto-translated] "The quoted name of the data field to sum, such as a matrix column or panel question named `'total'`."
+          dataFieldName: 'Uvozovkový název datového pole, které se má sčítat, například matice, sloupec nebo panel otázka s názvem "total".',
+          // [Auto-translated] "An expression that selects items by their field values, such as `{price} > 0`."
+          filter: "Výraz, který vybírá položky podle jejich hodnot polí, například '{price} > 0'."
+        }
+      },
+      today: {
+        // [Auto-translated] "Returns today's date with the time set to `00:00:00.000`. You can add or subtract days."
+        description: "Vrací dnešní datum s časem nastaveným na '00:00:00.000'. Můžete přidávat nebo odebírat dny.",
+        params: {
+          // [Auto-translated] "Days to shift from today. Defaults to 0. Use -1 for yesterday."
+          daysToAdd: "Počet dní se posune od dneška. Výchozí nastavení je 0. Použijte -1 pro včerejšek."
+        }
+      },
+      trunc: {
+        // [Auto-translated] "Discards digits beyond the specified number of decimal places."
+        description: "Vyhodí číslice nad zadaný počet desetinných míst.",
+        params: {
+          // [Auto-translated] "The number to truncate."
+          num: "Číslo k oříznutí.",
+          // [Auto-translated] "Number of decimal places to keep. Defaults to 0 to keep only the integer part."
+          precision: "Počet desetinných míst, která se mají zachovat. Výchozí hodnota je 0, aby se zachovala pouze celočíselná část."
+        }
+      },
+      weekday: {
+        // [Auto-translated] "Extracts the day of the week from a date as a number from 0 (Sunday) to 6 (Saturday)."
+        description: "Extrahuje den v týdnu z data jako číslo od 0 (neděle) do 6 (sobota).",
+        params: {
+          // [Auto-translated] "A date value, such as {startDate}. Uses today's date if omitted or empty."
+          date: "Hodnota data, například {startDate}. Používá dnešní datum, pokud je vynecháno nebo prázdné."
+        }
+      },
+      year: {
+        // [Auto-translated] "Extracts the calendar year from a date."
+        description: "Extrahuje kalendářní rok z data.",
+        params: {
+          // [Auto-translated] "A date value, such as {startDate}. Uses today's date if omitted or empty."
+          date: "Hodnota data, například {startDate}. Používá dnešní datum, pokud je vynecháno nebo prázdné."
+        }
+      }
     }
   };
   surveyCreatorCore.setupLocale({ localeCode: "cs", strings: czStrings });

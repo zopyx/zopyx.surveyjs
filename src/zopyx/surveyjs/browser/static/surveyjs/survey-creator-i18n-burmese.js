@@ -1,5 +1,5 @@
 /*!
- * SurveyJS Creator v3.2.7
+ * SurveyJS Creator v3.4.0
  * (c) 2015-2026 Devsoft Baltic OÜ - http://surveyjs.io/
  * Github: https://github.com/surveyjs/survey-creator
  * License: https://surveyjs.io/Licenses#SurveyCreator
@@ -205,8 +205,6 @@
       saved: "သိမ်းဆည်းပြီး",
       // "Error! Editor content is not saved."
       saveError: "အမှား! တည်းဖြတ်မှုမရှိသိမ်းဆည်းပါ။",
-      // "Language Settings"
-      translationPropertyGridTitle: "ဘာသာစကားဆက်တင်များ",
       // "Theme Settings"
       themePropertyGridTitle: "အကြောင်းအရာဆက်တင်များ",
       // addLanguageTooltip: "Add Language",

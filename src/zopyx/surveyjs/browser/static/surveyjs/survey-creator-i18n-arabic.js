@@ -1,5 +1,5 @@
 /*!
- * SurveyJS Creator v3.2.7
+ * SurveyJS Creator v3.4.0
  * (c) 2015-2026 Devsoft Baltic OÜ - http://surveyjs.io/
  * Github: https://github.com/surveyjs/survey-creator
  * License: https://surveyjs.io/Licenses#SurveyCreator
@@ -195,6 +195,23 @@
       expressionSyntaxError: "خطأ في النحو.",
       // [Auto-translated] "Semantic error."
       expressionSemanticsError: "خطأ دلالي.",
+      // [Auto-translated] "Did you mean {0}?"
+      expressionDidYouMean: "هل كنت تقصد {0}؟",
+      // [Auto-translated] "Insert question or variable"
+      expressionInsertVariable: "إدراج سؤال أو متغير",
+      // [Auto-translated] "Insert function"
+      expressionInsertFunction: "وظيفة الإدراج",
+      // [Auto-translated] "Type to search..."
+      expressionPickerSearchPlaceholder: "اكتب للبحث...",
+      // [Auto-translated] "Suggestions"
+      expressionSuggestions: "اقتراحات",
+      // [Auto-translated] "Returns: {0}"
+      expressionFunctionReturns: "الإرجاع: {0}",
+      // {0} the function's return type
+      // [Auto-translated] "Show details"
+      expressionShowDetails: "عرض التفاصيل",
+      // [Auto-translated] "Hide details"
+      expressionHideDetails: "إخفاء التفاصيل",
       // [Auto-translated] "Toolbox"
       toolbox: "صندوق الأدوات",
       // [Auto-translated] "Search"
@@ -235,8 +252,6 @@
       saved: "تم الحفظ",
       // [Auto-translated] "Error! Editor content is not saved."
       saveError: "خطأ! محتوى المحرر لا يتم حفظه.",
-      // [Auto-translated] "Language Settings"
-      translationPropertyGridTitle: "إعدادات اللغة",
       // [Auto-translated] "Theme Settings"
       themePropertyGridTitle: "إعدادات النسق",
       // [Auto-translated] "Add Language"
@@ -251,6 +266,10 @@
       translationShowAllStrings: "Show all strings",
       // [Auto-translated] "Used Strings Only"
       translationShowUsedStringsOnly: "سلاسل مستعملة فقط",
+      // [Auto-translated] "Used Strings"
+      translationUsedStrings: "الأوتار المستخدمة",
+      // [Auto-translated] "Strings to show"
+      translationStringsFilter: "سلاسل للعرض",
       // "All Pages"
       translationShowAllPages: "Show all pages",
       // "No strings to translate. Please change the filter."
@@ -275,6 +294,10 @@
       translationSource: "مصدر: ",
       // [Auto-translated] "Target: "
       translationTarget: "هدف: ",
+      // [Auto-translated] "Element"
+      translationColumnElement: "عنصر",
+      // [Auto-translated] "String"
+      translationColumnString: "السلسلة الوترية",
       // [Auto-translated] "Source language"
       translationSourceLanguage: "لغة المصدر",
       // [Auto-translated] "Target language"
@@ -283,10 +306,24 @@
       translationProgress: "{0} {1} الوترية المترجمة",
       // [Auto-translated] "Are you certain you wish to delete all translated strings for the selected language?"
       translationClearProgress: "هل أنت متأكد أنك ترغب في حذف جميع السلاسل المترجمة للغة المحددة؟",
-      // [Auto-translated] "Form View"
-      translationSideBySideViewForm: "عرض النموذج",
-      // [Auto-translated] "Grid View"
-      translationSideBySideViewGrid: "عرض الشبكة",
+      // [Auto-translated] "Form"
+      translationSideBySideViewForm: "الشكل",
+      // [Auto-translated] "Grid"
+      translationSideBySideViewGrid: "الشبكة",
+      // [Auto-translated] "View"
+      translationView: "عرض",
+      // [Auto-translated] "Translate Manually"
+      translationTranslateManually: "الترجمة يدويا",
+      // [Auto-translated] "Clear All"
+      translationClearAll: "مسح الكل",
+      // [Auto-translated] "Clear all translations for {0}?"
+      translationClearAllTitle: "هل يمكنني إلغاء جميع الترجمات {0}؟",
+      // [Auto-translated] "You will not be able to restore it"
+      translationClearAllMessage: "لن تتمكن من استعادته",
+      // [Auto-translated] "Actions"
+      translationActions: "الإجراءات",
+      // [Auto-translated] "Download as CSV"
+      translationDownloadCSV: "تحميل كملف CSV",
       // [Auto-translated] "Translate strings"
       translateStrings: "ترجمة السلاسل النصية",
       // [Auto-translated] "Survey Strings"
@@ -309,6 +346,8 @@
       surveyJsonImportButton: "استورد",
       // [Auto-translated] "Copy to clipboard"
       surveyJsonCopyButton: "نسخ إلى الحافظة",
+      // [Auto-translated] "Format JSON"
+      surveyJsonFormatButton: "صيغة JSON",
       // [Auto-translated] "Reset theme settings to default"
       themeResetButton: "إعادة تعيين إعدادات النسق إلى الوضع الافتراضي",
       // [Auto-translated] "Do you really want to reset the theme? All your customizations will be lost."
@@ -853,36 +892,54 @@
         expression: "تعبير"
       },
       filter: {
-        // [Auto-translated] "Data source"
-        source: "مصدر البيانات",
-        // [Auto-translated] "Show filter chips"
-        allowFastMode: "عرض شرائح المرشح",
-        // [Auto-translated] "Show the Filters button"
-        allowAdvancedMode: "عرض زر الفلاتر",
-        // [Auto-translated] "Show search"
-        showSearch: "عرض البحث",
-        // [Auto-translated] "Search in"
-        searchFields: "ابحث في",
-        // [Auto-translated] "Presets"
-        items: "الإعدادات المسبقة",
+        // [Auto-translated] "Question to filter"
+        targetQuestion: "سؤال للتصفية",
+        // [Auto-translated] "Filter fields"
+        fields: "حقول التصفية",
+        // [Auto-translated] "Show quick filters"
+        showQuickFilters: "عرض الفلاتر السريعة",
+        // [Auto-translated] "Show search bar"
+        showSearchBar: "عرض شريط البحث",
+        // [Auto-translated] "Fields to search"
+        searchFields: "الحقول للبحث",
+        // [Auto-translated] "Search placeholder text"
+        searchPlaceholder: "البحث في نص العنصر النائب",
+        // [Auto-translated] "Show the All Filters button"
+        showAllFiltersButton: "عرض زر جميع الفلاتر",
+        // [Auto-translated] "Filter presets"
+        presets: "إعدادات الفلتر المسبقة",
         // [Auto-translated] "Default preset"
-        defaultItem: "الإعداد المسبق الافتراضي",
-        // [Auto-translated] "Allow multiple presets"
-        allowMultipleItems: "السماح بعدة إعدادات مسبقة",
-        // [Auto-translated] "Allow respondents to add presets"
-        allowAddItems: "السماح للمستجيبين بإضافة إعدادات مسبقة"
+        defaultPreset: "الإعداد المسبق الافتراضي",
+        // [Auto-translated] "Show presets"
+        showPresets: "عرض الإعدادات المسبقة",
+        // [Auto-translated] "Allow users to edit presets"
+        allowEditPresets: "السماح للمستخدمين بتحرير الإعدادات المسبقة",
+        // [Auto-translated] "Allow users to add presets"
+        allowAddPresets: "السماح للمستخدمين بإضافة الإعدادات المسبقة",
+        // [Auto-translated] "Allow users to delete presets"
+        allowDeletePresets: "السماح للمستخدمين بحذف الإعدادات المسبقة"
       },
-      filteritem: {
+      filterpreset: {
         // [Auto-translated] "Preset name"
         name: "اسم الإعداد المسبق",
         // [Auto-translated] "Preset title"
         title: "عنوان الإعداد المسبق",
         // [Auto-translated] "Filter expression"
         expression: "تعبير المرشح",
-        // [Auto-translated] "Allow editing"
-        allowEdit: "السماح بالتحرير",
-        // [Auto-translated] "Allow deleting"
-        allowDelete: "السماح بالحذف"
+        // [Auto-translated] "Allow users to edit this preset"
+        allowEdit: "السماح للمستخدمين بتحرير هذا الإعداد المسبق",
+        // [Auto-translated] "Allow users to delete this preset"
+        allowDelete: "السماح للمستخدمين بحذف هذا الإعداد المسبق"
+      },
+      filterfield: {
+        // [Auto-translated] "Field name"
+        name: "اسم الحقل",
+        // [Auto-translated] "Field title"
+        title: "لقب الملعب",
+        // [Auto-translated] "Available operators"
+        operators: "المشغلون المتاحون",
+        // [Auto-translated] "Show in quick filters"
+        showInQuickFilters: "العرض في الفلاتر السريعة"
       },
       sortcriterion: {
         // [Auto-translated] "Sort by"
@@ -945,9 +1002,7 @@
         // [Auto-translated] "Each option in a separate column"
         showInMultipleColumns: "كل خيار في عمود منفصل",
         // [Auto-translated] "Allow sorting by this column"
-        allowSort: "السماح بالترتيب حسب هذا العمود",
-        // [Auto-translated] "Allow filtering by this column"
-        allowFiltering: "السماح بالتصفية حسب هذا العمود"
+        allowSort: "السماح بالترتيب حسب هذا العمود"
       },
       matrixcolumn: {
         // [Auto-translated] "Clear others in the same row"
@@ -1095,8 +1150,8 @@
       conditionSelectPanel: "Select panel...",
       // [Auto-translated] "Press ctrl+space to get expression completion hint"
       aceEditorHelp: "اضغط على ctrl+space للحصول على تلميح إكمال التعبير",
-      // [Auto-translated] "Review before submit"
-      showPreviewBeforeComplete: "مراجعة قبل الإرسال",
+      // [Auto-translated] "Preview answers before submitting"
+      showPreviewBeforeComplete: "معاينة الإجابات قبل الإرسال",
       // [Auto-translated] "Enabled by a condition"
       overridingPropertyPrefix: "ممكن بواسطة شرط",
       // [Auto-translated] "Reset"
@@ -1140,7 +1195,9 @@
       // [Auto-translated] "No sort levels"
       "listIsEmpty@sortCriteria": "لا توجد مستويات فرز",
       // [Auto-translated] "No presets"
-      "listIsEmpty@filterItems": "لا إعدادات مسبقة",
+      "listIsEmpty@filterPresets": "لا إعدادات مسبقة",
+      // [Auto-translated] "No fields"
+      "listIsEmpty@filterFields": "لا توجد حقول",
       // [Auto-translated] "Add choice"
       "addNew@choices": "إضافة الاختيار",
       // [Auto-translated] "Add rating value"
@@ -1168,7 +1225,9 @@
       // [Auto-translated] "Add sort level"
       "addNew@sortCriteria": "أضف مستوى الفرز",
       // [Auto-translated] "Add preset"
-      "addNew@filterItems": "إضافة إعداد مسبق",
+      "addNew@filterPresets": "إضافة إعداد مسبق",
+      // [Auto-translated] "Add field"
+      "addNew@filterFields": "إضافة حقل",
       // "Value"
       value: "القيمة",
       // "Text"
@@ -1283,10 +1342,6 @@
       pageSize: "الصفوف في الصفحة",
       // [Auto-translated] "Allow users to sort rows"
       allowSort: "السماح للمستخدمين بفرز الصفوف",
-      // [Auto-translated] "Allow filtering by this question"
-      allowFiltering: "السماح بالتصفية بناء على هذا السؤال",
-      // [Auto-translated] "Filter operators"
-      filterOperators: "عوامل المرشح",
       // [Auto-translated] "Maximum sort levels"
       maxSortLevel: "أقصى مستويات الفرز",
       // [Auto-translated] "Default sort order"
@@ -1347,6 +1402,8 @@
       ruleIsNotSet: "القاعدة غير صحيحة",
       // [Auto-translated] "Add to the survey results"
       includeIntoResult: "أضف إلى نتائج الاستطلاع",
+      // [Auto-translated] "Calculate only on survey completion"
+      calculateOnComplete: "الحساب فقط عند اكتمال المسح",
       // "Make the title and description visible"
       showTitle: "إظهار/إخفاء العنوان",
       // "Select a survey language"
@@ -1377,6 +1434,10 @@
       completeText: "نص زر إنهاء الإستبيان",
       // "\"Review Answers\" button text"
       previewText: "نص زر المعاينة",
+      // [Auto-translated] "Show the preview page in navigation"
+      showPreviewInNavigation: "عرض صفحة المعاينة في التنقل",
+      // [Auto-translated] "Preview page title in navigation"
+      previewNavigationTitle: "معاينة عنوان الصفحة في التنقل",
       // "\"Edit Answer\" button text"
       editText: "نص زر التعديل",
       // "\"Start Survey\" button text"
@@ -1845,8 +1906,8 @@
         sliderSettings: "إعدادات شريط التمرير",
         // [Auto-translated] "Filter Settings"
         filterSettings: "إعدادات الفلتر",
-        // [Auto-translated] "Presets"
-        presets: "الإعدادات المسبقة",
+        // [Auto-translated] "Filter Presets"
+        filterPresets: "إعدادات الفلتر المسبقة",
         // "Choices from a Web Service"
         choicesByUrl: "خيارات من الإنترنت",
         // "Numbering"
@@ -2582,6 +2643,10 @@
         // [Auto-translated] "Hidden"
         off: "مخفي"
       },
+      progressBarNavigationTextLocation: {
+        // [Auto-translated] "Inline"
+        inline: "متداخل"
+      },
       // [Auto-translated] "Sum"
       sum: "مجموع",
       // [Auto-translated] "Count"
@@ -3119,17 +3184,23 @@
         progressBarLocation: 'لتعيين موقع شريط التقدم. تعرض القيمة "تلقائي" شريط التقدم أعلى رأس الاستطلاع أو أسفله.'
       },
       filter: {
-        // [Auto-translated] "Select a dynamic matrix, a dropdown matrix or a dynamic panel whose rows or panels the filter narrows down."
-        source: "اختر مصفوفة ديناميكية، أو مصفوفة منسدلة، أو لوحة ديناميكية يضيق الفلتر صفوفها أو لوحاتها.",
+        // [Auto-translated] "Select a Multi-Select Matrix or Dynamic Matrix to filter its rows, or a Dynamic Panel to filter its entries."
+        targetQuestion: "اختر مصفوفة متعددة التحديد أو مصفوفة ديناميكية لتصفية صفوفها، أو لوحة ديناميكية لتصفية إدخالاتها.",
+        // [Auto-translated] "When you select a question under **Question to filter**, Survey Creator adds its visible matrix columns or panel questions as filter fields. Remove fields to exclude them from filtering and search. You can also add fields based on hidden columns or questions."
+        fields: "عند اختيار سؤال تحت **سؤال للتصفية**، يضيف منشئ الاستطلاع أعمدة المصفوفة المرئية أو أسئلة اللوحة كحقول تصفيت. قم بإزالة الحقول لاستبعادها من التصفية والبحث. يمكنك أيضا إضافة حقول بناء على أعمدة أو أسئلة مخفية.",
         // [Auto-translated] "The preset applied when the survey starts."
-        defaultItem: "الإعداد المسبق الذي يطبق عند بدء الاستبيان."
+        defaultPreset: "الإعداد المسبق الذي يطبق عند بدء الاستبيان.",
+        // [Auto-translated] "The search bar looks for matches in the selected fields. Leave empty to search in all available fields."
+        searchFields: "يبحث شريط البحث عن تطابقات في الحقول المحددة. اترك فارغا للبحث في جميع الحقول المتاحة."
       },
-      filteritem: {
+      filterpreset: {
         // [Auto-translated] "Use field names in curly brackets, for example: {price} < 20 and {category} anyof ['Beverages']."
         expression: "استخدم أسماء الحقول بين قوسين ملتفة، على سبيل المثال: {price} < 20 و {category} أي من ['مشروبات']."
       },
-      // [Auto-translated] "Limits the operators respondents can use to filter by this field. Leave empty to allow all operators that suit the field."
-      filterOperators: "يحدد الحدود التي يمكن للمشاركين استخدامها للتصفية حسب هذا الحقل. اترك فارغا للسماح لجميع المشغلين الذين يناسب الحقل.",
+      filterfield: {
+        // [Auto-translated] "Select the operators users can apply when filtering by this field. Leave empty to offer all operators supported by the field type."
+        operators: "اختر المشغلين الذين يمكن للمستخدمين تطبيقهم عند التصفية حسب هذا الحقل. اترك فارغا لعرض جميع المشغلين المدعومين من نوع الحقل."
+      },
       matrixdropdowncolumn: {
         // "A column ID that is not visible to respondents."
         name: "معرف عمود غير مرئي للمستجيبين.",
@@ -3208,6 +3279,8 @@
       navigationButtonsLocation: "لتعيين موقع أزرار التنقل على الصفحة.",
       // [Auto-translated] "Enable the preview page with all or answered questions only."
       showPreviewBeforeComplete: "قم بتمكين صفحة المعاينة مع جميع الأسئلة أو الإجابة عليها فقط.",
+      // [Auto-translated] "Adds the preview page as the last step to the table of contents and to the progress bar of the \"Pages\" type."
+      showPreviewInNavigation: 'يضيف صفحة المعاينة كخطوة أخيرة إلى جدول المحتويات وإلى شريط التقدم من نوع "الصفحات".',
       // "Applies to all questions within the survey. This setting can be overridden by title alignment rules at lower levels: panel, page, or question. A lower-level setting will override those on a higher level."
       questionTitleLocation: "ينطبق على جميع الأسئلة داخل الاستطلاع. يمكن تجاوز هذا الإعداد من خلال قواعد محاذاة العنوان في المستويات الأدنى: اللوحة أو الصفحة أو السؤال. سيتجاوز إعداد المستوى الأدنى تلك الموجودة في المستوى الأعلى.",
       // [Auto-translated] "A symbol or a sequence of symbols indicating that an answer is required."
@@ -3242,6 +3315,8 @@
       calculatedValues: "تعمل المتغيرات المخصصة كمتغيرات وسيطة أو مساعدة تستخدم في حسابات النماذج. يأخذون مدخلات المستجيبين كقيم مصدر. كل متغير مخصص له اسم فريد وتعبير يعتمد عليه.",
       // [Auto-translated] "Select if you wish the calculated value of the expression to be saved along with survey results."
       includeIntoResult: "حدد ما إذا كنت ترغب في حفظ القيمة المحسوبة للتعبير مع نتائج الاستطلاع.",
+      // [Auto-translated] "When selected, the value stays empty until the respondent completes the survey. Leave this setting off if the value needs to update as answers change, or if a condition, trigger, or other expression uses it during the survey."
+      calculateOnComplete: "عند تحديدها، تبقى القيمة فارغة حتى يكمل المستجيب الاستبيان. اترك هذا الإعداد مغلقا إذا كانت القيمة بحاجة إلى تحديث مع تغير الإجابات، أو إذا استخدمها شرط أو محفز أو تعبير آخر أثناء الاستبيان.",
       // "A trigger is an event or condition that is based on an expression. Once the expression is evaluated to \"true\", a trigger sets off an action. Such an action can optionally have a target question it affects."
       triggers: 'المشغل هو حدث أو شرط يستند إلى تعبير. بمجرد تقييم التعبير إلى "صواب" ، يطلق المشغل إجراء. يمكن أن يكون لمثل هذا الإجراء اختياريا سؤال مستهدف يؤثر عليه.',
       // [Auto-translated] "Choose whether or not to clear values for questions hidden by conditional logic and when to do it."
@@ -4116,8 +4191,10 @@
           loop: "تشكل المحفزات حلقة عبر القيم التي يحددونها: {setRoots}."
         },
         "cycle/value-write": {
-          // [Auto-translated] "The {label} reads the value it writes itself - it runs only when another value changes, so it never runs at all."
-          self: "{label} يقرأ القيمة التي يكتبها بنفسه - يعمل فقط عندما تتغير قيمة أخرى، لذا لا يعمل أبدا.",
+          // [Auto-translated] "The {label} computes the value it writes from that value itself - each run starts from the previous result, so the value depends on how many times it runs."
+          self: "يحسب {label} القيمة التي يكتبها من تلك القيمة نفسها - كل تشغيل يبدأ من النتيجة السابقة، لذا تعتمد القيمة على عدد مرات التشغيل.",
+          // [Auto-translated] "The {label} only copies the value it writes, so it never sets a value."
+          copiesItself: "ينسخ {label} فقط القيمة التي يكتبها، لذا لا يحدد قيمة أبدا.",
           // [Auto-translated] "Values are written in a loop: {chain}. Each write reruns the expressions that read it, so the final values depend on the order the questions are answered in."
           loop: "تكتب القيم في حلقة: {chain}. كل كتابة تعيد تشغيل التعبيرات التي تقرأها، لذا تعتمد القيم النهائية على ترتيب الإجابة على الأسئلة."
         },
@@ -4604,6 +4681,300 @@
           title: "عمود 3"
         }
       ]
+    },
+    expressionFunctions: {
+      age: {
+        // [Auto-translated] "Calculates the number of full years since a birth date."
+        description: "يحسب عدد السنوات الكاملة منذ تاريخ الميلاد.",
+        params: {
+          // [Auto-translated] "The date of birth, usually read from a question such as {birthdate}."
+          birthdate: "عادة ما يقرأ تاريخ الميلاد من سؤال مثل {تاريخ الميلاد}."
+        }
+      },
+      avg: {
+        // [Auto-translated] "Calculates the average of numbers provided individually or in arrays."
+        description: "يحسب متوسط الأرقام المقدمة بشكل فردي أو في مصفوفات.",
+        params: {
+          // [Auto-translated] "Individual numbers or arrays of numbers to average."
+          values: "أرقام فردية أو مصفوفات من الأرقام إلى المتوسط."
+        }
+      },
+      avgInArray: {
+        // [Auto-translated] "Calculates the average of the numbers from a specified data field in a collection of items."
+        description: "يحسب متوسط الأرقام من حقل بيانات محدد في مجموعة من العناصر.",
+        params: {
+          // [Auto-translated] "The collection of items to read, such as a Multi-Select Matrix, Dynamic Matrix, or Dynamic Panel answer referenced as `{orders}`."
+          question: "مجموعة العناصر للقراءة، مثل مصفوفة التحديد المتعدد، المصفوفة الديناميكية، أو الإجابة في اللوحة الديناميكية المشار إليها باسم '{orders}'.",
+          // [Auto-translated] "The quoted name of the data field to average, such as a matrix column or panel question named `'quantity'`."
+          valueField: "الاسم المقتبئ لحقل البيانات الذي يجب المتوسط، مثل عمود مصفوفة أو سؤال لوحة باسم ''quantity''.",
+          // [Auto-translated] "An expression that selects items by their field values, such as `{price} > 0`."
+          filter: "تعبير يختار العناصر حسب قيم الحقول الخاصة بها، مثل '{price} > 0'."
+        }
+      },
+      count: {
+        // [Auto-translated] "Counts individual values and array items together, including items in nested arrays. Skips `null` and `undefined`."
+        description: "يعد القيم الفردية وعناصر المصفوفة معا، بما في ذلك العناصر في المصفوفات المتداخلة. يتخطى 'null' و 'undefined'.",
+        params: {
+          // [Auto-translated] "Individual values or arrays of values to count."
+          values: "قيم فردية أو مصفوفات من القيم للعد."
+        }
+      },
+      countInArray: {
+        // [Auto-translated] "Counts how many items have a nonempty value in the specified data field."
+        description: "يعد عدد العناصر التي لها قيمة غير فارغة في حقل البيانات المحدد.",
+        params: {
+          // [Auto-translated] "The collection of items to read, such as a Multi-Select Matrix, Dynamic Matrix, or Dynamic Panel answer referenced as `{orders}`."
+          question: "مجموعة العناصر للقراءة، مثل مصفوفة التحديد المتعدد، المصفوفة الديناميكية، أو الإجابة في اللوحة الديناميكية المشار إليها باسم '{orders}'.",
+          // [Auto-translated] "The quoted name of the data field to check for a value, such as a matrix column or panel question named `'quantity'`."
+          valueField: "اسم حقل البيانات المتوفر بعلامات الاقتباس للتحقق من قيمة، مثل عمود مصفوفة أو سؤال لوحة باسم ''quantity''.",
+          // [Auto-translated] "An expression that selects items by their field values, such as `{price} > 0`."
+          filter: "تعبير يختار العناصر حسب قيم الحقول الخاصة بها، مثل '{price} > 0'."
+        }
+      },
+      currentDate: {
+        // [Auto-translated] "Returns the current date and time."
+        description: "يعيد التاريخ والوقت الحاليين."
+      },
+      currentYear: {
+        // [Auto-translated] "Obsolete. Use the year() function instead."
+        description: "قديم. استخدم دالة year() بدلا من ذلك."
+      },
+      dateAdd: {
+        // [Auto-translated] "Shifts a date by a given number of time units."
+        description: "يحرك التاريخ بعدد معين من وحدات الزمن.",
+        params: {
+          // [Auto-translated] "The date to shift."
+          date: "تاريخ التحول.",
+          // [Auto-translated] "Number of units to add. Use a negative number to subtract."
+          numberToAdd: "عدد الوحدات التي يجب جمعها. استخدم رقما سالبا للطرح.",
+          // [Auto-translated] "Unit to add or subtract. Use 'days' (default), 'hours', 'minutes', 'seconds', 'months', or 'years'."
+          interval: "وحدة للجمع أو الطرح. استخدم 'الأيام' (الافتراضي)، 'الساعات'، 'الدقائق'، 'الثواني'، 'الأشهر'، أو 'السنوات'."
+        }
+      },
+      dateDiff: {
+        // [Auto-translated] "Measures the difference between two dates in the requested unit."
+        description: "يقيس الفرق بين تاريخين في الوحدة المطلوبة.",
+        params: {
+          // [Auto-translated] "The start date for the comparison."
+          fromDate: "تاريخ بدء المقارنة.",
+          // [Auto-translated] "The end date for the comparison."
+          toDate: "تاريخ انتهاء المقارنة.",
+          // [Auto-translated] "Unit of the result. Use 'days' (default), 'hours', 'minutes', 'seconds', 'months', or 'years'."
+          interval: "وحدة النتيجة. استخدم 'الأيام' (الافتراضي)، 'الساعات'، 'الدقائق'، 'الثواني'، 'الشهور'، أو 'السنوات'."
+        }
+      },
+      day: {
+        // [Auto-translated] "Extracts the day of the month from a date as a number from 1 to 31."
+        description: "يستخرج يوم الشهر من تاريخ كرقم من 1 إلى 31.",
+        params: {
+          // [Auto-translated] "A date value, such as {startDate}. Uses today's date if omitted or empty."
+          date: "قيمة تاريخ، مثل {startDate}. يستخدم تاريخ اليوم إذا تم حذفه أو فارغ."
+        }
+      },
+      diffDays: {
+        // [Auto-translated] "Obsolete. Use the diffDays() function instead."
+        description: "قديم. استخدم دالة diffDays() بدلا من ذلك."
+      },
+      displayValue: {
+        // [Auto-translated] "Looks up the display text for a question's answer."
+        description: "يبحث عن نص العرض لإجابة سؤال.",
+        params: {
+          // [Auto-translated] "The quoted name of the question, such as 'q1'."
+          questionName: "الاسم المقتبس للسؤال، مثل 'q1'.",
+          // [Auto-translated] "The answer to look up, such as a choice's stored value. Uses the current answer if omitted or empty."
+          value: "الإجابة التي يجب البحث عنها، مثل القيمة المخزنة للاختيار. تستخدم الإجابة الحالية إذا تم حذفها أو فارغة."
+        }
+      },
+      getComment: {
+        // [Auto-translated] "Returns the comment a respondent entered for a question: the one of a given choice, or of the 'Other' item and the question comment."
+        description: "يعيد التعليق الذي أدخله المستجيب لسؤال: تعليق اختيار معين، أو التعليق على البند 'آخر' وتعليق السؤال.",
+        params: {
+          // [Auto-translated] "Quoted: 'q1'"
+          questionName: "مقتبس: 'q1'"
+        }
+      },
+      getDate: {
+        // [Auto-translated] "Converts a value to a JavaScript Date."
+        description: "يحول قيمة إلى تاريخ جافا سكريبت.",
+        params: {
+          // [Auto-translated] "A date question's answer or a date string, such as '2026-01-15'."
+          value: "إجابة سؤال تاريخ أو سلسلة تاريخ، مثل '2026-01-15'."
+        }
+      },
+      getYear: {
+        // [Auto-translated] "Obsolete. Use the year() function instead."
+        description: "قديم. استخدم دالة year() بدلا من ذلك."
+      },
+      hasValue: {
+        // [Auto-translated] "Returns true when the survey data holds the key, even when its value is empty (\"\", null, {} or []), and false when the key is missing."
+        description: 'يرجع true عندما تحمل بيانات الاستطلاع المفتاح، حتى عندما تكون قيمته فارغة (""، null، {} أو [])، وfalse عندما يكون المفتاح مفقودا.',
+        params: {
+          // [Auto-translated] "A value name or a path, quoted: 'q1', 'panel.q1', 'matrix.row1.col1'"
+          name: "اسم قيمة أو مسار، مقتبس: 'q1'، 'panel.q1'، 'matrix.row1.col1'"
+        }
+      },
+      iif: {
+        // [Auto-translated] "Chooses between two values based on a condition."
+        description: "يختار بين قيمتين بناء على شرط.",
+        params: {
+          // [Auto-translated] "An expression that determines which value to return."
+          condition: "تعبير يحدد القيمة التي يجب إرجاعها.",
+          // [Auto-translated] "The result when the condition is truthy."
+          valueIfTrue: "النتيجة عندما يكون الشرط صادقا.",
+          // [Auto-translated] "The result when the condition is falsy."
+          valueIfFalse: "النتيجة عندما تكون الحالة خاطئة."
+        }
+      },
+      isContainerReady: {
+        // [Auto-translated] "Returns true if every question in the specified page or panel passes validation."
+        description: "يعيد true إذا اجتاز كل سؤال في الصفحة أو اللوحة المحددة التحقق.",
+        params: {
+          // [Auto-translated] "The quoted name of the page or panel to validate, such as 'page1'."
+          nameOfPanelOrPage: "اسم الصفحة أو اللوحة المقتبسة للتحقق منها، مثل 'page1'."
+        }
+      },
+      isDisplayMode: {
+        // [Auto-translated] "Returns true when the survey is in read-only display mode or preview mode."
+        description: "يعيد true عندما يكون الاستبيان في وضع العرض للقراءة فقط أو في وضع المعاينة."
+      },
+      max: {
+        // [Auto-translated] "Finds the largest number among individual arguments and array items."
+        description: "يجد أكبر عدد بين الوسائط الفردية وعناصر المصفوفة.",
+        params: {
+          // [Auto-translated] "Individual numbers or arrays of numbers to compare."
+          values: "أرقام فردية أو مصفوفات أرقام للمقارنة."
+        }
+      },
+      maxInArray: {
+        // [Auto-translated] "Finds the largest number in a data field. Returns that number or a value from another field in the same item."
+        description: "يجد أكبر رقم في حقل بيانات. يعيد ذلك الرقم أو قيمة من حقل آخر في نفس العنصر.",
+        params: {
+          // [Auto-translated] "The collection of items to read, such as a Multi-Select Matrix, Dynamic Matrix, or Dynamic Panel answer referenced as `{orders}`."
+          question: "مجموعة العناصر للقراءة، مثل مصفوفة التحديد المتعدد، المصفوفة الديناميكية، أو الإجابة في اللوحة الديناميكية المشار إليها باسم '{orders}'.",
+          // [Auto-translated] "The quoted name of the data field to compare, such as a matrix column or panel question named `'price'`."
+          valueField: "الاسم المقتبئ لحقل البيانات للمقارنة، مثل عمود مصفوفة أو سؤال لوحة باسم ''price''.",
+          // [Auto-translated] "A quoted data field name or a filter expression. If you pass a field name, the result comes from the item with the largest number."
+          returnFieldOrFilter: "اسم حقل بيانات معبر بين علامات اقتباس أو تعبير فلتر. إذا مررت اسم حقل، تأتي النتيجة من العنصر الذي يحتوي على أكبر رقم.",
+          // [Auto-translated] "An expression that selects items by their field values, such as `{price} > 0`. Use this parameter when `returnFieldOrFilter` specifies a data field."
+          filter: "تعبير يختار العناصر حسب قيم حقولها، مثل '{price} > 0'. استخدم هذا المعامل عندما يحدد 'returnFieldOrFilter' حقل بيانات."
+        }
+      },
+      min: {
+        // [Auto-translated] "Finds the smallest number among individual arguments and array items."
+        description: "يجد أصغر عدد بين الوسائط الفردية وعناصر المصفوفة.",
+        params: {
+          // [Auto-translated] "Individual numbers or arrays of numbers to compare."
+          values: "أرقام فردية أو مصفوفات أرقام للمقارنة."
+        }
+      },
+      minInArray: {
+        // [Auto-translated] "Finds the smallest number in a data field. Returns that number or a value from another field in the same item."
+        description: "يجد أصغر رقم في حقل بيانات. يعيد ذلك الرقم أو قيمة من حقل آخر في نفس العنصر.",
+        params: {
+          // [Auto-translated] "The collection of items to read, such as a Multi-Select Matrix, Dynamic Matrix, or Dynamic Panel answer referenced as `{orders}`."
+          question: "مجموعة العناصر للقراءة، مثل مصفوفة التحديد المتعدد، المصفوفة الديناميكية، أو الإجابة في اللوحة الديناميكية المشار إليها باسم '{orders}'.",
+          // [Auto-translated] "The quoted name of the data field to compare, such as a matrix column or panel question named `'price'`."
+          valueField: "الاسم المقتبئ لحقل البيانات للمقارنة، مثل عمود مصفوفة أو سؤال لوحة باسم ''price''.",
+          // [Auto-translated] "A quoted data field name or a filter expression. If you pass a field name, the result comes from the item with the smallest number."
+          returnFieldOrFilter: "اسم حقل بيانات مقتبئ أو تعبير فلتر. إذا مررت اسم حقل، تأتي النتيجة من العنصر ذو الرقم الأصغر.",
+          // [Auto-translated] "An expression that selects items by their field values, such as `{price} > 0`. Use this parameter when `returnFieldOrFilter` specifies a data field."
+          filter: "تعبير يختار العناصر حسب قيم حقولها، مثل '{price} > 0'. استخدم هذا المعامل عندما يحدد 'returnFieldOrFilter' حقل بيانات."
+        }
+      },
+      month: {
+        // [Auto-translated] "Extracts the month from a date as a number from 1 (January) to 12 (December)."
+        description: "يستخرج الشهر من تاريخ كرقم من 1 (يناير) إلى 12 (ديسمبر).",
+        params: {
+          // [Auto-translated] "A date value, such as {startDate}. Uses today's date if omitted or empty."
+          date: "قيمة تاريخ، مثل {startDate}. يستخدم تاريخ اليوم إذا تم حذفه أو فارغ."
+        }
+      },
+      propertyValue: {
+        // [Auto-translated] "Obsolete. Use a property reference such as `{$q1.visible}` instead."
+        description: "قديم. استخدم مرجع خاصية مثل '{$q 1.visible}' بدلا من ذلك.",
+        params: {
+          // [Auto-translated] "The quoted name of the question, such as 'q1'."
+          questionName: "الاسم المقتبس للسؤال، مثل 'q1'.",
+          // [Auto-translated] "The quoted name of the property to read, such as 'visible'."
+          propertyName: "اسم الخاصية المقتبسة للقراءة، مثل 'مرئي'."
+        }
+      },
+      round: {
+        // [Auto-translated] "Rounds a number to the nearest value at the specified precision."
+        description: "يقرب رقما إلى أقرب قيمة بالدقة المحددة.",
+        params: {
+          // [Auto-translated] "The number to round."
+          num: "الرقم الذي يجب تقريبه.",
+          // [Auto-translated] "Number of decimal places. Defaults to 0 for rounding to a whole number."
+          precision: "عدد الأرقام العشرية. الافتراضي هو 0 للتقريب إلى عدد صحيح."
+        }
+      },
+      substring: {
+        // [Auto-translated] "Extracts a portion of text using zero-based character positions."
+        description: "يستخرج جزءا من النص باستخدام مواقع الحروف القائمة على الصفر.",
+        params: {
+          // [Auto-translated] "The text to extract from. Numbers are converted to strings before characters are extracted."
+          text: "النص الذي سيتم استخراجه منه. يتم تحويل الأرقام إلى سلاسل نصية قبل استخراج الأحرف.",
+          // [Auto-translated] "Zero-based position of the first character to include."
+          start: "موقع صفر للحرف الأول الذي يتم تضمينه.",
+          // [Auto-translated] "Zero-based position of the first character to leave out. Defaults to the end of the text."
+          end: "موضع الصفر لأول حرف يتم حذفه. يحدد افتراضيا نهاية النص."
+        }
+      },
+      sum: {
+        // [Auto-translated] "Adds numbers from individual arguments and arrays, including nested arrays."
+        description: "يضيف أرقاما من الوسائط والمصفوفات الفردية، بما في ذلك المصفوفات المتداخلة.",
+        params: {
+          // [Auto-translated] "Individual numbers or arrays of numbers to add."
+          values: "أرقام فردية أو مصفوفات من الأرقام للجمع."
+        }
+      },
+      sumInArray: {
+        // [Auto-translated] "Adds the numbers from a specified data field in a collection of items."
+        description: "يضيف الأرقام من حقل بيانات محدد في مجموعة من العناصر.",
+        params: {
+          // [Auto-translated] "The collection of items to read, such as a Multi-Select Matrix, Dynamic Matrix, or Dynamic Panel answer referenced as `{orders}`."
+          question: "مجموعة العناصر للقراءة، مثل مصفوفة التحديد المتعدد، المصفوفة الديناميكية، أو الإجابة في اللوحة الديناميكية المشار إليها باسم '{orders}'.",
+          // [Auto-translated] "The quoted name of the data field to sum, such as a matrix column or panel question named `'total'`."
+          dataFieldName: "اسم الحقل الذي سيتم جمعه بين الاقتباسات، مثل عمود مصفوفة أو سؤال لوحة باسم ''total''.",
+          // [Auto-translated] "An expression that selects items by their field values, such as `{price} > 0`."
+          filter: "تعبير يختار العناصر حسب قيم الحقول الخاصة بها، مثل '{price} > 0'."
+        }
+      },
+      today: {
+        // [Auto-translated] "Returns today's date with the time set to `00:00:00.000`. You can add or subtract days."
+        description: "يعيد تاريخ اليوم مع تعيين الوقت إلى '00:00:00.000'. يمكنك إضافة أو طرح الأيام.",
+        params: {
+          // [Auto-translated] "Days to shift from today. Defaults to 0. Use -1 for yesterday."
+          daysToAdd: "أيام للتحول من اليوم. الافتراضي إلى 0. استخدم -1 للبارحة."
+        }
+      },
+      trunc: {
+        // [Auto-translated] "Discards digits beyond the specified number of decimal places."
+        description: "يتخلص من الأرقام التي تتجاوز عدد المنازل العشرية المحدد.",
+        params: {
+          // [Auto-translated] "The number to truncate."
+          num: "الرقم الذي يجب قصه.",
+          // [Auto-translated] "Number of decimal places to keep. Defaults to 0 to keep only the integer part."
+          precision: "عدد المنازل العشرية التي يجب الاحتفاظ بها. افتراضيا هو 0 للحفاظ فقط على الجزء الصحيح."
+        }
+      },
+      weekday: {
+        // [Auto-translated] "Extracts the day of the week from a date as a number from 0 (Sunday) to 6 (Saturday)."
+        description: "يستخرج يوم الأسبوع من تاريخ كرقم من 0 (الأحد) إلى 6 (السبت).",
+        params: {
+          // [Auto-translated] "A date value, such as {startDate}. Uses today's date if omitted or empty."
+          date: "قيمة تاريخ، مثل {startDate}. يستخدم تاريخ اليوم إذا تم حذفه أو فارغ."
+        }
+      },
+      year: {
+        // [Auto-translated] "Extracts the calendar year from a date."
+        description: "يستخلص السنة التقويمية من تاريخ.",
+        params: {
+          // [Auto-translated] "A date value, such as {startDate}. Uses today's date if omitted or empty."
+          date: "قيمة تاريخ، مثل {startDate}. يستخدم تاريخ اليوم إذا تم حذفه أو فارغ."
+        }
+      }
     }
   };
   surveyCreatorCore.setupLocale({ localeCode: "ar", strings: arStrings });
