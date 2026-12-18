@@ -303,3 +303,5 @@ test-6.2.x.cfg
 # toolchain, the lock file is local scratch (uv resolves it against the
 # locally available Python, so it is not portable)
 uv.lock
+.vercel
+.env*

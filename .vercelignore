@@ -1,0 +1,44 @@
+# Keep the source upload small: the Vercel container build clones the
+# mr.developer sources itself (like CI), so local build artifacts, virtualenvs,
+# dependency trees and checkouts are not needed. Mirrors .dockerignore plus
+# local-only/untracked artifacts.
+.git
+.github
+.vscode
+.codex
+.hermes
+.vercel
+.env*
+.venv/
+*.egg-info/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.coverage
+.installed.cfg
+.mr.developer.cfg
+bin/
+develop-eggs/
+eggs/
+parts/
+var/
+dist/
+out.json
+sbom-source.cdx.json
+infographic/
+freeze/
+docs/.venv/
+docs/_build/
+docs/html/
+**/node_modules/
+playwright-tests/test-results/
+playwright-tests/screenshots/
+playwright-tests/playwright-report/
+src/privacyforms.ai/
+src/privacyforms.pdf/
+src/privacyforms.theme/
+src/zopyx.plone.persistentlogger/
+src/zopyx/surveyjs/data_validation/validate-linux
+src/zopyx/surveyjs/data_validation/dist/
