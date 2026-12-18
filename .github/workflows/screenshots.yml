@@ -81,7 +81,7 @@ jobs:
         run: npx playwright install chromium
 
       # Write the SurveyJS license key for init_plone.py (same mechanism as
-      # docker-image.yml; without it the demo is built unlicensed and the
+      # the other image builds; without it the demo is built unlicensed and the
       # screenshots show the SurveyJS "Unlicensed" watermark).
       - name: Add SurveyJS license key to checkout
         shell: bash

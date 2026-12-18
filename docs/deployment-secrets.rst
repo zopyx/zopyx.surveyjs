@@ -4,9 +4,8 @@ License Key and AI Parameters
 
 The SurveyJS license key and the AI generator parameters are written into the
 Plone registry by ``scripts/init_plone.py`` while the demo site is built. How
-the values reach that script differs between local development, a local
-Docker build, and the GitHub CI/CD pipeline. This page documents all three
-paths.
+the values reach that script differs between local development, local Docker
+builds, and the Vercel deployment. This page documents all three paths.
 
 Registry records
 ================
@@ -48,8 +47,8 @@ SurveyJS license key — sources and precedence
 key in this order:
 
 1. **Key file** — ``surveyjs.licensekey`` (next to the repository root or in
-   the current working directory). This is the mechanism used by the CI/CD
-   pipeline.
+   the current working directory). Local Docker builds can provide this file
+   explicitly.
 2. **1Password fallback** — ``op read "op://Private/SurveyJS License
    Key/Licence"`` via the 1Password CLI. The field is spelled **"Licence"**
    (British spelling, not "License") and lives in the personal "Private"
@@ -58,6 +57,9 @@ key in this order:
    (1Password service accounts cannot be granted access to personal vaults,
    so a ``OP_SERVICE_ACCOUNT_TOKEN`` in GitHub Actions cannot read this
    item).
+
+The Vercel build provides neither source. Its demo therefore runs in
+evaluation mode with the SurveyJS "Unlicensed" watermark.
 
 Failure handling is fail-open: a missing file, missing ``op`` CLI, timeout,
 or non-zero exit logs a message and the demo continues without a license key
@@ -68,66 +70,31 @@ AI parameters — environment variables
 
 ``configure_ai_model_from_env()`` reads two environment variables:
 
-* ``AI_MODEL`` — the model name (e.g. ``gpt-4o``). In CI this is the GitHub
-  secret ``AI_MODEL``; locally it comes from ``.env``.
-* ``AI_API_KEY`` — the provider API key (CI name). ``OPENAI_API_KEY`` is
-  kept as a fallback for local ``.env`` setups.
+* ``AI_MODEL`` — the model name (e.g. ``gpt-4o``). Locally it comes from
+  ``.env``; a local Docker build can receive it as an explicit BuildKit
+  secret. The Vercel build leaves it unset.
+* ``AI_API_KEY`` — the provider API key. ``OPENAI_API_KEY`` is kept as a
+  fallback for local ``.env`` setups. The Vercel build leaves it unset.
 
 Validation is fail-closed for the model: ``ai_model`` is a ``schema.Choice``
 against the ``AIModels`` vocabulary, so an invalid model name raises
-``ConstraintNotSatisfied`` and aborts the whole init run (a CI build with a
+``ConstraintNotSatisfied`` and aborts the whole init run (a build with a
 typo'd model fails loudly instead of silently shipping an unconfigured AI).
 A missing key (or model) simply skips the corresponding record.
 
-CI/CD — Docker build (``docker-image.yml``)
-===========================================
+Vercel deployment (``Dockerfile.vercel``)
+=========================================
 
-The Docker image builds the demo site at image build time
-(``RUN … ./bin/instance run /app/scripts/init_plone.py``). The two value
-sources are injected differently:
+The Vercel image builds the demo site at image build time with
+``RUN ./bin/instance run /app/scripts/init_plone.py``. Vercel's Buildah
+builder does not support ``RUN --mount=type=secret``, so the Dockerfile
+deliberately omits the AI build secrets. It also supplies no SurveyJS license
+key and removes any key file in the same init ``RUN``.
 
-.. list-table::
-   :header-rows: 1
-
-   * - Value
-     - CI source
-     - Transport into the build
-   * - SurveyJS license key
-     - GitHub secret ``SURVEYJS_KEY``
-     - The workflow writes ``surveyjs.licensekey`` into the checkout; the
-       Dockerfile ``COPY . /app`` ships it into the image; ``init_plone.py``
-       reads it (file precedence) and the same ``RUN`` removes it again.
-   * - AI model / API key
-     - GitHub secrets ``AI_MODEL``, ``AI_API_KEY``
-     - Passed to ``docker/build-push-action`` as BuildKit secrets
-       (``id=ai_model`` / ``id=ai_api_key``) and mounted into the init
-       ``RUN`` via ``--mount=type=secret,…,env=AI_MODEL`` /
-       ``env=AI_API_KEY``. The values are visible **only during that build
-       step** — they never land in image layers or the image config
-       (``docker history`` / ``docker inspect`` stay clean).
-
-The CI build log shows the successful wiring (values are masked by GitHub):
-
-.. code-block:: text
-
-   Configured AI model from environment: ***
-   Configured AI API key from environment
-   Configured SurveyJS license key from file: ***
-
-Notes:
-
-* The license key stays in the image in two places regardless of the
-  transport: the ``COPY`` layer (plaintext file) and the built ``Data.fs``
-  (the registry record). The image is private on GHCR, so exposure is
-  limited to accounts with registry access. A BuildKit secret mount for the
-  key file would only remove the redundant plaintext copy — it is
-  deliberately not implemented.
-* ``surveyjs.licensekey`` must **not** be added to ``.dockerignore`` —
-  otherwise ``COPY`` skips it and ``init_plone.py`` falls back to the
-  (unavailable) 1Password path, producing an image without license. It is
-  in ``.gitignore`` to prevent accidental commits.
-* Missing AI secrets (not configured in the repository settings) skip the
-  mount and fail open — the image is built without AI configuration.
+``.vercelignore`` excludes ``.env*``, local build artifacts, dependency trees,
+and local source checkouts from the upload. The build clones the required
+``mr.developer`` sources itself. No license key or AI credentials are baked
+into the Vercel image.
 
 Local Docker build (``make build``)
 ===================================
@@ -147,15 +114,15 @@ For the license key, place a ``surveyjs.licensekey`` file in the repository
 root (the local ``op`` CLI fallback also works when the 1Password desktop
 app is running).
 
-Important: ``.env`` never reaches the Docker image
-==================================================
+Important: ``.env`` never reaches the Docker or Vercel image
+============================================================
 
-``.dockerignore`` excludes ``.env`` from the build context, and the build
-receives no environment variables. The ``.env`` chain
-(``.env.encrypted`` → ``scripts/filecrypt.py`` → ``load_env_file()``) and
-the ``SURVEY_SMTP_*`` / ``OPENAI_API_KEY`` variables therefore apply to
-**local non-Docker development only** — the Docker image is configured
-exclusively through the CI secrets described above.
+``.dockerignore`` and ``.vercelignore`` exclude environment files from their
+respective build contexts, and the builds receive no environment variables.
+The ``.env`` chain (``.env.encrypted`` → ``scripts/filecrypt.py`` →
+``load_env_file()``) and the ``SURVEY_SMTP_*`` / ``OPENAI_API_KEY`` variables
+therefore apply to **local non-Docker development only**. Explicit BuildKit
+secrets for a local Docker build are separate from this chain.
 
 Verification
 ============
@@ -166,4 +133,6 @@ Verification
 * Editor DOM: the survey editor template renders
   ``data-license-key`` from the registry record; a raw 49-character value
   there means the license is active.
-* CI log: the three "Configured …" lines shown above (masked values).
+* Build log: local image builds with explicit secrets show the masked
+  "Configured …" lines. The current Vercel build instead logs that no
+  SurveyJS license key was found and skips the AI configuration.

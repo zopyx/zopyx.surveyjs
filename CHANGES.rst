@@ -22,6 +22,10 @@ Changelog
   zc.buildout 6.0.2 -> 6.1.0.
 - Tests on the new stack: 926 zope tests with 0 failures/0 errors/68 skipped
   and 135 pytest cases, all passing.
+- Demo deployment: Vercel is now the only automated deployment path. The
+  Vercel container build, proxy configuration, source exclusions and root
+  redirect are added; the legacy GHCR/remote-server push deployment and the
+  scheduled remote restart are removed.
 
 1.0b7 (released 2026-12-06)
 ---------------------------

@@ -91,12 +91,11 @@ Dev-only:
 
 - `.github/workflows/tests.yml`
 - `.github/workflows/screenshots.yml`
-- `.github/workflows/docker-image.yml`
-- `.github/workflows/restarting.yml`
 - `.github/actions/setup-plone-buildout/`
 - `.github/dependabot.yml`
 - `.github/ISSUE_TEMPLATE.md`
-- `Dockerfile`, `.dockerignore` — demo image only
+- `Dockerfile`, `Dockerfile.vercel`, `.dockerignore`, `.vercelignore`,
+  `vercel.json` — demo image/deployment only
 
 Keep for release: `.github/workflows/publish-pypi.yml`,
 `.github/workflows/publish-testpypi.yml`, `.github/workflows/sdist.yml`.

@@ -8,8 +8,6 @@ on:
       - 'playwright-tests/**'
       - 'app/**'
       - '.github/workflows/screenshots.yml'
-      - '.github/workflows/docker-image.yml'
-      - '.github/workflows/restarting.yml'
   pull_request:
     branches: [master]
     paths-ignore:
@@ -17,8 +15,6 @@ on:
       - 'playwright-tests/**'
       - 'app/**'
       - '.github/workflows/screenshots.yml'
-      - '.github/workflows/docker-image.yml'
-      - '.github/workflows/restarting.yml'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
