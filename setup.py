@@ -82,7 +82,7 @@ setup(
         # Rust/SQLite-backed drop-in replacement for the unmaintained
         # python-diskcache, pinned because 0.x minors can bump the on-disk
         # format.
-        "diskcache-oxide==0.5.8",
+        "diskcache-oxide==0.6.10",
         "PyJWT>=2.8.0",
         "pypdf",
         "langcodes[data]",
@@ -119,7 +119,7 @@ setup(
             "plone.app.robotframework[debug]",
             #            "collective.z3cform.jsonwidget",
             "orjson",
-            "diskcache-oxide==0.5.8",
+            "diskcache-oxide==0.6.10",
             "polib",
             # KV facade portability suite (test-only engines)
             "duckdb",
