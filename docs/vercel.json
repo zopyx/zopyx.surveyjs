@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "make html",
+  "installCommand": "echo 'skipped: make html installs docs deps via uv run'",
   "outputDirectory": "html",
   "git": {
     "deploymentEnabled": {
