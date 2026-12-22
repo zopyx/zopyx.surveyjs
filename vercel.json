@@ -1,7 +1,4 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "container",
-  "redirects": [
-    { "source": "/", "destination": "/demo", "permanent": false }
-  ]
+  "framework": "container"
 }

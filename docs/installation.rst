@@ -53,7 +53,7 @@ recipe works for a fresh checkout and for the development instance:
     # or: ./bin/instance start # background
     # or: ./bin/instance stop
 
-The development site root is http://localhost:8082/demo; log in with
+The development site root is http://localhost:8082; log in with
 ``forms`` / ``formsarecool`` (Editor role) or the admin account from the
 buildout configuration.
 

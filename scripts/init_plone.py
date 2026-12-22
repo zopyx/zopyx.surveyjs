@@ -726,7 +726,7 @@ if logo_path.exists():
     # `plone.site_logo` stores a base64 encoded filename + payload, the same
     # format the site control panel writes when a logo is uploaded. The header
     # gets the small square icon (SITE_LOGO_SIZE), the full-size logo stays
-    # available as the /demo/logo Image for the welcome pages.
+    # available as the /logo Image for the welcome pages.
     registry = getUtility(IRegistry)
     if "plone.site_logo" not in registry:
         registry.registerInterface(ISiteSchema, prefix="plone")
@@ -1284,17 +1284,17 @@ def build_welcome_html(language):
   <div class="powered-by-items">
     <div class="powered-by-item">
       <a href="https://surveyjs.io" aria-label="SurveyJS">
-        <img src="/demo/surveyjs-logo" alt="SurveyJS" />
+        <img src="/surveyjs-logo" alt="SurveyJS" />
       </a>
     </div>
     <div class="powered-by-item">
       <a href="https://plone.org" aria-label="Plone">
-        <img src="/demo/plone-logo" alt="Plone" />
+        <img src="/plone-logo" alt="Plone" />
       </a>
     </div>
     <div class="powered-by-item">
       <a href="https://python.org" aria-label="Python">
-        <img src="/demo/python-logo" alt="Python" />
+        <img src="/python-logo" alt="Python" />
       </a>
     </div>
   </div>

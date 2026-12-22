@@ -5,6 +5,18 @@ Changelog
 1.0b8 (unreleased)
 ------------------
 
+- Demo deployment: Plone virtual hosting via VirtualHostMonster. The WSGI
+  middleware ``zopyx.surveyjs.virtualhost`` (PasteDeploy filter
+  ``egg:zopyx.surveyjs#virtualhost``, wired into the instance pipeline in
+  ``base.cfg``) rewrites requests into
+  ``/VirtualHostBase/<scheme>/<host>/demo/VirtualHostRoot/...`` using the
+  external host and ``X-Forwarded-Proto``. The demo site is therefore served
+  at the server root (``https://demo.privacyforms.studio/en``). The legacy ``/demo``
+  prefix keeps working (requests are stripped to the same virtual root and
+  generate root-relative links). The Vercel ``/`` ->
+  ``/demo`` redirect is removed, hardcoded ``/demo/...`` asset URLs in the
+  demo welcome content are root-relative, and the docs list the root URL.
+
 - Development/Docker stack: Plone 6.2.3 -> 6.2.4. ``test_plone60.cfg``
   extends ``https://dist.plone.org/release/6.2.4/versions.cfg`` and points
   ``find-links`` at the same release, so the Docker image (built by running

@@ -134,5 +134,7 @@ setup(
     target = plone
     [console_scripts]
     update_locale = zopyx.surveyjs.locales.update:update_locale
+    [paste.filter_factory]
+    virtualhost = zopyx.surveyjs.virtualhost:filter_factory
     """,
 )

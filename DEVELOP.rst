@@ -3,7 +3,7 @@ Development setup
 
 The project uses an ``uv``-managed virtual environment on top of the
 classic Buildout workflow. The site root of the development instance is
-http://localhost:8082/demo.
+http://localhost:8082.
 
 Setup
 -----
@@ -29,8 +29,8 @@ Start Plone::
 Login
 -----
 
-* Site root: http://localhost:8082/demo
-* Login page: http://localhost:8082/demo/login
+* Site root: http://localhost:8082
+* Login page: http://localhost:8082/login
 * Demo user: ``forms`` / ``formsarecool`` (Plone ``Editor`` role — enough
   for survey editing; the Forms control panel needs ``Manager``).
 * Admin credentials are defined in the buildout configuration

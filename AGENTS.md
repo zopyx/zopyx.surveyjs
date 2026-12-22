@@ -27,12 +27,12 @@ This repository is a Plone add-on that integrates SurveyJS. It is primarily a Py
 
 The site root is 
 
-http://localhost:8082/demo
+http://localhost:8082
 
 
 ## Login 
 
-You can login through http://localhost:8082/demo/login
+You can login through http://localhost:8082/login
 
 Login in as user `forms` and password `formsarecool` which gives you the Plone `Editor`role.
 
