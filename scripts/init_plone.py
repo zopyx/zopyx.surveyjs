@@ -56,9 +56,18 @@ BUILD_TIMESTAMP = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 SITE_LOGO_SIZE = 80
 
 
+# ``zconsole run`` (uv/mxdev based instances) executes this file without
+# defining ``__file__``; fall back to the conventional location in the
+# working directory (the repository/app root).
+try:
+    SCRIPT_FILE = Path(__file__).resolve()
+except NameError:
+    SCRIPT_FILE = (Path.cwd() / "scripts" / "init_plone.py").resolve()
+
+
 def _resolve_forms_path():
     """Return absolute path to scripts/forms based on this script's location."""
-    here = Path(__file__).resolve()
+    here = SCRIPT_FILE
 
     # 1) Direct sibling: scripts/forms relative to this file
     direct = here.parent / "forms"
@@ -76,7 +85,7 @@ def _resolve_forms_path():
 
 
 FORMS_PATH = _resolve_forms_path()
-ROOT_PATH = Path(__file__).resolve().parent.parent
+ROOT_PATH = SCRIPT_FILE.parent.parent
 
 
 def build_site_logo_png(data, size=SITE_LOGO_SIZE):

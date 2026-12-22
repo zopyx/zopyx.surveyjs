@@ -17,8 +17,15 @@ playwright-tests/playwright-report/
 eggs/
 parts/
 var/
+instance/
 develop-eggs/
 bin/
+sources/
+src/privacyforms.ai/
+src/privacyforms.pdf/
+src/privacyforms.theme/
+src/zopyx.plone.persistentlogger/
+src/zopyx/surveyjs/data_validation/node_modules/
 __pycache__/
 *.pyc
 *.pyo

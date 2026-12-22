@@ -86,15 +86,16 @@ Vercel deployment (``Dockerfile.vercel``)
 =========================================
 
 The Vercel image builds the demo site at image build time with
-``RUN ./bin/instance run /app/scripts/init_plone.py``. Vercel's Buildah
+``RUN .venv/bin/zconsole run instance/etc/zope.conf scripts/init_plone.py``
+(the uv-only installation, no buildout). Vercel's Buildah
 builder does not support ``RUN --mount=type=secret``, so the Dockerfile
 deliberately omits the AI build secrets. It also supplies no SurveyJS license
 key and removes any key file in the same init ``RUN``.
 
 ``.vercelignore`` excludes ``.env*``, local build artifacts, dependency trees,
-and local source checkouts from the upload. The build clones the required
-``mr.developer`` sources itself. No license key or AI credentials are baked
-into the Vercel image.
+and local source checkouts from the upload. The build installs the required
+sibling packages directly from git via ``uv pip install``. No license key or AI
+credentials are baked into the Vercel image.
 
 Local Docker build (``make build``)
 ===================================

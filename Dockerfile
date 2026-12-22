@@ -1,7 +1,7 @@
 FROM ubuntu:24.04
 
 ENV DEBIAN_FRONTEND=noninteractive
-ENV PATH="/root/.cargo/bin:/root/.local/bin:${PATH}"
+ENV PATH="/root/.local/bin:${PATH}"
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
@@ -38,14 +38,30 @@ WORKDIR /app
 COPY . /app
 
 RUN curl -LsSf https://astral.sh/uv/install.sh | sh
-RUN uv venv .venv --python 3.14 --clear
-RUN ls .venv/bin
-RUN uv pip install -r requirements.txt
-RUN ./.venv/bin/buildout
+
+# Pure uv installation (no buildout): Plone 6.2.4 pinned through the Plone
+# release constraints (same release as buildout.cfg/base.cfg), the add-on
+# and its privacyforms/persistentlogger siblings from git.
+RUN uv venv .venv --python 3.14 --clear \
+    && uv pip install --python .venv/bin/python \
+        -c https://dist.plone.org/release/6.2.4/constraints.txt \
+        "Plone==6.2.4" \
+        ".[pdf]" \
+        "privacyforms.theme @ git+https://github.com/zopyx/privacyforms.theme.git" \
+        "privacyforms.ai @ git+https://github.com/zopyx/privacyforms.ai.git" \
+        "privacyforms.pdf @ git+https://github.com/zopyx/privacyforms.pdf.git" \
+        "zopyx.plone.persistentlogger[ods, xlsx] @ git+https://github.com/zopyx/zopyx.plone.persistentlogger.git@modernize-governance-logging"
+
+# Zope WSGI instance: admin2:2admin (consumed by the first Zope startup below),
+# port 8082, blob storage, virtualhost WSGI pipeline (see base.cfg [instance]).
+RUN .venv/bin/mkwsgiinstance -d instance -u admin2:2admin \
+    && .venv/bin/python scripts/prepare_instance.py instance
+
 RUN --mount=type=secret,id=ai_model,env=AI_MODEL \
     --mount=type=secret,id=ai_api_key,env=AI_API_KEY \
-    ./bin/instance run /app/scripts/init_plone.py \
+    .venv/bin/zconsole run instance/etc/zope.conf scripts/init_plone.py \
     && rm -f /app/surveyjs.licensekey
 
-CMD ["./bin/instance", "fg"]
+EXPOSE 8082
 
+CMD [".venv/bin/runwsgi", "instance/etc/zope.ini"]
