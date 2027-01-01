@@ -1,5 +1,5 @@
 /*!
- * SurveyJS Creator v3.4.0
+ * SurveyJS Creator v3.6.0
  * (c) 2015-2026 Devsoft Baltic OÜ - http://surveyjs.io/
  * Github: https://github.com/surveyjs/survey-creator
  * License: https://surveyjs.io/Licenses#SurveyCreator
@@ -40,6 +40,8 @@
       checkbox: "תיבות סימון",
       // "Long Text"
       comment: "טקסט ארוך",
+      // [Auto-translated] "Rich Text"
+      richtext: "טקסט עשיר",
       // "Image Picker"
       imagepicker: "בורר תמונות",
       // "Ranking"
@@ -318,8 +320,8 @@
       translationClearAll: "נקה הכל",
       // [Auto-translated] "Clear all translations for {0}?"
       translationClearAllTitle: "נקה את כל התרגומים עבור {0}?",
-      // [Auto-translated] "You will not be able to restore it"
-      translationClearAllMessage: "לא תוכל לשחזר אותו",
+      // [Auto-translated] "You can restore these translations with Undo."
+      translationClearAllMessage: "ניתן לשחזר את התרגומים האלה באמצעות הלחצן ״בטל״ בסרגל הכלים.",
       // [Auto-translated] "Actions"
       translationActions: "פעולות",
       // [Auto-translated] "Download as CSV"
@@ -368,8 +370,6 @@
       choicesLoadedFromWebLinkText: "עבור אל הגדרות",
       // [Auto-translated] "Preview of loaded choice options"
       choicesLoadedFromWebPreviewTitle: "תצוגה מקדימה של אפשרויות בחירה שנטענו",
-      // [Auto-translated] "No expression set"
-      expressionBannerPlaceholder: "אין קבוצת ביטויים",
       // [Auto-translated] "Edit expression"
       expressionBannerLinkText: "ביטוי עריכה",
       // "HTML content will be here."
@@ -1474,6 +1474,8 @@
       autoFocusFirstQuestion: "התמקד על השאלה הראשונה בעמוד חדש",
       // [Auto-translated] "Enable choice shortcuts"
       choiceShortcutsEnabled: "הפעלת קיצורי דרך לבחירה",
+      // [Auto-translated] "Show formatting toolbar"
+      toolbarVisibility: "הצג סרגל כלים לעיצוב",
       // [Auto-translated] "Show keyboard hints"
       showKeyboardHints: "רמזים למקלדת הצג",
       // "Question order"
@@ -2719,6 +2721,16 @@
         // [Auto-translated] "Same as container"
         container: "זהה למיכל"
       },
+      toolbarVisibility: {
+        // [Auto-translated] "Always"
+        always: "תמיד",
+        // [Auto-translated] "When the editor has focus"
+        onFocus: "כאשר לעורך יש פוקוס",
+        // [Auto-translated] "When text is selected"
+        onTextSelection: "כאשר הטקסט נבחר",
+        // [Auto-translated] "Never (keyboard shortcuts only)"
+        never: "לעולם לא (קיצורי מקלדת בלבד)"
+      },
       showKeyboardHints: {
         // [Auto-translated] "Inherit"
         auto: "יורש",
@@ -3279,8 +3291,8 @@
       navigationButtonsLocation: "הגדרת המיקום של לחצני ניווט בעמוד.",
       // [Auto-translated] "Enable the preview page with all or answered questions only."
       showPreviewBeforeComplete: "הפעל את דף התצוגה המקדימה עם כל השאלות או שאלות שנענו בלבד.",
-      // [Auto-translated] "Adds the preview page as the last step to the table of contents and to the progress bar of the \"Pages\" type."
-      showPreviewInNavigation: 'מוסיף את דף התצוגה המקדימה כשלב האחרון לתוכן העניינים ולסרגל ההתקדמות מסוג "Pages".',
+      // [Auto-translated] "Adds the preview page as the last step to the table of contents and to the progress bar of the \"Completed pages\" type."
+      showPreviewInNavigation: 'מוסיף את דף התצוגה המקדימה כשלב האחרון לתוכן העניינים ולסרגל ההתקדמות מסוג "דפים שהושלמו".',
       // "Applies to all questions within the survey. This setting can be overridden by title alignment rules at lower levels: panel, page, or question. A lower-level setting will override those on a higher level."
       questionTitleLocation: "חל על כל השאלות בסקר. ניתן לדרוס הגדרה זו באמצעות כללי יישור כותרות ברמות נמוכות יותר: חלונית, עמוד או שאלה. הגדרה ברמה נמוכה יותר תעקוף את אלה ברמה גבוהה יותר.",
       // [Auto-translated] "A symbol or a sequence of symbols indicating that an answer is required."
@@ -3461,6 +3473,8 @@
       valueFalse: "ערך שיש לשמור בתוצאות הסקר כאשר המשיבים נותנים תשובה שלילית.",
       // [Auto-translated] "It's not recommended that you disable this option as it overrides the Preview image and makes it hard for a user to understand whether the files have been uploaded."
       showPreview: "לא מומלץ להשבית אפשרות זו מכיוון שהיא עוקפת את תמונת התצוגה המקדימה ומקשה על המשתמש להבין אם הקבצים הועלו.",
+      // [Auto-translated] "Adds a dropdown to each ranked choice to set its position without dragging."
+      rankDropdownEnabled: "מוסיף תפריט נפתח לכל בחירה מדורגת כדי להגדיר את מיקומה ללא גרירה.",
       // [Auto-translated] "Enable to rank only selected choices. Users will drag selected items from the choice list to order them within the ranking area."
       selectToRankEnabled: "אפשר לדרג רק בחירות נבחרות. המשתמשים יגררו פריטים נבחרים מרשימת האפשרויות כדי לסדר אותם באזור הדירוג.",
       // [Auto-translated] "Enter a list of choices that will be suggested to the respondent during input."
@@ -3822,6 +3836,8 @@
       // "Background opacity"
       backgroundOpacity: "שקיפות רקע",
       // Auto-generated string
+      // [Auto-translated] "Enable rank dropdown"
+      rankDropdownEnabled: "תפריט נפתח של הפעלת דרגות",
       // "Allow selective ranking"
       selectToRankEnabled: "אפשר בחירה לדירוג",
       // "Ranking area alignment"

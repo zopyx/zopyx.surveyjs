@@ -1,5 +1,5 @@
 /*!
- * SurveyJS Creator v3.4.0
+ * SurveyJS Creator v3.6.0
  * (c) 2015-2026 Devsoft Baltic OÜ - http://surveyjs.io/
  * Github: https://github.com/surveyjs/survey-creator
  * License: https://surveyjs.io/Licenses#SurveyCreator
@@ -40,6 +40,8 @@
       checkbox: "إختيار من متعدد",
       // "Long Text"
       comment: "تعليق",
+      // [Auto-translated] "Rich Text"
+      richtext: "نص منسق",
       // "Image Picker"
       imagepicker: "إنتقاء الصور",
       // "Ranking"
@@ -318,8 +320,8 @@
       translationClearAll: "مسح الكل",
       // [Auto-translated] "Clear all translations for {0}?"
       translationClearAllTitle: "هل يمكنني إلغاء جميع الترجمات {0}؟",
-      // [Auto-translated] "You will not be able to restore it"
-      translationClearAllMessage: "لن تتمكن من استعادته",
+      // [Auto-translated] "You can restore these translations with Undo."
+      translationClearAllMessage: "يمكنك استعادة هذه الترجمات باستخدام «التراجع».",
       // [Auto-translated] "Actions"
       translationActions: "الإجراءات",
       // [Auto-translated] "Download as CSV"
@@ -368,8 +370,6 @@
       choicesLoadedFromWebLinkText: "انتقل إلى الإعدادات",
       // [Auto-translated] "Preview of loaded choice options"
       choicesLoadedFromWebPreviewTitle: "معاينة خيارات الاختيار المحملة",
-      // [Auto-translated] "No expression set"
-      expressionBannerPlaceholder: "لا توجد مجموعة تعبيرات",
       // [Auto-translated] "Edit expression"
       expressionBannerLinkText: "تعبير تعديل",
       // "HTML content will be here."
@@ -1474,6 +1474,8 @@
       autoFocusFirstQuestion: "ركز المؤشر على السؤال الأول عند تغير الصفحة",
       // [Auto-translated] "Enable choice shortcuts"
       choiceShortcutsEnabled: "تمكين اختصارات الاختيار",
+      // [Auto-translated] "Show formatting toolbar"
+      toolbarVisibility: "عرض شريط أدوات التنسيق",
       // [Auto-translated] "Show keyboard hints"
       showKeyboardHints: "تلميحات لوحة المفاتيح",
       // "Question order"
@@ -2719,6 +2721,16 @@
         // [Auto-translated] "Same as container"
         container: "نفس الحاوية"
       },
+      toolbarVisibility: {
+        // [Auto-translated] "Always"
+        always: "دائما",
+        // [Auto-translated] "When the editor has focus"
+        onFocus: "عندما يكون لدى المحرر تركيز",
+        // [Auto-translated] "When text is selected"
+        onTextSelection: "عند تحديد النص",
+        // [Auto-translated] "Never (keyboard shortcuts only)"
+        never: "أبدا (اختصارات لوحة المفاتيح فقط)"
+      },
       showKeyboardHints: {
         // [Auto-translated] "Inherit"
         auto: "الوراثة",
@@ -3279,8 +3291,8 @@
       navigationButtonsLocation: "لتعيين موقع أزرار التنقل على الصفحة.",
       // [Auto-translated] "Enable the preview page with all or answered questions only."
       showPreviewBeforeComplete: "قم بتمكين صفحة المعاينة مع جميع الأسئلة أو الإجابة عليها فقط.",
-      // [Auto-translated] "Adds the preview page as the last step to the table of contents and to the progress bar of the \"Pages\" type."
-      showPreviewInNavigation: 'يضيف صفحة المعاينة كخطوة أخيرة إلى جدول المحتويات وإلى شريط التقدم من نوع "الصفحات".',
+      // [Auto-translated] "Adds the preview page as the last step to the table of contents and to the progress bar of the \"Completed pages\" type."
+      showPreviewInNavigation: 'يضيف صفحة المعاينة كخطوة أخيرة إلى جدول المحتويات وإلى شريط التقدم من نوع "الصفحات المكتملة".',
       // "Applies to all questions within the survey. This setting can be overridden by title alignment rules at lower levels: panel, page, or question. A lower-level setting will override those on a higher level."
       questionTitleLocation: "ينطبق على جميع الأسئلة داخل الاستطلاع. يمكن تجاوز هذا الإعداد من خلال قواعد محاذاة العنوان في المستويات الأدنى: اللوحة أو الصفحة أو السؤال. سيتجاوز إعداد المستوى الأدنى تلك الموجودة في المستوى الأعلى.",
       // [Auto-translated] "A symbol or a sequence of symbols indicating that an answer is required."
@@ -3461,6 +3473,8 @@
       valueFalse: "قيمة يجب حفظها في نتائج الاستطلاع عندما يعطي المستجيبون إجابة سلبية.",
       // [Auto-translated] "It's not recommended that you disable this option as it overrides the Preview image and makes it hard for a user to understand whether the files have been uploaded."
       showPreview: "لا يوصى بتعطيل هذا الخيار لأنه يتجاوز صورة المعاينة ويجعل من الصعب على المستخدم فهم ما إذا كان قد تم تحميل الملفات.",
+      // [Auto-translated] "Adds a dropdown to each ranked choice to set its position without dragging."
+      rankDropdownEnabled: "يضيف قائمة منسدلة لكل اختيار مصنف لتعيين موقعه دون الحاجة للسحب.",
       // [Auto-translated] "Enable to rank only selected choices. Users will drag selected items from the choice list to order them within the ranking area."
       selectToRankEnabled: "تمكين لترتيب الخيارات المحددة فقط. سيقوم المستخدمون بسحب العناصر المحددة من قائمة الاختيار لترتيبها داخل منطقة الترتيب.",
       // [Auto-translated] "Enter a list of choices that will be suggested to the respondent during input."
@@ -3822,6 +3836,8 @@
       // [Auto-translated] "Background opacity"
       backgroundOpacity: "عتامة الخلفية",
       // Auto-generated string
+      // [Auto-translated] "Enable rank dropdown"
+      rankDropdownEnabled: "تمكين قائمة الترتيب المنسدلة",
       // [Auto-translated] "Allow selective ranking"
       selectToRankEnabled: "السماح بالترتيب الانتقائي",
       // [Auto-translated] "Ranking area alignment"

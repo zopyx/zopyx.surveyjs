@@ -1,5 +1,5 @@
 /*!
- * SurveyJS Creator v3.4.0
+ * SurveyJS Creator v3.6.0
  * (c) 2015-2026 Devsoft Baltic OÜ - http://surveyjs.io/
  * Github: https://github.com/surveyjs/survey-creator
  * License: https://surveyjs.io/Licenses#SurveyCreator
@@ -40,6 +40,8 @@
       checkbox: "Valintaruutu",
       // "Long Text"
       comment: "Kommentti",
+      // [Auto-translated] "Rich Text"
+      richtext: "Rikas teksti",
       // "Image Picker"
       imagepicker: "Kuvanvalitsin",
       // "Ranking"
@@ -318,8 +320,8 @@
       translationClearAll: "Tyhjennä kaikki",
       // [Auto-translated] "Clear all translations for {0}?"
       translationClearAllTitle: "Tyhjennetäänkö kaikki käännökset {0}?",
-      // [Auto-translated] "You will not be able to restore it"
-      translationClearAllMessage: "Et pysty palauttamaan sitä",
+      // [Auto-translated] "You can restore these translations with Undo."
+      translationClearAllMessage: "Voit palauttaa nämä käännökset Kumoa-toiminnolla.",
       // [Auto-translated] "Actions"
       translationActions: "Toiminta",
       // [Auto-translated] "Download as CSV"
@@ -368,8 +370,6 @@
       choicesLoadedFromWebLinkText: "Siirry asetuksiin",
       // [Auto-translated] "Preview of loaded choice options"
       choicesLoadedFromWebPreviewTitle: "Ladattujen valintavaihtoehtojen esikatselu",
-      // [Auto-translated] "No expression set"
-      expressionBannerPlaceholder: "Ei lausekkeiden joukkoa",
       // [Auto-translated] "Edit expression"
       expressionBannerLinkText: "Muokkauslauseke",
       // [Auto-translated] "HTML content will be here."
@@ -1474,6 +1474,8 @@
       autoFocusFirstQuestion: "Fokusoi ensimmäiseen kysymykseen sivun vaihtuessa",
       // [Auto-translated] "Enable choice shortcuts"
       choiceShortcutsEnabled: "Ota valintapikakuvakkeet käyttöön",
+      // [Auto-translated] "Show formatting toolbar"
+      toolbarVisibility: "Näytä muotoilutyökalurivi",
       // [Auto-translated] "Show keyboard hints"
       showKeyboardHints: "Näytä näppäimistövihjeet",
       // "Question order"
@@ -2719,6 +2721,16 @@
         // [Auto-translated] "Same as container"
         container: "Sama kuin kontti"
       },
+      toolbarVisibility: {
+        // [Auto-translated] "Always"
+        always: "Aina",
+        // [Auto-translated] "When the editor has focus"
+        onFocus: "Kun editorilla on fokus",
+        // [Auto-translated] "When text is selected"
+        onTextSelection: "Kun teksti on valittu",
+        // [Auto-translated] "Never (keyboard shortcuts only)"
+        never: "Ei koskaan (vain pikanäppäimet)"
+      },
       showKeyboardHints: {
         // [Auto-translated] "Inherit"
         auto: "Perity",
@@ -3279,8 +3291,8 @@
       navigationButtonsLocation: "Määrittää navigointipainikkeiden sijainnin sivulla.",
       // [Auto-translated] "Enable the preview page with all or answered questions only."
       showPreviewBeforeComplete: "Ota esikatselusivu käyttöön vain kaikilla kysymyksillä tai vastatuilla kysymyksillä.",
-      // [Auto-translated] "Adds the preview page as the last step to the table of contents and to the progress bar of the \"Pages\" type."
-      showPreviewInNavigation: 'Lisää esikatselusivun sisällysluettelon viimeisenä vaiheena ja "Sivut"-tyypin etenemispalkkiin.',
+      // [Auto-translated] "Adds the preview page as the last step to the table of contents and to the progress bar of the \"Completed pages\" type."
+      showPreviewInNavigation: 'Lisää esikatselusivun sisällysluettelon viimeisenä vaiheena ja "Valmiit sivut" -tyypin etenemispalkkiin.',
       // "Applies to all questions within the survey. This setting can be overridden by title alignment rules at lower levels: panel, page, or question. A lower-level setting will override those on a higher level."
       questionTitleLocation: "Koskee kaikkia kyselyn kysymyksiä. Tämä asetus voidaan ohittaa otsikon tasaussäännöillä alemmilla tasoilla: paneeli, sivu tai kysymys. Alemman tason asetus ohittaa korkeammalla tasolla olevat.",
       // [Auto-translated] "A symbol or a sequence of symbols indicating that an answer is required."
@@ -3461,6 +3473,8 @@
       valueFalse: "Arvo, joka tallennetaan kyselyn tuloksiin, kun vastaajat antavat kielteisen vastauksen.",
       // [Auto-translated] "It's not recommended that you disable this option as it overrides the Preview image and makes it hard for a user to understand whether the files have been uploaded."
       showPreview: "Tätä asetusta ei suositella poistettavaksi käytöstä, koska se ohittaa esikatselukuvan ja vaikeuttaa käyttäjän ymmärtämistä, onko tiedostot ladattu.",
+      // [Auto-translated] "Adds a dropdown to each ranked choice to set its position without dragging."
+      rankDropdownEnabled: "Lisää pudotusvalikon jokaiseen järjestettyyn valintaan asettaakseen sen sijainnin ilman vetämistä.",
       // [Auto-translated] "Enable to rank only selected choices. Users will drag selected items from the choice list to order them within the ranking area."
       selectToRankEnabled: "Ota käyttöön, jos haluat luokitella vain valitut vaihtoehdot. Käyttäjät vetävät valitut kohteet valintaluettelosta järjestääkseen ne sijoitusalueella.",
       // [Auto-translated] "Enter a list of choices that will be suggested to the respondent during input."
@@ -3822,6 +3836,8 @@
       // [Auto-translated] "Background opacity"
       backgroundOpacity: "Taustan peittävyys",
       // Auto-generated string
+      // [Auto-translated] "Enable rank dropdown"
+      rankDropdownEnabled: "Ota sijoitus käyttöön pudotusvalikko",
       // [Auto-translated] "Allow selective ranking"
       selectToRankEnabled: "Salli valikoiva sijoitus",
       // [Auto-translated] "Ranking area alignment"

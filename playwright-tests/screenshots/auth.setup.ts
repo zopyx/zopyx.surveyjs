@@ -49,8 +49,10 @@ setup('authenticate as admin', async ({ browser, baseURL }) => {
   // generic 'button[type="submit"]' click hits Search instead of logging in.
   await page.click('#buttons-login');
   
-  // Wait for navigation - successful redirect goes to /demo or /demo/en
-  await page.waitForURL(/\/demo(\/en)?$/, { timeout: 10000 });
+  // Wait for navigation. The demo site is served at the server root (virtual
+  // hosting), so a fresh instance redirects to /en; the legacy /demo prefix
+  // still works and redirects to /demo or /demo/en.
+  await page.waitForURL(/^.*\/(demo|demo\/en|en)$/, { timeout: 10000 });
   await page.waitForLoadState('networkidle');
   
   // Get cookies and update domain to include port if needed

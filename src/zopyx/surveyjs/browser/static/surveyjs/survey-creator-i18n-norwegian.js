@@ -1,5 +1,5 @@
 /*!
- * SurveyJS Creator v3.4.0
+ * SurveyJS Creator v3.6.0
  * (c) 2015-2026 Devsoft Baltic OÜ - http://surveyjs.io/
  * Github: https://github.com/surveyjs/survey-creator
  * License: https://surveyjs.io/Licenses#SurveyCreator
@@ -40,6 +40,8 @@
       checkbox: "Sjekkboks",
       // "Long Text"
       comment: "Kommentar",
+      // [Auto-translated] "Rich Text"
+      richtext: "Rich Text",
       // "Image Picker"
       imagepicker: "Bildevelger",
       // [Auto-translated] "Ranking"
@@ -318,8 +320,8 @@
       translationClearAll: "Fjern alt",
       // [Auto-translated] "Clear all translations for {0}?"
       translationClearAllTitle: "Klarer du alle oversettelser for {0}?",
-      // [Auto-translated] "You will not be able to restore it"
-      translationClearAllMessage: "Du vil ikke kunne gjenopprette det",
+      // [Auto-translated] "You can restore these translations with Undo."
+      translationClearAllMessage: "Du kan gjenopprette disse oversettelsene med «Angre».",
       // [Auto-translated] "Actions"
       translationActions: "Handlinger",
       // [Auto-translated] "Download as CSV"
@@ -368,8 +370,6 @@
       choicesLoadedFromWebLinkText: "Gå til innstillinger",
       // [Auto-translated] "Preview of loaded choice options"
       choicesLoadedFromWebPreviewTitle: "Forhåndsvisning av alternativer for lastet valg",
-      // [Auto-translated] "No expression set"
-      expressionBannerPlaceholder: "Ingen uttrykksmengde",
       // [Auto-translated] "Edit expression"
       expressionBannerLinkText: "Redigeringsuttrykk",
       // [Auto-translated] "HTML content will be here."
@@ -1474,6 +1474,8 @@
       autoFocusFirstQuestion: "Sett fokus på første spørsmål når en endrer side",
       // [Auto-translated] "Enable choice shortcuts"
       choiceShortcutsEnabled: "Aktiver snarveier til valg",
+      // [Auto-translated] "Show formatting toolbar"
+      toolbarVisibility: "Vis formateringsverktøylinjen",
       // [Auto-translated] "Show keyboard hints"
       showKeyboardHints: "Show-tastaturtips",
       // "Question order"
@@ -2719,6 +2721,16 @@
         // [Auto-translated] "Same as container"
         container: "Samme som container"
       },
+      toolbarVisibility: {
+        // [Auto-translated] "Always"
+        always: "Alltid",
+        // [Auto-translated] "When the editor has focus"
+        onFocus: "Når redaktøren har fokus",
+        // [Auto-translated] "When text is selected"
+        onTextSelection: "Når tekst er valgt",
+        // [Auto-translated] "Never (keyboard shortcuts only)"
+        never: "Aldri (kun hurtigtaster)"
+      },
       showKeyboardHints: {
         // [Auto-translated] "Inherit"
         auto: "Arv",
@@ -3279,8 +3291,8 @@
       navigationButtonsLocation: "Angir plasseringen av navigasjonsknapper på en side.",
       // [Auto-translated] "Enable the preview page with all or answered questions only."
       showPreviewBeforeComplete: "Aktiver forhåndsvisningssiden med alle eller besvarte spørsmål.",
-      // [Auto-translated] "Adds the preview page as the last step to the table of contents and to the progress bar of the \"Pages\" type."
-      showPreviewInNavigation: "Legger til forhåndsvisningssiden som siste steg i innholdsfortegnelsen og i fremdriftslinjen for typen «Sider».",
+      // [Auto-translated] "Adds the preview page as the last step to the table of contents and to the progress bar of the \"Completed pages\" type."
+      showPreviewInNavigation: "Legger til forhåndsvisningssiden som siste steg i innholdsfortegnelsen og i fremdriftslinjen for typen «Fullførte sider».",
       // "Applies to all questions within the survey. This setting can be overridden by title alignment rules at lower levels: panel, page, or question. A lower-level setting will override those on a higher level."
       questionTitleLocation: "Gjelder alle spørsmålene i undersøkelsen. Denne innstillingen kan overstyres av titteljusteringsregler på lavere nivåer: panel, side eller spørsmål. En innstilling på lavere nivå vil overstyre de på et høyere nivå.",
       // [Auto-translated] "A symbol or a sequence of symbols indicating that an answer is required."
@@ -3461,6 +3473,8 @@
       valueFalse: "En verdi å lagre i undersøkelsesresultater når respondentene gir et negativt svar.",
       // [Auto-translated] "It's not recommended that you disable this option as it overrides the Preview image and makes it hard for a user to understand whether the files have been uploaded."
       showPreview: "Det anbefales ikke at du deaktiverer dette alternativet, da det overstyrer forhåndsvisningsbildet og gjør det vanskelig for en bruker å forstå om filene er lastet opp.",
+      // [Auto-translated] "Adds a dropdown to each ranked choice to set its position without dragging."
+      rankDropdownEnabled: "Legger til en nedtrekksmeny til hvert rangert valg for å sette posisjonen uten å dra.",
       // [Auto-translated] "Enable to rank only selected choices. Users will drag selected items from the choice list to order them within the ranking area."
       selectToRankEnabled: "Aktiver for å rangere bare valgte valg. Brukere vil dra valgte elementer fra valglisten for å sortere dem innenfor rangeringsområdet.",
       // [Auto-translated] "Enter a list of choices that will be suggested to the respondent during input."
@@ -3822,6 +3836,8 @@
       // [Auto-translated] "Background opacity"
       backgroundOpacity: "Ugjennomsiktighet i bakgrunnen",
       // Auto-generated string
+      // [Auto-translated] "Enable rank dropdown"
+      rankDropdownEnabled: "Aktiver rangeringsnedtrekksmeny",
       // [Auto-translated] "Allow selective ranking"
       selectToRankEnabled: "Tillat selektiv rangering",
       // [Auto-translated] "Ranking area alignment"
