@@ -54,6 +54,21 @@ Changelog
   Verified with 56 JavaScript syntax checks, a local browser running 3.4.0,
   39 passing Playwright screenshot tests (2 skipped), and valid/invalid
   fixtures through Bun, the rebuilt Deno binary and the Python wrapper.
+- SurveyJS: upgrade the vendored renderer, creator, analytics, PDF and theme
+  assets from 3.4.0 to 3.6.0 and refresh the creator translations (the
+  ``fetch_surveyjs.bash`` / ``download_creator_i18n.sh`` pins move together).
+  The server-side validator moves from survey-core 3.4.0 to 3.6.0 in
+  ``package.json``/``bun.lock`` and ``deno_build.py`` with updated docs.
+  Verified with 53 JavaScript syntax checks, a live Plone page reporting
+  ``Survey.Version`` 3.6.0, 937 zope tests (0 failures/0 errors/68 skipped)
+  and 135 pytest cases (48 subtests), darwin+linux validator binaries rebuilt
+  with ``npm:survey-core@3.6.0`` provenance, valid/invalid fixtures through
+  Bun/Node/the rebuilt Deno binary, and 39 passing Playwright screenshot
+  tests (2 skipped).
+- Playwright screenshots: the login redirect assertion in
+  ``screenshots/auth.setup.ts`` accepts the demo site at the server root
+  (``/en``) next to the legacy ``/demo`` prefix - the suite failed after the
+  virtual-host middleware started serving the demo at the root.
 
 1.0b7 (released 2026-12-06)
 ---------------------------

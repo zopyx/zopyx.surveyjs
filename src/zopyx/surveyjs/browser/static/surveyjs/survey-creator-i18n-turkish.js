@@ -1,5 +1,5 @@
 /*!
- * SurveyJS Creator v3.4.0
+ * SurveyJS Creator v3.6.0
  * (c) 2015-2026 Devsoft Baltic OÜ - http://surveyjs.io/
  * Github: https://github.com/surveyjs/survey-creator
  * License: https://surveyjs.io/Licenses#SurveyCreator
@@ -40,6 +40,8 @@
       checkbox: "Onay Kutusu",
       // "Long Text"
       comment: "Yorum",
+      // [Auto-translated] "Rich Text"
+      richtext: "Zengin Metin",
       // "Image Picker"
       imagepicker: "Resim seçici",
       // [Auto-translated] "Ranking"
@@ -318,8 +320,8 @@
       translationClearAll: "Tümünü Temizle",
       // [Auto-translated] "Clear all translations for {0}?"
       translationClearAllTitle: "Tüm çevirileri temizle{0}?",
-      // [Auto-translated] "You will not be able to restore it"
-      translationClearAllMessage: "Geri yükleyemeyeceksiniz",
+      // [Auto-translated] "You can restore these translations with Undo."
+      translationClearAllMessage: "Bu çevirileri “Geri” ile geri yükleyebilirsiniz.",
       // [Auto-translated] "Actions"
       translationActions: "Eylemler",
       // [Auto-translated] "Download as CSV"
@@ -368,8 +370,6 @@
       choicesLoadedFromWebLinkText: "Ayarlara git",
       // [Auto-translated] "Preview of loaded choice options"
       choicesLoadedFromWebPreviewTitle: "Yüklenen seçim seçeneklerinin önizlemesi",
-      // [Auto-translated] "No expression set"
-      expressionBannerPlaceholder: "İfade kümesi yok",
       // [Auto-translated] "Edit expression"
       expressionBannerLinkText: "Düzenleme ifadesi",
       // [Auto-translated] "HTML content will be here."
@@ -1474,6 +1474,8 @@
       autoFocusFirstQuestion: "İlk soruyu sayfayı değiştirmeye odakla",
       // [Auto-translated] "Enable choice shortcuts"
       choiceShortcutsEnabled: "Seçim kısayollarını etkinleştir",
+      // [Auto-translated] "Show formatting toolbar"
+      toolbarVisibility: "Biçimlendirme araç çubuğunu göster",
       // [Auto-translated] "Show keyboard hints"
       showKeyboardHints: "Klavye ipuçlarını göster",
       // "Question order"
@@ -2719,6 +2721,16 @@
         // [Auto-translated] "Same as container"
         container: "Konteyner ile aynı"
       },
+      toolbarVisibility: {
+        // [Auto-translated] "Always"
+        always: "Her zaman",
+        // [Auto-translated] "When the editor has focus"
+        onFocus: "Editörün odak noktası olduğunda",
+        // [Auto-translated] "When text is selected"
+        onTextSelection: "Metin seçili olduğunda",
+        // [Auto-translated] "Never (keyboard shortcuts only)"
+        never: "Asla (sadece klavye kısayolları)"
+      },
       showKeyboardHints: {
         // [Auto-translated] "Inherit"
         auto: "Miras Alma",
@@ -3279,8 +3291,8 @@
       navigationButtonsLocation: "Sayfadaki gezinme düğmelerinin konumunu ayarlar.",
       // [Auto-translated] "Enable the preview page with all or answered questions only."
       showPreviewBeforeComplete: "Önizleme sayfasını tüm sorularla veya yalnızca yanıtlanmış sorularla etkinleştirin.",
-      // [Auto-translated] "Adds the preview page as the last step to the table of contents and to the progress bar of the \"Pages\" type."
-      showPreviewInNavigation: 'Önizleme sayfasını içindekiler tablosuna ve "Sayfalar" türünün ilerleme çubuğuna son adım olarak ekler.',
+      // [Auto-translated] "Adds the preview page as the last step to the table of contents and to the progress bar of the \"Completed pages\" type."
+      showPreviewInNavigation: 'Önizleme sayfasını içindekiler tablosuna ve "Tamamlanmış sayfalar" türündeki ilerleme çubuğuna son adım olarak ekler.',
       // "Applies to all questions within the survey. This setting can be overridden by title alignment rules at lower levels: panel, page, or question. A lower-level setting will override those on a higher level."
       questionTitleLocation: "Anketteki tüm sorular için geçerlidir. Bu ayar, panel, sayfa veya soru gibi daha düşük düzeylerdeki başlık hizalama kuralları tarafından geçersiz kılınabilir. Daha düşük düzeydeki bir ayar, daha yüksek düzeydeki ayarları geçersiz kılar.",
       // [Auto-translated] "A symbol or a sequence of symbols indicating that an answer is required."
@@ -3461,6 +3473,8 @@
       valueFalse: "Yanıtlayanlar olumsuz yanıt verdiğinde anket sonuçlarına kaydedilecek bir değer.",
       // [Auto-translated] "It's not recommended that you disable this option as it overrides the Preview image and makes it hard for a user to understand whether the files have been uploaded."
       showPreview: "Önizleme görüntüsünü geçersiz kıldığı ve kullanıcının dosyaların karşıya yüklenip yüklenmediğini anlamasını zorlaştırdığı için bu seçeneği devre dışı bırakmanız önerilmez.",
+      // [Auto-translated] "Adds a dropdown to each ranked choice to set its position without dragging."
+      rankDropdownEnabled: "Her sıralı seçime sürüklenmeden konumunu ayarlamak için açılır menü ekler.",
       // [Auto-translated] "Enable to rank only selected choices. Users will drag selected items from the choice list to order them within the ranking area."
       selectToRankEnabled: "Yalnızca seçilen seçenekleri sıralamak için etkinleştirin. Kullanıcılar, sıralama alanı içinde sıralamak için seçim listesinden seçilen öğeleri sürükleyecektir.",
       // [Auto-translated] "Enter a list of choices that will be suggested to the respondent during input."
@@ -3822,6 +3836,8 @@
       // [Auto-translated] "Background opacity"
       backgroundOpacity: "Arka plan opaklığı",
       // Auto-generated string
+      // [Auto-translated] "Enable rank dropdown"
+      rankDropdownEnabled: "Sıralama açılır menüsünü etkinleştir",
       // [Auto-translated] "Allow selective ranking"
       selectToRankEnabled: "Seçici sıralamaya izin ver",
       // [Auto-translated] "Ranking area alignment"

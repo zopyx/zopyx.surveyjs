@@ -11,7 +11,7 @@ set -euo pipefail
 
 # SurveyJS renderer, creator, analytics and PDF assets use the same exact
 # release. Minor upgrades require the browser screenshot suite.
-SURVEY_VERSION="3.4.0"
+SURVEY_VERSION="3.6.0"
 CHART_VERSION="4.6.3"
 
 # jsPDF 2.5.1 carried ten advisories, two of them CRITICAL (local file

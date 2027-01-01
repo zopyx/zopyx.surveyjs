@@ -1,5 +1,5 @@
 /*!
- * SurveyJS Creator v3.4.0
+ * SurveyJS Creator v3.6.0
  * (c) 2015-2026 Devsoft Baltic OÜ - http://surveyjs.io/
  * Github: https://github.com/surveyjs/survey-creator
  * License: https://surveyjs.io/Licenses#SurveyCreator
@@ -40,6 +40,8 @@
       checkbox: "Олон сонголттой",
       // "Long Text"
       comment: "Нээлттэй",
+      // [Auto-translated] "Rich Text"
+      richtext: "Баялаг текст",
       // "Image Picker"
       imagepicker: "Зураг сонгох",
       // "Ranking"
@@ -318,8 +320,8 @@
       translationClearAll: "Бүгдийг арилгах",
       // [Auto-translated] "Clear all translations for {0}?"
       translationClearAllTitle: "Бүх орчуулгыг цэвэрлэх {0}?",
-      // [Auto-translated] "You will not be able to restore it"
-      translationClearAllMessage: "Та үүнийг сэргээж чадахгүй",
+      // [Auto-translated] "You can restore these translations with Undo."
+      translationClearAllMessage: "Та эдгээр орчуулгыг «Буцаах» үйлдлээр сэргээж болно.",
       // [Auto-translated] "Actions"
       translationActions: "Үйл ажиллагаа",
       // [Auto-translated] "Download as CSV"
@@ -368,8 +370,6 @@
       choicesLoadedFromWebLinkText: "Тохиргоо руу явах",
       // [Auto-translated] "Preview of loaded choice options"
       choicesLoadedFromWebPreviewTitle: "Ачаалагдсан сонголтын урьдчилсан үзүүлэлт",
-      // [Auto-translated] "No expression set"
-      expressionBannerPlaceholder: "Илэрхийллийн багц байхгүй",
       // [Auto-translated] "Edit expression"
       expressionBannerLinkText: "Илэрхийллийг засварлах",
       // "HTML content will be here."
@@ -1474,6 +1474,8 @@
       autoFocusFirstQuestion: "Эхний асуултыг шинэ хуудсанд төвлөрүүлэх",
       // [Auto-translated] "Enable choice shortcuts"
       choiceShortcutsEnabled: "Сонголтын богино замыг идэвхжүүлэх",
+      // [Auto-translated] "Show formatting toolbar"
+      toolbarVisibility: "Форматлах хэрэгслийн самбарыг харуулах",
       // [Auto-translated] "Show keyboard hints"
       showKeyboardHints: "Гарын таавар үзүүл",
       // "Question order"
@@ -2719,6 +2721,16 @@
         // [Auto-translated] "Same as container"
         container: "Савтай адил"
       },
+      toolbarVisibility: {
+        // [Auto-translated] "Always"
+        always: "Үргэлж",
+        // [Auto-translated] "When the editor has focus"
+        onFocus: "Засварлагч төвлөрсөн үед",
+        // [Auto-translated] "When text is selected"
+        onTextSelection: "Текст сонгогдсон үед",
+        // [Auto-translated] "Never (keyboard shortcuts only)"
+        never: "Хэзээ ч (зөвхөн товчлуурын товчлолууд)"
+      },
       showKeyboardHints: {
         // [Auto-translated] "Inherit"
         auto: "Өв залгамжлах",
@@ -3279,8 +3291,8 @@
       navigationButtonsLocation: "Хуудас дээрх навигацийн товчлууруудын байрлалыг тогтооно.",
       // [Auto-translated] "Enable the preview page with all or answered questions only."
       showPreviewBeforeComplete: "Зөвхөн бүх асуултаар эсвэл хариулт бүхий урьдчилан харах хуудсыг боломжтой болго.",
-      // [Auto-translated] "Adds the preview page as the last step to the table of contents and to the progress bar of the \"Pages\" type."
-      showPreviewInNavigation: 'Агуулгын жагсаалт болон "Pages" төрлийн явцын мөр рүү урьдчилсан харах хуудсыг сүүлийн алхам болгон нэмнэ.',
+      // [Auto-translated] "Adds the preview page as the last step to the table of contents and to the progress bar of the \"Completed pages\" type."
+      showPreviewInNavigation: 'Агуулгын хүснэгт болон "Дууссан хуудсууд" төрлийн явцын мөр рүү урьдчилсан харах хуудсыг сүүлийн алхам болгон нэмнэ.',
       // "Applies to all questions within the survey. This setting can be overridden by title alignment rules at lower levels: panel, page, or question. A lower-level setting will override those on a higher level."
       questionTitleLocation: "Судалгааны бүх асуултад хамаарна. Энэ тохиргоог доод түвшний нэрийн зохицуулах дүрмээр давамгайлах боломжтой: panel, хуудас, эсвэл асуулт. Доод түвшний тохиргоо нь илүү өндөр түвшинд байгаа хүмүүсийг хүчингүй болгоно.",
       // [Auto-translated] "A symbol or a sequence of symbols indicating that an answer is required."
@@ -3461,6 +3473,8 @@
       valueFalse: "Судалгаанд оролцогчдын сөрөг хариулт өгөхөд судалгааны үр дүнг хадгалах үнэ цэнэ.",
       // [Auto-translated] "It's not recommended that you disable this option as it overrides the Preview image and makes it hard for a user to understand whether the files have been uploaded."
       showPreview: "Энэ сонголтыг унтраахыг зөвлөхгүй. Учир нь энэ нь Preview зургийг давамгайлж, файлуудыг оруулсан эсэхийг ойлгоход хэрэглэгчдэд хэцүү болгодог.",
+      // [Auto-translated] "Adds a dropdown to each ranked choice to set its position without dragging."
+      rankDropdownEnabled: "Зэрэглэсэн сонголт бүрт байрлалыг чирэлгүйгээр тохируулах унадаг цэс нэмнэ.",
       // [Auto-translated] "Enable to rank only selected choices. Users will drag selected items from the choice list to order them within the ranking area."
       selectToRankEnabled: "Зөвхөн сонгосон сонголтуудыг зэрэгцүүлэх боломжийг олгоно. Хэрэглэгчид сонгосон зүйлсийг сонгосон жагсаалтаас чирч, зэрэглэлийн бүс дотор тушаана.",
       // [Auto-translated] "Enter a list of choices that will be suggested to the respondent during input."
@@ -3822,6 +3836,8 @@
       // [Auto-translated] "Background opacity"
       backgroundOpacity: "Ар талын харанхуй байдал",
       // Auto-generated string
+      // [Auto-translated] "Enable rank dropdown"
+      rankDropdownEnabled: "Зэрэглэлийн унах цэсийг идэвхжүүлэх",
       // [Auto-translated] "Allow selective ranking"
       selectToRankEnabled: "Сонгон шалгаруулах боломж олгох",
       // [Auto-translated] "Ranking area alignment"

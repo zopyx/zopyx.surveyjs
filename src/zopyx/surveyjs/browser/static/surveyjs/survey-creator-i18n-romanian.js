@@ -1,5 +1,5 @@
 /*!
- * SurveyJS Creator v3.4.0
+ * SurveyJS Creator v3.6.0
  * (c) 2015-2026 Devsoft Baltic OÜ - http://surveyjs.io/
  * Github: https://github.com/surveyjs/survey-creator
  * License: https://surveyjs.io/Licenses#SurveyCreator
@@ -40,6 +40,8 @@
       checkbox: "Casete de selectare",
       // "Long Text"
       comment: "Text lung",
+      // [Auto-translated] "Rich Text"
+      richtext: "Text îmbogățit",
       // "Image Picker"
       imagepicker: "Selector de imagini",
       // "Ranking"
@@ -318,8 +320,8 @@
       translationClearAll: "Șterge totul",
       // [Auto-translated] "Clear all translations for {0}?"
       translationClearAllTitle: "Ștergi toate traducerile pentru {0}?",
-      // [Auto-translated] "You will not be able to restore it"
-      translationClearAllMessage: "Nu vei putea să-l restaurezi",
+      // [Auto-translated] "You can restore these translations with Undo."
+      translationClearAllMessage: "Poți restaura aceste traduceri cu butonul „Anulează” din bara de instrumente.",
       // [Auto-translated] "Actions"
       translationActions: "Acțiuni",
       // [Auto-translated] "Download as CSV"
@@ -368,8 +370,6 @@
       choicesLoadedFromWebLinkText: "Mergeți la setări",
       // "Preview of loaded choice options"
       choicesLoadedFromWebPreviewTitle: "Previzualizare opțiuni încărcate",
-      // [Auto-translated] "No expression set"
-      expressionBannerPlaceholder: "Fără mulțime de expresii",
       // [Auto-translated] "Edit expression"
       expressionBannerLinkText: "Editare expresie",
       // "HTML content will be here."
@@ -1474,6 +1474,8 @@
       autoFocusFirstQuestion: "Focalizați pe prima întrebare la o pagină nouă",
       // [Auto-translated] "Enable choice shortcuts"
       choiceShortcutsEnabled: "Activează scurtăturile de alegere",
+      // [Auto-translated] "Show formatting toolbar"
+      toolbarVisibility: "Afișează bara de formatare",
       // [Auto-translated] "Show keyboard hints"
       showKeyboardHints: "Arată indicii pentru tastatură",
       // "Question order"
@@ -2719,6 +2721,16 @@
         // [Auto-translated] "Same as container"
         container: "La fel ca containerul"
       },
+      toolbarVisibility: {
+        // [Auto-translated] "Always"
+        always: "Întotdeauna",
+        // [Auto-translated] "When the editor has focus"
+        onFocus: "Când editorul are focus",
+        // [Auto-translated] "When text is selected"
+        onTextSelection: "Când este selectat textul",
+        // [Auto-translated] "Never (keyboard shortcuts only)"
+        never: "Niciodată (doar scurtături de tastatură)"
+      },
       showKeyboardHints: {
         // [Auto-translated] "Inherit"
         auto: "Moștenire",
@@ -3279,8 +3291,8 @@
       navigationButtonsLocation: "Setează locația butoanelor de navigare dintr-o pagină.",
       // "Enable the preview page with all or answered questions only."
       showPreviewBeforeComplete: "Activează pagina de previzualizare cu toate sau doar întrebările la care s-a răspuns.",
-      // [Auto-translated] "Adds the preview page as the last step to the table of contents and to the progress bar of the \"Pages\" type."
-      showPreviewInNavigation: 'Adaugă pagina de previzualizare ca ultim pas în cuprins și în bara de progres a tipului "Pagini".',
+      // [Auto-translated] "Adds the preview page as the last step to the table of contents and to the progress bar of the \"Completed pages\" type."
+      showPreviewInNavigation: 'Adaugă pagina de previzualizare ca ultim pas în cuprins și în bara de progres a tipului "Pagini finalizate".',
       // "Applies to all questions within the survey. This setting can be overridden by title alignment rules at lower levels: panel, page, or question. A lower-level setting will override those on a higher level."
       questionTitleLocation: "Se aplică tuturor întrebărilor din chestionar. Această setare poate fi înlocuită de regulile de aliniere a titlului la niveluri inferioare: panou, pagină sau întrebare. O setare de nivel inferior va înlocui setările de nivel superior.",
       // "A symbol or a sequence of symbols indicating that an answer is required."
@@ -3461,6 +3473,8 @@
       valueFalse: "O valoare de salvat în rezultatele chestionarului atunci când respondenții oferă un răspuns negativ.",
       // "It's not recommended that you disable this option as it overrides the Preview image and makes it hard for a user to understand whether the files have been uploaded."
       showPreview: "Nu este recomandat să dezactivați această opțiune, deoarece suprascrie Previzualizarea imaginii și face dificilă pentru utilizator înțelegerea dacă fișierele au fost încărcate.",
+      // [Auto-translated] "Adds a dropdown to each ranked choice to set its position without dragging."
+      rankDropdownEnabled: "Adaugă un meniu derulant fiecărei opțiuni clasate pentru a-i seta poziția fără a trage.",
       // "Enable to rank only selected choices. Users will drag selected items from the choice list to order them within the ranking area."
       selectToRankEnabled: "Activați pentru a clasifica doar opțiunile selectate. Utilizatorii vor trage elementele selectate din lista de opțiuni pentru a le ordona în zona de clasificare.",
       // "Enter a list of choices that will be suggested to the respondent during input."
@@ -3822,6 +3836,8 @@
       // "Background opacity"
       backgroundOpacity: "Opacitatea fundalului",
       // Auto-generated string
+      // [Auto-translated] "Enable rank dropdown"
+      rankDropdownEnabled: "Activează meniul derulant clasament",
       // "Allow selective ranking"
       selectToRankEnabled: "Permite clasificarea selectivă",
       // "Ranking area alignment"

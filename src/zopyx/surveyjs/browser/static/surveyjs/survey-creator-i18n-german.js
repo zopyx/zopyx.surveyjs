@@ -1,5 +1,5 @@
 /*!
- * SurveyJS Creator v3.4.0
+ * SurveyJS Creator v3.6.0
  * (c) 2015-2026 Devsoft Baltic OÜ - http://surveyjs.io/
  * Github: https://github.com/surveyjs/survey-creator
  * License: https://surveyjs.io/Licenses#SurveyCreator
@@ -40,6 +40,8 @@
       checkbox: "Auswahl",
       // "Long Text"
       comment: "Kommentar",
+      // [Auto-translated] "Rich Text"
+      richtext: "Rich Text",
       // "Image Picker"
       imagepicker: "Bildauswahl",
       // "Ranking"
@@ -318,8 +320,8 @@
       translationClearAll: "Alles löschen",
       // [Auto-translated] "Clear all translations for {0}?"
       translationClearAllTitle: "Alle Übersetzungen für {0} löschen?",
-      // [Auto-translated] "You will not be able to restore it"
-      translationClearAllMessage: "Du wirst es nicht wiederherstellen können",
+      // [Auto-translated] "You can restore these translations with Undo."
+      translationClearAllMessage: "Du kannst diese Übersetzungen mit „Rückgängig“ wiederherstellen.",
       // [Auto-translated] "Actions"
       translationActions: "Maßnahmen",
       // [Auto-translated] "Download as CSV"
@@ -368,8 +370,6 @@
       choicesLoadedFromWebLinkText: "Gehen Sie zu den Einstellungen",
       // [Auto-translated] "Preview of loaded choice options"
       choicesLoadedFromWebPreviewTitle: "Vorschau der geladenen Auswahloptionen",
-      // [Auto-translated] "No expression set"
-      expressionBannerPlaceholder: "Keine Ausdrucksmenge",
       // [Auto-translated] "Edit expression"
       expressionBannerLinkText: "Bearbeitungsausdruck",
       // "HTML content will be here."
@@ -1474,6 +1474,8 @@
       autoFocusFirstQuestion: "Erste Frage auf einer neuen Seite fokussieren",
       // [Auto-translated] "Enable choice shortcuts"
       choiceShortcutsEnabled: "Wahlkürzeln aktivieren",
+      // [Auto-translated] "Show formatting toolbar"
+      toolbarVisibility: "Formatierungssymbolleiste anzeigen",
       // [Auto-translated] "Show keyboard hints"
       showKeyboardHints: "Tastaturhinweise anzeigen",
       // "Question order"
@@ -2719,6 +2721,16 @@
         // [Auto-translated] "Same as container"
         container: "Identisch mit Container"
       },
+      toolbarVisibility: {
+        // [Auto-translated] "Always"
+        always: "Immer",
+        // [Auto-translated] "When the editor has focus"
+        onFocus: "Wenn der Editor Fokus hat",
+        // [Auto-translated] "When text is selected"
+        onTextSelection: "Wenn Text ausgewählt ist",
+        // [Auto-translated] "Never (keyboard shortcuts only)"
+        never: "Nie (nur Tastenkombinationen)"
+      },
       showKeyboardHints: {
         // [Auto-translated] "Inherit"
         auto: "Erben",
@@ -3279,8 +3291,8 @@
       navigationButtonsLocation: "Legt die Position der Navigationsschaltflächen auf einer Seite fest.",
       // [Auto-translated] "Enable the preview page with all or answered questions only."
       showPreviewBeforeComplete: "Aktivieren Sie die Vorschauseite nur mit allen oder beantworteten Fragen.",
-      // [Auto-translated] "Adds the preview page as the last step to the table of contents and to the progress bar of the \"Pages\" type."
-      showPreviewInNavigation: 'Fügt die Vorschauseite als letzten Schritt zum Inhaltsverzeichnis und zur Fortschrittsleiste des Typs "Seiten" hinzu.',
+      // [Auto-translated] "Adds the preview page as the last step to the table of contents and to the progress bar of the \"Completed pages\" type."
+      showPreviewInNavigation: 'Fügt die Vorschauseite als letzten Schritt zum Inhaltsverzeichnis und zur Fortschrittsleiste des Typs "Fertige Seiten" hinzu.',
       // "Applies to all questions within the survey. This setting can be overridden by title alignment rules at lower levels: panel, page, or question. A lower-level setting will override those on a higher level."
       questionTitleLocation: "Gilt für alle Fragen innerhalb der Umfrage. Diese Einstellung kann durch Regeln für die Titelausrichtung auf niedrigeren Ebenen außer Kraft gesetzt werden: Bereich, Seite oder Frage. Eine Einstellung auf niedrigerer Ebene überschreibt die Einstellung auf einer höheren Ebene.",
       // [Auto-translated] "A symbol or a sequence of symbols indicating that an answer is required."
@@ -3461,6 +3473,8 @@
       valueFalse: "Ein Wert, der in den Umfrageergebnissen gespeichert werden soll, wenn die Befragten eine negative Antwort geben.",
       // [Auto-translated] "It's not recommended that you disable this option as it overrides the Preview image and makes it hard for a user to understand whether the files have been uploaded."
       showPreview: "Es wird nicht empfohlen, diese Option zu deaktivieren, da sie das Vorschaubild überschreibt und es für einen Benutzer schwierig macht, zu verstehen, ob die Dateien hochgeladen wurden.",
+      // [Auto-translated] "Adds a dropdown to each ranked choice to set its position without dragging."
+      rankDropdownEnabled: "Fügt jeder Ranglistenwahl ein Dropdown-Menü hinzu, um deren Position ohne Ziehen festzulegen.",
       // [Auto-translated] "Enable to rank only selected choices. Users will drag selected items from the choice list to order them within the ranking area."
       selectToRankEnabled: "Aktivieren Sie diese Option, um nur ausgewählte Auswahlmöglichkeiten in eine Rangfolge zu bringen. Benutzer ziehen ausgewählte Elemente aus der Auswahlliste, um sie innerhalb des Ranking-Bereichs zu sortieren.",
       // [Auto-translated] "Enter a list of choices that will be suggested to the respondent during input."
@@ -3822,6 +3836,8 @@
       // [Auto-translated] "Background opacity"
       backgroundOpacity: "Deckkraft des Hintergrunds",
       // Auto-generated string
+      // [Auto-translated] "Enable rank dropdown"
+      rankDropdownEnabled: "Rank-Dropdown-Menü aktivieren",
       // [Auto-translated] "Allow selective ranking"
       selectToRankEnabled: "Selektive Rangfolge zulassen",
       // [Auto-translated] "Ranking area alignment"

@@ -1,5 +1,5 @@
 /*!
- * SurveyJS Creator v3.4.0
+ * SurveyJS Creator v3.6.0
  * (c) 2015-2026 Devsoft Baltic OÜ - http://surveyjs.io/
  * Github: https://github.com/surveyjs/survey-creator
  * License: https://surveyjs.io/Licenses#SurveyCreator
@@ -40,6 +40,8 @@
       checkbox: "چند انتخابی",
       // "Long Text"
       comment: "نظر",
+      // [Auto-translated] "Rich Text"
+      richtext: "متن غنی",
       // "Image Picker"
       imagepicker: "انتخاب عکس",
       // "Ranking"
@@ -318,8 +320,8 @@
       translationClearAll: "پاک کردن همه",
       // [Auto-translated] "Clear all translations for {0}?"
       translationClearAllTitle: "همه ترجمه ها را برای {0} پاک کنید؟",
-      // [Auto-translated] "You will not be able to restore it"
-      translationClearAllMessage: "شما قادر به بازیابی آن نخواهید بود",
+      // [Auto-translated] "You can restore these translations with Undo."
+      translationClearAllMessage: "می‌توانید این ترجمه‌ها را با «بازگردانی» بازیابی کنید.",
       // [Auto-translated] "Actions"
       translationActions: "اقدامات",
       // [Auto-translated] "Download as CSV"
@@ -368,8 +370,6 @@
       choicesLoadedFromWebLinkText: "رفتن به تنظیمات",
       // [Auto-translated] "Preview of loaded choice options"
       choicesLoadedFromWebPreviewTitle: "پیش نمایش گزینه های انتخاب بار شده",
-      // [Auto-translated] "No expression set"
-      expressionBannerPlaceholder: "بدون مجموعه عبارات",
       // [Auto-translated] "Edit expression"
       expressionBannerLinkText: "ویرایش عبارت",
       // "HTML content will be here."
@@ -1474,6 +1474,8 @@
       autoFocusFirstQuestion: "تمرکز بر روی اولین سوال با تغییر صفحه",
       // [Auto-translated] "Enable choice shortcuts"
       choiceShortcutsEnabled: "فعال سازی میانبرهای انتخاب",
+      // [Auto-translated] "Show formatting toolbar"
+      toolbarVisibility: "نمایش نوار ابزار قالب بندی",
       // [Auto-translated] "Show keyboard hints"
       showKeyboardHints: "نمایش نکات صفحه کلید",
       // "Question order"
@@ -2719,6 +2721,16 @@
         // [Auto-translated] "Same as container"
         container: "همانند کانتینر"
       },
+      toolbarVisibility: {
+        // [Auto-translated] "Always"
+        always: "همیشه",
+        // [Auto-translated] "When the editor has focus"
+        onFocus: "وقتی ویراستار فوکوس دارد",
+        // [Auto-translated] "When text is selected"
+        onTextSelection: "وقتی متن انتخاب شده باشد",
+        // [Auto-translated] "Never (keyboard shortcuts only)"
+        never: "هرگز (فقط میانبرهای صفحه کلید)"
+      },
       showKeyboardHints: {
         // [Auto-translated] "Inherit"
         auto: "ارث بردن",
@@ -3279,8 +3291,8 @@
       navigationButtonsLocation: "مکان دکمه های پیمایش را در یک صفحه تنظیم می کند.",
       // [Auto-translated] "Enable the preview page with all or answered questions only."
       showPreviewBeforeComplete: "صفحه پیش نمایش را فقط با تمام سوالات یا پاسخ داده شده فعال کنید.",
-      // [Auto-translated] "Adds the preview page as the last step to the table of contents and to the progress bar of the \"Pages\" type."
-      showPreviewInNavigation: "صفحه پیش نمایش را به عنوان آخرین مرحله به فهرست مطالب و نوار پیشرفت نوع «صفحات» اضافه می کند.",
+      // [Auto-translated] "Adds the preview page as the last step to the table of contents and to the progress bar of the \"Completed pages\" type."
+      showPreviewInNavigation: "صفحه پیش نمایش را به عنوان آخرین مرحله به فهرست مطالب و نوار پیشرفت نوع «صفحات تکمیل شده» اضافه می کند.",
       // "Applies to all questions within the survey. This setting can be overridden by title alignment rules at lower levels: panel, page, or question. A lower-level setting will override those on a higher level."
       questionTitleLocation: "به تمام سوالات در نظرسنجی اعمال می شود. این تنظیم را می توان با قوانین هم ترازی عنوان در سطوح پایین تر لغو کرد: پانل، صفحه یا سوال. یک تنظیم سطح پایین تر، کسانی را که در سطح بالاتری قرار دارند، نادیده می گیرد.",
       // [Auto-translated] "A symbol or a sequence of symbols indicating that an answer is required."
@@ -3461,6 +3473,8 @@
       valueFalse: "ارزش برای صرفه جویی در نتایج نظرسنجی زمانی که پاسخ دهندگان پاسخ منفی می دهند.",
       // [Auto-translated] "It's not recommended that you disable this option as it overrides the Preview image and makes it hard for a user to understand whether the files have been uploaded."
       showPreview: "توصیه نمی شود که این گزینه را غیرفعال کنید زیرا تصویر پیش نمایش را لغو می کند و درک اینکه آیا فایل ها آپلود شده اند یا خیر را برای کاربر دشوار می کند.",
+      // [Auto-translated] "Adds a dropdown to each ranked choice to set its position without dragging."
+      rankDropdownEnabled: "برای هر انتخاب رتبه بندی شده، یک منوی کشویی اضافه می کند تا موقعیت آن بدون کشیدن تنظیم شود.",
       // [Auto-translated] "Enable to rank only selected choices. Users will drag selected items from the choice list to order them within the ranking area."
       selectToRankEnabled: "فقط گزینه های انتخاب شده را رتبه بندی کنید. کاربران موارد انتخاب شده را از لیست انتخاب می کنند تا انها را در منطقه رتبه بندی سفارش دهند.",
       // [Auto-translated] "Enter a list of choices that will be suggested to the respondent during input."
@@ -3822,6 +3836,8 @@
       // [Auto-translated] "Background opacity"
       backgroundOpacity: "تاری پسزمینه",
       // Auto-generated string
+      // [Auto-translated] "Enable rank dropdown"
+      rankDropdownEnabled: "منوی کشویی فعال سازی رتبه",
       // [Auto-translated] "Allow selective ranking"
       selectToRankEnabled: "اجازه رتبه ��ندی انتخابی",
       // [Auto-translated] "Ranking area alignment"

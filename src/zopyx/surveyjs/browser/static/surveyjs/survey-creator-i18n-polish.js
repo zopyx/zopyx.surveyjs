@@ -1,5 +1,5 @@
 /*!
- * SurveyJS Creator v3.4.0
+ * SurveyJS Creator v3.6.0
  * (c) 2015-2026 Devsoft Baltic OÜ - http://surveyjs.io/
  * Github: https://github.com/surveyjs/survey-creator
  * License: https://surveyjs.io/Licenses#SurveyCreator
@@ -40,6 +40,8 @@
       checkbox: "Wielokrotny wybór",
       // "Long Text"
       comment: "Komentarz",
+      // [Auto-translated] "Rich Text"
+      richtext: "Tekst sformatowany",
       // [Auto-translated] "Image Picker"
       imagepicker: "Selektor obrazów",
       // [Auto-translated] "Ranking"
@@ -318,8 +320,8 @@
       translationClearAll: "Wyczyść wszystko",
       // [Auto-translated] "Clear all translations for {0}?"
       translationClearAllTitle: "Wyczyścić wszystkie tłumaczenia dla {0}?",
-      // [Auto-translated] "You will not be able to restore it"
-      translationClearAllMessage: "Nie będziesz mógł go przywrócić",
+      // [Auto-translated] "You can restore these translations with Undo."
+      translationClearAllMessage: "Możesz przywrócić te tłumaczenia za pomocą opcji „Cofnij”.",
       // [Auto-translated] "Actions"
       translationActions: "Działania",
       // [Auto-translated] "Download as CSV"
@@ -368,8 +370,6 @@
       choicesLoadedFromWebLinkText: "Przejdź do ustawień",
       // [Auto-translated] "Preview of loaded choice options"
       choicesLoadedFromWebPreviewTitle: "Podgląd wczytanych opcji wyboru",
-      // [Auto-translated] "No expression set"
-      expressionBannerPlaceholder: "Brak zbioru wyrażeń",
       // [Auto-translated] "Edit expression"
       expressionBannerLinkText: "Wyrażenie edytucyjne",
       // [Auto-translated] "HTML content will be here."
@@ -1475,6 +1475,8 @@
       autoFocusFirstQuestion: "Focus first question on changing the page",
       // [Auto-translated] "Enable choice shortcuts"
       choiceShortcutsEnabled: "Włącz skróty wyboru",
+      // [Auto-translated] "Show formatting toolbar"
+      toolbarVisibility: "Pokaż pasek narzędzi formatowania",
       // [Auto-translated] "Show keyboard hints"
       showKeyboardHints: "Pokaż wskazówki klawiatury",
       // "Question order"
@@ -2720,6 +2722,16 @@
         // [Auto-translated] "Same as container"
         container: "Tak samo jak kontener"
       },
+      toolbarVisibility: {
+        // [Auto-translated] "Always"
+        always: "Zawsze",
+        // [Auto-translated] "When the editor has focus"
+        onFocus: "Gdy edytor ma fokus",
+        // [Auto-translated] "When text is selected"
+        onTextSelection: "Gdy tekst jest zaznaczony",
+        // [Auto-translated] "Never (keyboard shortcuts only)"
+        never: "Nigdy (tylko skróty klawiaturowe)"
+      },
       showKeyboardHints: {
         // [Auto-translated] "Inherit"
         auto: "Dziedziczenie",
@@ -3280,8 +3292,8 @@
       navigationButtonsLocation: "Określa położenie przycisków nawigacyjnych na stronie.",
       // [Auto-translated] "Enable the preview page with all or answered questions only."
       showPreviewBeforeComplete: "Włącz stronę podglądu ze wszystkimi pytaniami lub tylko odpowiedziami.",
-      // [Auto-translated] "Adds the preview page as the last step to the table of contents and to the progress bar of the \"Pages\" type."
-      showPreviewInNavigation: 'Dodaje stronę podglądu jako ostatni krok do spisu treści oraz do paska postępu typu "Strony".',
+      // [Auto-translated] "Adds the preview page as the last step to the table of contents and to the progress bar of the \"Completed pages\" type."
+      showPreviewInNavigation: 'Dodaje stronę podglądu jako ostatni krok do spisu treści oraz do paska postępu typu "Zakończone strony".',
       // "Applies to all questions within the survey. This setting can be overridden by title alignment rules at lower levels: panel, page, or question. A lower-level setting will override those on a higher level."
       questionTitleLocation: "Dotyczy wszystkich pytań w ankiecie. To ustawienie może zostać zastąpione przez reguły wyrównania tytułu na niższych poziomach: panelu, strony lub pytania. Ustawienie niższego poziomu zastąpi ustawienia wyższego poziomu.",
       // [Auto-translated] "A symbol or a sequence of symbols indicating that an answer is required."
@@ -3462,6 +3474,8 @@
       valueFalse: "Wartość, która ma zostać zapisana w wynikach ankiety, gdy respondenci udzielą odpowiedzi negatywnej.",
       // [Auto-translated] "It's not recommended that you disable this option as it overrides the Preview image and makes it hard for a user to understand whether the files have been uploaded."
       showPreview: "Nie zaleca się wyłączania tej opcji, ponieważ zastępuje ona obraz podglądu i utrudnia użytkownikowi zrozumienie, czy pliki zostały przekazane.",
+      // [Auto-translated] "Adds a dropdown to each ranked choice to set its position without dragging."
+      rankDropdownEnabled: "Dodaje rozwijane menu do każdego ranked choice, aby ustawić pozycję bez przeciągania.",
       // [Auto-translated] "Enable to rank only selected choices. Users will drag selected items from the choice list to order them within the ranking area."
       selectToRankEnabled: "Włącz, aby uszeregować tylko wybrane wybory. Użytkownicy będą przeciągać wybrane elementy z listy wyboru, aby uporządkować je w obszarze rankingu.",
       // [Auto-translated] "Enter a list of choices that will be suggested to the respondent during input."
@@ -3823,6 +3837,8 @@
       // [Auto-translated] "Background opacity"
       backgroundOpacity: "Krycie tła",
       // Auto-generated string
+      // [Auto-translated] "Enable rank dropdown"
+      rankDropdownEnabled: "Rozwijane menu Włącz stopnie",
       // [Auto-translated] "Allow selective ranking"
       selectToRankEnabled: "Zezwalaj na selektywne klasyfikowanie",
       // [Auto-translated] "Ranking area alignment"
