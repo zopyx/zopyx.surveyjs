@@ -5,15 +5,26 @@ updates:
     schedule:
       interval: "weekly"
     ignore:
-      # zc.buildout, setuptools and pip versions are dictated by the
-      # Plone 6.1-latest buildout chain (dist.plone.org versions.cfg);
-      # bumping them independently breaks buildout (VersionConflict).
+      # zc.buildout, setuptools and pip versions are dictated by the Plone
+      # release this add-on targets (constraints.txt / requirements.txt and
+      # the versions.cfg extended in test_plone60.cfg); bumping them
+      # independently breaks buildout (VersionConflict) even for a patch
+      # bump, so patch updates are ignored as well.
       - dependency-name: "zc.buildout"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
       - dependency-name: "setuptools"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
       - dependency-name: "pip"
-        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"
+          - "version-update:semver-patch"
 
   - package-ecosystem: "npm"
     directory: "/playwright-tests"
